@@ -1,7 +1,7 @@
 /*
- * Renders "What's new in CNDWN" from tools/whats-new-data.mjs: the overview
- * with every version and its date, one article per recent version, an Atom feed
- * per language and the matching section of llms.txt.
+ * Renders "What's new in CNDWN" from tools/whats-new-data.mjs: one page per
+ * language with every version, its date and its article, an Atom feed and the
+ * matching section of llms.txt.
  */
 import { NEWS_PATH, RELEASES, OLDER, NEWS_UI } from './whats-new-data.mjs';
 import { page, breadcrumb, faqLd, faqHtml, badge, esc } from './countdown-pages.mjs';
@@ -13,7 +13,8 @@ const ICON = '<img class="icon" src="/cndwn/img/app-icon.png" width="104" height
 export const CURRENT = RELEASES.filter(r => r.released).sort((a, b) => b.released.localeCompare(a.released))[0];
 
 const landing = lang => `/cndwn/${lang === 'en' ? '' : lang + '/'}`;
-const articlePath = (r, lang) => `${NEWS_PATH[lang]}${r.slug}/`;
+const anchor = r => `v${r.slug}`;
+const articlePath = (r, lang) => `${NEWS_PATH[lang]}#${anchor(r)}`;
 const fill = (s, vars) => s.replace(/\{(\w)\}/g, (m, k) => vars[k] ?? m);
 function date(lang, iso) {
   const s = new Intl.DateTimeFormat(lang === 'pt' ? 'pt-PT' : lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -50,94 +51,78 @@ const band = lang => `<section class="app-band">
     </div>
   </section>`;
 
-function articlePage(ctx, r, lang) {
-  const t = r.text[lang], u = NEWS_UI[lang], canonical = articlePath(r, lang), url = ctx.SITE + canonical;
-  const alternates = Object.fromEntries(LANGS.map(l => [l, articlePath(r, l)]));
-  const qa = [...t.faq, [fill(u.outQ, vars(r, lang)), fill(r.released ? u.outYes : u.outNo, vars(r, lang))]];
+function article(r, lang) {
+  const t = r.text[lang], u = NEWS_UI[lang];
   const status = r.released ? fill(esc(u.since), { d: time(lang, r.released) }) : esc(fill(u.soonNote, vars(r, lang)));
-  const body = `<header class="page-head release-head">
-  <div class="wrap">
-    <div class="crumbs"><a href="${landing(lang)}">CNDWN</a> › <a href="${NEWS_PATH[lang]}">${esc(u.name)}</a> › ${r.version}</div>
-    <div class="v" aria-hidden="true">${r.version}</div>
-    <h1>${esc(t.h1)}</h1>
-    <p class="lead">${esc(t.lead)}</p>
-    <p class="since">${status}</p>
-  </div>
-</header>
-<main>
-  <article>
-${t.sections.map(([h, p]) => `    <section class="card">
-      <h2>${esc(h)}</h2>
+  return `<article id="${anchor(r)}">
+  <header class="release-head" style="--field:${r.field[0]};--field-ink:${r.field[1]}">
+    <div class="wrap">
+      <div class="v" aria-hidden="true">${r.version}</div>
+      <h2>${esc(t.h1)}</h2>
+      <p>${esc(t.lead)}</p>
+      <p class="since">${status}</p>
+    </div>
+  </header>
+  <div class="wrap release-notes">
+${t.sections.map(([h, p]) => `    <section>
+      <h3>${esc(h)}</h3>
       <p>${esc(p)}</p>
     </section>`).join('\n')}
-    <section class="card">
-      <h2>${esc(u.faqH)}</h2>
-      ${faqHtml(qa)}
-      <p class="source" style="margin-top:22px">${fill(esc(u.written), { d: time(lang, r.published) })}</p>
-    </section>
-  </article>
-  ${band(lang)}
-  <section class="card">
-    <h2>${esc(u.other)}</h2>
-    <div class="releases">
-      ${RELEASES.filter(o => o !== r).map(o => row(o, lang, 'h3')).join('\n      ')}
-    </div>
-  </section>
-</main>`;
-  const article = {
-    '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': url + '#article', headline: t.h1, description: t.desc,
-    inLanguage: lang, url, mainEntityOfPage: { '@id': url + '#webpage' }, image: ctx.SITE + '/cndwn/og-image.png',
-    datePublished: r.published, dateModified: r.updated,
-    author: { '@id': ctx.SITE + '/#founder' }, publisher: { '@id': ctx.SITE + '/#organization' },
-    articleSection: t.sections.map(([h]) => h),
-    articleBody: [t.lead, ...t.sections.map(([h, p]) => `${h}: ${p}`)].join('\n\n'),
-    about: { '@id': ctx.SITE + '/cndwn/#app' },
-    mentions: {
-      '@type': 'SoftwareApplication', name: `CNDWN ${r.version}`, softwareVersion: r.version, applicationCategory: 'LifestyleApplication',
-      operatingSystem: 'iOS 18.0 or later', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      ...(r.released ? { datePublished: r.released } : { creativeWorkStatus: 'Coming soon' }),
-    },
-  };
-  const html = page(ctx, {
-    lang, title: t.h1, desc: t.desc, canonical, alternates, type: 'newsArticle', field: r.field, ogType: 'article', modified: r.updated,
-    head: `<meta property="article:published_time" content="${r.published}">\n<meta property="article:modified_time" content="${r.updated}">\n${feedLink(lang)}`,
-    jsonLd: [article, breadcrumb(ctx, [['CNDWN', landing(lang)], [u.name, NEWS_PATH[lang]], [`CNDWN ${r.version}`, canonical]]), faqLd(qa)],
-    body,
-  });
-  return { path: canonical, html, alternates, type: 'newsArticle', modified: r.updated, priority: lang === 'en' ? 0.7 : 0.6 };
+  </div>
+</article>`;
 }
 
-function overviewPage(ctx, lang) {
-  const u = NEWS_UI[lang], canonical = NEWS_PATH[lang];
+function newsPage(ctx, lang) {
+  const u = NEWS_UI[lang], canonical = NEWS_PATH[lang], url = ctx.SITE + canonical;
   const upcoming = RELEASES.filter(r => !r.released);
+  const modified = RELEASES.map(r => r.updated).sort().at(-1);
+  const qa = [
+    ...upcoming.map(r => [fill(u.outQ, vars(r, lang)), fill(u.outNo, vars(r, lang))]),
+    ...RELEASES.flatMap(r => r.text[lang].faq),
+  ];
   const body = `<header class="page-head">
   <div class="wrap">
     <div class="crumbs"><a href="${landing(lang)}">CNDWN</a> › ${esc(u.name)}</div>
     <h1>${esc(u.h1)}</h1>
     <p class="lead">${esc(u.lead)} ${fill(esc(u.current), { v: CURRENT.version, d: time(lang, CURRENT.released) })}${upcoming.map(r => ' ' + esc(fill(u.next, { v: r.version }))).join('')}</p>
+    <p class="jump">${RELEASES.map(r => `<a href="#${anchor(r)}">${r.version}</a>`).join(' ')}</p>
   </div>
 </header>
+${RELEASES.map(r => article(r, lang)).join('\n')}
 <main>
-  <div class="releases">
-      ${RELEASES.map(r => row(r, lang, 'h2')).join('\n      ')}
-  </div>
   <section class="card">
     <h2>${esc(u.older)}</h2>
     <dl class="about-grid">
 ${OLDER.map(([v, d, text]) => `      <div><dt>${v} · ${time(lang, d)}</dt><dd>${esc(text[lang])}</dd></div>`).join('\n')}
     </dl>
   </section>
+  <section class="card">
+    <h2>${esc(u.faqH)}</h2>
+    ${faqHtml(qa)}
+  </section>
   ${band(lang)}
 </main>`;
-  const list = {
-    '@context': 'https://schema.org', '@type': 'ItemList', name: u.h1,
-    itemListElement: RELEASES.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.text[lang].h1, url: ctx.SITE + articlePath(r, lang) })),
+  const blog = {
+    '@context': 'https://schema.org', '@type': 'Blog', '@id': url + '#blog', name: u.h1, url, inLanguage: lang,
+    publisher: { '@id': ctx.SITE + '/#organization' }, about: { '@id': ctx.SITE + '/cndwn/#app' },
+    blogPost: RELEASES.map(r => {
+      const t = r.text[lang];
+      return {
+        '@type': 'BlogPosting', '@id': `${url}#${anchor(r)}`, url: `${url}#${anchor(r)}`, headline: t.h1, description: t.desc,
+        datePublished: r.published, dateModified: r.updated, author: { '@id': ctx.SITE + '/#founder' }, image: ctx.SITE + '/cndwn/og-image.png',
+        mentions: {
+          '@type': 'SoftwareApplication', name: `CNDWN ${r.version}`, softwareVersion: r.version, applicationCategory: 'LifestyleApplication',
+          operatingSystem: 'iOS 18.0 or later', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          ...(r.released ? { datePublished: r.released } : { creativeWorkStatus: 'Coming soon' }),
+        },
+      };
+    }),
   };
   const html = page(ctx, {
-    lang, title: u.title, desc: u.desc, canonical, alternates: { ...NEWS_PATH }, type: 'news', head: feedLink(lang),
-    jsonLd: [breadcrumb(ctx, [['CNDWN', landing(lang)], [u.name, canonical]]), list], body,
+    lang, title: u.title, desc: u.desc, canonical, alternates: { ...NEWS_PATH }, type: 'news', head: feedLink(lang), modified,
+    jsonLd: [breadcrumb(ctx, [['CNDWN', landing(lang)], [u.name, canonical]]), blog, faqLd(qa)], body,
   });
-  return { path: canonical, html, alternates: { ...NEWS_PATH }, type: 'news', priority: lang === 'en' ? 0.8 : 0.7 };
+  return { path: canonical, html, alternates: { ...NEWS_PATH }, type: 'news', modified, priority: lang === 'en' ? 0.8 : 0.7 };
 }
 
 function feed(ctx, lang) {
@@ -185,7 +170,7 @@ ${OLDER.map(([v, d, t]) => `- **${v}** (${d}): ${t.en}`).join('\n')}
 
 export function buildNews(ctx) {
   for (const r of RELEASES) for (const l of LANGS) if (!r.text[l]) throw new Error(`whats-new ${r.version}: no text for ${l}`);
-  const pages = LANGS.flatMap(l => [overviewPage(ctx, l), ...RELEASES.map(r => articlePage(ctx, r, l))]);
+  const pages = LANGS.map(l => newsPage(ctx, l));
   const files = [
     ...pages.map(p => ({ file: p.path.slice(1) + 'index.html', content: p.html })),
     ...LANGS.map(l => ({ file: `${NEWS_PATH[l].slice(1)}feed.xml`, content: feed(ctx, l) })),

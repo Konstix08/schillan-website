@@ -1,18 +1,20 @@
 /*
- * Renders the countdown pages ("How many days until Christmas?"), the
- * per-language overview of all countdowns, the days calculator and the
- * embeddable countdown widget from tools/countdowns-data.mjs.
+ * Renders the per-language countdown overview ("How many days until …?"), the
+ * days calculator and the embeddable widget from tools/countdowns-data.mjs.
  *
- * Pages are static: the HTML states the next date ("Christmas 2026 is on
- * Friday, 25 December 2026") and the dates for the coming years, which stay
- * true until that date passes; the day count itself runs live in the browser
- * (/cndwn/js/countdown.js), so pages never show a stale number. Rebuilding
- * after an occasion moves its "next date" on to the following year.
+ * All occasions of a language share one page. They used to have a page each,
+ * which made 134 near-identical pages: what Google's spam policies describe as
+ * doorway and scaled content abuse. Don't bring those back; the old URLs
+ * redirect to the occasion on the overview.
+ *
+ * The HTML states the exact dates; the day count runs live in the browser
+ * (/cndwn/js/countdown.js), so the page never shows a stale number. Rebuilding
+ * after an occasion moves its next date on to the following year.
  */
 import { EVENTS, UI, CALC, COUNTRY, HUB_PATH, CALC_PATH } from './countdowns-data.mjs';
 import { NEWS_PATH, NEWS_UI } from './whats-new-data.mjs';
 
-const YEARS_SHOWN = 5;
+const YEARS_SHOWN = 3;
 const APP_STORE = 'https://apps.apple.com/app/apple-store/id6455257754?pt=126072150&ct=countdowns&mt=8';
 const AUTONYM = { en: 'English', de: 'Deutsch', es: 'Español', fr: 'Français', ja: '日本語', it: 'Italiano', pt: 'Português' };
 const NAV = {
@@ -132,13 +134,7 @@ function fmtDate(lang, o) {
 // ---------------------------------------------------------------- helpers
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const fill = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
-function clip(s, max = 158) {
-  if (s.length <= max) return s;
-  const cut = s.slice(0, max - 1);
-  return cut.slice(0, cut.lastIndexOf(' ') > 80 ? cut.lastIndexOf(' ') : cut.length).replace(/[,;:]$/, '') + '…';
-}
 const pathOf = (lang, slug) => `/cndwn/${lang === 'en' ? '' : lang + '/'}${slug}/`;
 
 // data attributes the live counter reads: all-day dates or exact instants
@@ -150,7 +146,7 @@ function cdAttrs(lang, occ) {
 
 function i18nScript(lang) {
   const u = UI[lang];
-  const strings = { locale: COUNTRY[lang].locale, day: u.day, days: u.days, until: u.until, today: u.today, weeksVal: u.weeksVal, sleepsVal: u.sleepsVal, hoursVal: u.hoursVal };
+  const strings = { locale: COUNTRY[lang].locale, day: u.day, days: u.days, until: u.until, today: u.today };
   return `<script type="application/json" id="cd-i18n">${JSON.stringify(strings)}</script>`;
 }
 
@@ -183,15 +179,19 @@ function colorsOf(event) {
   return [c, 1.05 / (l + 0.05) > (l + 0.05) / (luminance(INK) + 0.05) ? '#ffffff' : INK];
 }
 
-function tile(lang, event, t, occ) {
+const anchorOf = (lang, t) => `${HUB_PATH[lang]}#${t.slug}`;
+
+// On the overview a tile is the occasion's anchor; elsewhere it links there.
+function tile(lang, event, t, occ, linked) {
   const [c, ci] = colorsOf(event);
   const u = UI[lang];
+  const tag = linked ? 'a' : 'div';
   return `
-      <li><a href="${pathOf(lang, t.slug)}" style="--c:${c};--ci:${ci}" ${cdAttrs(lang, occ)}>
+      <li${linked ? '' : ` id="${t.slug}"`}><${tag}${linked ? ` href="${anchorOf(lang, t)}"` : ''} class="tile" style="--c:${c};--ci:${ci}" ${cdAttrs(lang, occ)}>
         <span class="n">${esc(t.name)}</span>
         <span class="d">${esc(fmtDate(lang, occ[0]))}</span>
         <span class="c"><span class="not-today"><span data-cd-days>–</span> <span data-cd-unit>${esc(u.days)}</span></span><span class="is-today">${esc(u.today)}</span></span>
-      </a></li>`;
+      </${tag}></li>`;
 }
 
 export function countdownScripts(lang) {
@@ -310,106 +310,6 @@ const faqLd = qa => ({
 });
 const faqHtml = qa => `<div class="faq">\n${qa.map(([q, a], i) => `      <details${i === 0 ? ' open' : ''}>\n        <summary>${esc(q)}</summary>\n        <p>${esc(a)}</p>\n      </details>`).join('\n')}\n    </div>`;
 
-// ---------------------------------------------------------------- event page
-
-function eventPage(ctx, event, lang, now, langEvents) {
-  const t = event.langs[lang];
-  const u = UI[lang];
-  const occ = upcoming(event, lang, now);
-  const next = occ[0];
-  const canonical = pathOf(lang, t.slug);
-  const alternates = Object.fromEntries(Object.entries(event.langs).map(([l, v]) => [l, pathOf(l, v.slug)]));
-  const vars = { the: t.the, The: cap(t.the), Y: next.year, date: fmtDate(lang, next) };
-  const answer = fill(u.answer, vars);
-
-  const qa = [[fill(u.qWhen, { ...vars, Y: occ[1].year }), fill(u.aWhen, { the: t.the, The: cap(t.the), Y: occ[1].year, date: fmtDate(lang, occ[1]) })]];
-  if (t.holiday !== null) qa.push([fill(u.qHoliday, vars), fill(t.holiday ? u.aYes : u.aNo, vars)]);
-  qa.push([fill(u.qIphone, vars), u.aIphone]);
-
-  const title = `${t.q} | CNDWN`;
-  const desc = clip(`${answer} ${t.about}`);
-  const embedUrl = `${ctx.SITE}/cndwn/embed/?c=${lang}/${t.slug}`;
-  const snippet = `<iframe src="${embedUrl}" width="360" height="200" style="border:0;max-width:100%" loading="lazy" title="${esc(t.q)}"></iframe>\n<p><a href="${ctx.SITE}${canonical}">${esc(t.q)}</a> – ${esc(u.byCndwn)}</p>`;
-  const others = langEvents.filter(e => e.event !== event).map(e =>
-    `<li><a href="${pathOf(lang, e.t.slug)}">${esc(e.t.name)}</a></li>`).join('\n        ');
-
-  const body = `<header class="page-head cd-head">
-  <div class="wrap">
-    <div class="crumbs"><a href="/cndwn/${lang === 'en' ? '' : lang + '/'}">CNDWN</a> › <a href="${HUB_PATH[lang]}">${esc(u.hubBreadcrumb)}</a> › ${esc(t.name)}</div>
-    <h1>${esc(t.q)}</h1>
-    <div class="counter" ${cdAttrs(lang, occ)}>
-      <div class="is-today">${esc(u.today)}</div>
-      <div class="not-today"><span class="num" data-cd-days>–</span><span class="unit" data-cd-unit>${esc(u.days)}</span></div>
-      <div class="foot">
-        <div data-cd-until>${esc(fill(u.until, { date: vars.date }))}</div>
-        <div class="clock not-today" data-cd-clock></div>
-      </div>
-    </div>
-  </div>
-</header>
-<main>
-  <section class="card">
-    <p class="answer"><strong>${esc(answer)}</strong> ${esc(t.about)}</p>
-  </section>
-
-  <section class="card">
-    <h2>${esc(u.otherWays)}</h2>
-    <div class="ways" ${cdAttrs(lang, occ)}>
-      <div><b>${esc(u.weeks)}</b><span data-cd-weeks>–</span></div>
-      <div><b>${esc(u.sleeps)}</b><span data-cd-sleeps>–</span></div>
-      <div><b>${esc(u.hours)}</b><span data-cd-hours>–</span></div>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>${esc(u.datesH)}</h2>
-    <table class="dates">
-      <thead><tr><th>${esc(u.year)}</th><th>${esc(u.date)}</th></tr></thead>
-      <tbody>
-${occ.map(o => `        <tr><td>${o.year}</td><td>${esc(fmtDate(lang, o))}</td></tr>`).join('\n')}
-      </tbody>
-    </table>
-  </section>
-
-  <section class="app-band">
-    <img class="icon" src="/cndwn/img/app-icon.png" width="104" height="104" alt="CNDWN app icon">
-    <div>
-      <h2>${esc(u.ctaH)}</h2>
-      <p>${esc(u.ctaP)}</p>
-      ${badge(lang)}
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>${esc(u.faqH)}</h2>
-    ${faqHtml(qa)}
-  </section>
-
-  <section class="card">
-    <h2>${esc(u.embedH)}</h2>
-    <p>${esc(u.embedP)}</p>
-    <textarea class="code" readonly id="embed-code">${esc(snippet)}</textarea>
-    <button class="btn" type="button" data-copy="embed-code" data-copied="${esc(u.copied)}">${esc(u.copy)}</button>
-  </section>
-
-  <section class="card">
-    <h2>${esc(u.moreH)}</h2>
-    <ul class="chips">
-        ${others}
-        <li><a href="${HUB_PATH[lang]}">${esc(u.allLink)} →</a></li>
-        <li><a href="${CALC_PATH[lang]}">${esc(u.calcLink)}</a></li>
-    </ul>
-  </section>
-</main>`;
-
-  const html = page(ctx, {
-    lang, title, desc, canonical, alternates, type: 'countdown',
-    jsonLd: [breadcrumb(ctx, [['CNDWN', `/cndwn/${lang === 'en' ? '' : lang + '/'}`], [u.hubBreadcrumb, HUB_PATH[lang]], [t.name, canonical]]), faqLd(qa)],
-    body, scripts: countdownScripts(lang), field: colorsOf(event),
-  });
-  return { path: canonical, html, alternates, type: 'countdown', priority: lang === 'en' ? 0.7 : 0.6 };
-}
-
 // ---------------------------------------------------------------- overview
 
 function hubPage(ctx, lang, langEvents) {
@@ -427,6 +327,12 @@ function hubPage(ctx, lang, langEvents) {
 <ul class="tiles lead-first">${items}
 </ul>
 <main>
+  <section class="card">
+    <h2>${esc(u.datesH)}</h2>
+    <dl class="about-grid dates-list">
+${langEvents.map(({ t, occ }) => `      <div><dt>${esc(t.name)}</dt><dd><p>${esc(t.about)}</p><ul>${occ.map(o => `<li>${esc(fmtDate(lang, o))}</li>`).join('')}</ul></dd></div>`).join('\n')}
+    </dl>
+  </section>
   <section class="app-band">
     <img class="icon" src="/cndwn/img/app-icon.png" width="104" height="104" alt="CNDWN app icon">
     <div>
@@ -436,13 +342,9 @@ function hubPage(ctx, lang, langEvents) {
     </div>
   </section>
 </main>`;
-  const itemList = {
-    '@context': 'https://schema.org', '@type': 'ItemList', name: u.hubH1,
-    itemListElement: langEvents.map(({ t }, i) => ({ '@type': 'ListItem', position: i + 1, name: t.q, url: ctx.SITE + pathOf(lang, t.slug) })),
-  };
   const html = page(ctx, {
     lang, title: `${u.hubTitle} | CNDWN`, desc: u.hubDesc, canonical: HUB_PATH[lang], alternates, type: 'countdownHub',
-    jsonLd: [breadcrumb(ctx, [['CNDWN', `/cndwn/${lang === 'en' ? '' : lang + '/'}`], [u.hubBreadcrumb, HUB_PATH[lang]]]), itemList],
+    jsonLd: [breadcrumb(ctx, [['CNDWN', `/cndwn/${lang === 'en' ? '' : lang + '/'}`], [u.hubBreadcrumb, HUB_PATH[lang]]])],
     body, scripts: countdownScripts(lang),
   });
   return { path: HUB_PATH[lang], html, alternates: { ...HUB_PATH }, type: 'countdownHub', priority: lang === 'en' ? 0.8 : 0.7 };
@@ -543,9 +445,9 @@ function calcPage(ctx, lang) {
 
 function embedPage(all) {
   const data = {};
-  for (const { lang, t, occ, event, path } of all) {
+  for (const { lang, t, occ, event } of all) {
     data[`${lang}/${t.slug}`] = {
-      q: t.q, e: event.emoji, u: path, l: lang, c: colorsOf(event),
+      q: t.q, e: event.emoji, u: anchorOf(lang, t), l: lang, c: colorsOf(event),
       ...(occ[0].day ? { d: occ.map(o => iso(o.day)).join(',') } : { i: occ.map(o => o.instant.toISOString()).join(',') }),
     };
   }
@@ -600,7 +502,7 @@ function embedPage(all) {
   box.innerHTML = '<div class="is-today"></div><div class="not-today"><span class="num" data-cd-days>–</span><span class="unit" data-cd-unit></span>' +
     '<div class="clock" data-cd-clock></div></div><div class="until" data-cd-until></div>';
   box.querySelector('.is-today').textContent = s.today;
-  var by = document.createElement('a'); by.className = 'by'; by.target = '_blank'; by.rel = 'noopener';
+  var by = document.createElement('a'); by.className = 'by'; by.target = '_blank'; by.rel = 'noopener nofollow';
   by.href = 'https://schillan.com' + item.u; by.textContent = s.by;
   w.appendChild(t); w.appendChild(box); w.appendChild(by);
   var i18n = document.createElement('script'); i18n.type = 'application/json'; i18n.id = 'cd-i18n';
@@ -619,6 +521,7 @@ function embedPage(all) {
 export function buildCountdownPages(ctx, now = new Date()) {
   const pages = [];
   const all = [];
+  const redirects = [];
   for (const lang of Object.keys(UI)) {
     const langEvents = EVENTS.filter(e => e.langs[lang])
       .map(event => ({ event, t: event.langs[lang], occ: upcoming(event, lang, now) }))
@@ -628,14 +531,13 @@ export function buildCountdownPages(ctx, now = new Date()) {
         return ta - tb;
       });
     for (const le of langEvents) {
-      const p = eventPage(ctx, le.event, lang, now, langEvents);
-      pages.push(p);
-      all.push({ lang, ...le, path: p.path });
+      all.push({ lang, ...le });
+      redirects.push({ from: pathOf(lang, le.t.slug), to: anchorOf(lang, le.t), lang });
     }
     pages.push(hubPage(ctx, lang, langEvents));
     pages.push(calcPage(ctx, lang));
   }
-  return { pages, embedHtml: embedPage(all) };
+  return { pages, redirects, embedHtml: embedPage(all) };
 }
 
 // Color tiles for the next `count` occasions in a language, soonest first, for linking from other pages.
@@ -645,7 +547,7 @@ export function nextCountdowns(lang, count, now = new Date()) {
     .sort(({ occ: [a] }, { occ: [b] }) => (a.day ? Date.UTC(a.day.y, a.day.m - 1, a.day.d) : +a.instant)
       - (b.day ? Date.UTC(b.day.y, b.day.m - 1, b.day.d) : +b.instant))
     .slice(0, count)
-    .map(({ e, occ }) => tile(lang, e, e.langs[lang], occ));
+    .map(({ e, occ }) => tile(lang, e, e.langs[lang], occ, true));
 }
 
 export { upcoming, seasonInstant, easter, occurrence, page, breadcrumb, faqLd, faqHtml, badge, esc };

@@ -7,45 +7,45 @@
   <updated>2026-12-29T00:00:00Z</updated>
   <author><name>Konstantin Schillhahn</name></author>
   <entry>
-    <id>https://schillan.com/cndwn/whats-new/3-2/</id>
+    <id>https://schillan.com/cndwn/whats-new/#v3-2</id>
     <title>CNDWN 3.2: widgets that count in days, weeks, months or years</title>
-    <link href="https://schillan.com/cndwn/whats-new/3-2/"/>
+    <link href="https://schillan.com/cndwn/whats-new/#v3-2"/>
     <published>2026-12-29T00:00:00Z</published>
     <updated>2026-12-29T00:00:00Z</updated>
     <summary>CNDWN 3.2 adds Days, Weeks, Months and Years widget styles, lets you pick the units of each countdown and brings the same options to Apple Watch.</summary>
     <content type="html">&lt;p&gt;A user asked for a widget that simply shows the days left. Version 3.2 adds that, along with a choice of units for every countdown.&lt;/p&gt;&lt;p&gt;Version 3.2 is not in the App Store yet. The current version is 3.1.&lt;/p&gt;&lt;h2&gt;Four new widget styles&lt;/h2&gt;&lt;p&gt;The Text style always starts with the biggest unit, so a date 272 days away reads “9 months” or similar. The new styles Days, Weeks, Months and Years each show one whole number instead, such as 272 days or 39 weeks. They work in Home Screen and Lock Screen widgets.&lt;/p&gt;&lt;h2&gt;Choose the units of each countdown&lt;/h2&gt;&lt;p&gt;Every countdown gets a Units setting: years, months, weeks, days, hours, minutes and seconds. A unit you remove is added to the next smaller one. Without weeks, you see 1 month 8 days instead of 1 month 1 week 1 day. The app and its widgets follow your choice on iPhone, iPad, Mac, Apple Watch and Apple TV. Weeks are new and start switched off, so your existing countdowns look the same as before.&lt;/p&gt;&lt;h2&gt;The last day counts as 1&lt;/h2&gt;&lt;p&gt;Single numbers are now rounded up. With 271 days and 9 hours to go you see 272 days, and the last day reads 1 day until the end instead of 0. Seconds are not rounded.&lt;/p&gt;&lt;h2&gt;A widget that always shows the next countdown&lt;/h2&gt;&lt;p&gt;Turn on “Counter ending next” in the settings of a Home Screen or Lock Screen widget and it shows whichever countdown ends soonest. When that one is over, it moves on to the next.&lt;/p&gt;&lt;h2&gt;Apple Watch and Apple TV&lt;/h2&gt;&lt;p&gt;The Apple Watch complication gets the same styles as the Lock Screen widget: timer, text, date, days, weeks, months, years and progress as a ring, bar or percentage. You can also mark favorites on the watch with a swipe. On Apple TV you can now set units and text color.&lt;/p&gt;&lt;h2&gt;End times to the second&lt;/h2&gt;&lt;p&gt;With “Set Seconds” you choose the exact second a countdown ends. Leave it off and the countdown ends on the full minute.&lt;/p&gt;&lt;h2&gt;Fixed&lt;/h2&gt;&lt;p&gt;The notification for the end of a countdown came one hour early. Editing a repeating countdown deleted its notifications. Deleting a countdown left its Live Activity running. A removed background photo stayed visible.&lt;/p&gt;</content>
   </entry>
   <entry>
-    <id>https://schillan.com/cndwn/whats-new/3-1/</id>
+    <id>https://schillan.com/cndwn/whats-new/#v3-1</id>
     <title>CNDWN 3.1: shared countdowns open right in the app</title>
-    <link href="https://schillan.com/cndwn/whats-new/3-1/"/>
+    <link href="https://schillan.com/cndwn/whats-new/#v3-1"/>
     <published>2026-12-29T00:00:00Z</published>
     <updated>2026-12-29T00:00:00Z</updated>
     <summary>CNDWN 3.1 opens shared countdown links directly in the app, teaches Siri its phrases in every app language and translates times in notifications.</summary>
     <content type="html">&lt;p&gt;A smaller update after 3.0: links open where they should, and Siri and notifications speak your language.&lt;/p&gt;&lt;p&gt;In the App Store since August 22, 2026&lt;/p&gt;&lt;h2&gt;Shared links open in the app&lt;/h2&gt;&lt;p&gt;Tap a countdown link someone sent you and CNDWN opens with that countdown. Before, the link went to the browser first and from there to the app, which often failed inside apps like Instagram.&lt;/p&gt;&lt;h2&gt;Siri in every app language&lt;/h2&gt;&lt;p&gt;The Siri phrases for creating a countdown, asking for the time left or starting a Live Activity now work in English, German, Spanish, French, Italian, Japanese, Portuguese and Simplified Chinese.&lt;/p&gt;&lt;h2&gt;Translated times&lt;/h2&gt;&lt;p&gt;Durations in Siri’s answers and in notifications now follow your language, for example “2 Tg. 3 Std.” in German instead of “2d 3h”.&lt;/p&gt;&lt;h2&gt;Fixed&lt;/h2&gt;&lt;p&gt;Percentages use the decimal separator of your region. Countdowns with a percent sign in their name can be shared again.&lt;/p&gt;</content>
   </entry>
   <entry>
-    <id>https://schillan.com/cndwn/whats-new/3-0/</id>
+    <id>https://schillan.com/cndwn/whats-new/#v3-0</id>
     <title>CNDWN 3.0: repeating countdowns, gradients and Instagram</title>
-    <link href="https://schillan.com/cndwn/whats-new/3-0/"/>
+    <link href="https://schillan.com/cndwn/whats-new/#v3-0"/>
     <published>2026-12-29T00:00:00Z</published>
     <updated>2026-12-29T00:00:00Z</updated>
     <summary>CNDWN 3.0 brings repeating countdowns, gradient backgrounds, a color for each countdown, Siri and Shortcuts, and sharing to Instagram Stories.</summary>
     <content type="html">&lt;p&gt;The biggest update so far. Countdowns can repeat, look different from each other and go straight into your Instagram Story.&lt;/p&gt;&lt;p&gt;In the App Store since August 7, 2026&lt;/p&gt;&lt;h2&gt;Repeating countdowns&lt;/h2&gt;&lt;p&gt;Birthdays, paydays or weekly training: when a repeating countdown ends, it starts again for the next date. You choose the rhythm, from minutes to years, including steps such as every 2 weeks.&lt;/p&gt;&lt;h2&gt;A color for each countdown&lt;/h2&gt;&lt;p&gt;Custom colors used to be one switch for the whole app. Now you decide for each countdown whether it has its own color.&lt;/p&gt;&lt;h2&gt;Gradients and cropped photos&lt;/h2&gt;&lt;p&gt;Besides a color or a photo, the background can be a gradient with two or more colors in one of eight directions. You can crop photos separately for portrait, square and landscape, so they fit the full screen, small widgets and wide widgets.&lt;/p&gt;&lt;h2&gt;Sharing to Instagram&lt;/h2&gt;&lt;p&gt;Every countdown becomes a card whose units and look you can change. Send it to your Instagram Story, save it as an image, copy the link or show a QR code.&lt;/p&gt;&lt;h2&gt;Siri and Shortcuts&lt;/h2&gt;&lt;p&gt;Create a countdown, ask how long is left or what ends next, and start Live Activities by voice or in the Shortcuts app.&lt;/p&gt;&lt;h2&gt;Your own order&lt;/h2&gt;&lt;p&gt;Drag countdowns into the order you want, or sort them by end date, start date or name.&lt;/p&gt;&lt;h2&gt;Two more languages&lt;/h2&gt;&lt;p&gt;CNDWN is now also available in Italian and Portuguese.&lt;/p&gt;</content>
   </entry>
   <entry>
-    <id>https://schillan.com/cndwn/whats-new/2-2/</id>
+    <id>https://schillan.com/cndwn/whats-new/#v2-2</id>
     <title>CNDWN 2.2: Apple Watch complications and every emoji</title>
-    <link href="https://schillan.com/cndwn/whats-new/2-2/"/>
+    <link href="https://schillan.com/cndwn/whats-new/#v2-2"/>
     <published>2026-12-29T00:00:00Z</published>
     <updated>2026-12-29T00:00:00Z</updated>
     <summary>CNDWN 2.2 puts countdowns on your Apple Watch face, opens the system emoji keyboard for icons and adds large single-unit views on Apple TV.</summary>
     <content type="html">&lt;p&gt;Your countdowns move onto the watch face, and you can pick any emoji your keyboard has.&lt;/p&gt;&lt;p&gt;In the App Store since July 1, 2026&lt;/p&gt;&lt;h2&gt;Complications for Apple Watch&lt;/h2&gt;&lt;p&gt;There are two: one shows a countdown of your choice, the other always shows the one that ends next. You add them to a watch face like any other complication.&lt;/p&gt;&lt;h2&gt;The full emoji keyboard&lt;/h2&gt;&lt;p&gt;When you choose an icon for a countdown, the emoji keyboard of your iPhone or iPad opens. That gives you every emoji your system knows, including the newest ones.&lt;/p&gt;&lt;h2&gt;Large numbers on Apple TV&lt;/h2&gt;&lt;p&gt;On Apple TV a countdown can now fill the screen with a single unit, such as only days or only hours.&lt;/p&gt;</content>
   </entry>
   <entry>
-    <id>https://schillan.com/cndwn/whats-new/2-0/</id>
+    <id>https://schillan.com/cndwn/whats-new/#v2-0</id>
     <title>CNDWN 2.0: your own photo behind every countdown</title>
-    <link href="https://schillan.com/cndwn/whats-new/2-0/"/>
+    <link href="https://schillan.com/cndwn/whats-new/#v2-0"/>
     <published>2026-12-29T00:00:00Z</published>
     <updated>2026-12-29T00:00:00Z</updated>
     <summary>CNDWN 2.0 lets you set a color or your own photo as the background of each countdown and updates the app for iOS 26.</summary>
