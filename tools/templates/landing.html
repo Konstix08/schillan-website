@@ -6,8 +6,8 @@
 <title>CNDWN — Beautiful Countdown &amp; Countup App for iPhone, iPad, Mac &amp; Apple Watch</title>
 <meta name="description" content="CNDWN is a privacy-first countdown and countup app for Apple devices. Count down to birthdays, holidays, trips and deadlines with progress bars, Home Screen, Lock Screen and StandBy widgets, Live Activities, iCloud sync, custom colors, calendar &amp; reminders import and sharing. Every feature free, no in-app purchases. No ads, no trackers.">
 <meta name="robots" content="noindex"><!-- template only; generated pages are indexable -->
-<meta name="theme-color" content="#5b6cff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#2438d8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2438d8" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://schillan.com/cndwn/">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="keywords" content="countdown app, countup app, countdown widget, progress bar, iPhone countdown, days until, event countdown, Lock Screen widget, Home Screen widget, StandBy widget, Live Activity, iCloud countdown, Apple Watch countdown, birthday countdown, holiday countdown, vacation countdown, calendar countdown, reminders countdown">
@@ -175,266 +175,18 @@
 }
 </script>
 
-<style>
-  :root {
-    --bg: #f5f5f7;
-    --bg-2: #ffffff;
-    --card: #ffffff;
-    --text: #1d1d1f;
-    --muted: #6e6e73;
-    --accent: #5b6cff;
-    --accent-2: #9b5bff;
-    --border: #e3e3e8;
-    --maxw: 1080px;
-    --radius: 22px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0b0b0f;
-      --bg-2: #121218;
-      --card: #17171d;
-      --text: #f5f5f7;
-      --muted: #9a9aa2;
-      --accent: #7d8bff;
-      --accent-2: #b885ff;
-      --border: #26262e;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-    font-size: 17px;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
-
-  /* ---------- Language visibility ---------- */
-  body[data-lang="en"] [lang]:not([lang="en"]),
-  body[data-lang="de"] [lang]:not([lang="de"]),
-  body[data-lang="es"] [lang]:not([lang="es"]),
-  body[data-lang="fr"] [lang]:not([lang="fr"]),
-  body[data-lang="ja"] [lang]:not([lang="ja"]),
-  body[data-lang="it"] [lang]:not([lang="it"]),
-  body[data-lang="pt"] [lang]:not([lang="pt"]) { display: none !important; }
-
-  /* ---------- Nav ---------- */
-  nav.site {
-    position: sticky; top: 0; z-index: 50;
-    backdrop-filter: saturate(180%) blur(18px);
-    -webkit-backdrop-filter: saturate(180%) blur(18px);
-    background: color-mix(in srgb, var(--bg) 78%, transparent);
-    border-bottom: 1px solid var(--border);
-  }
-  nav.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
-  .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: 0.16em; font-size: 21px; color: var(--text); }
-  .brand:hover { text-decoration: none; }
-  .brand .mark { width: 34px; height: 34px; border-radius: 9px; display: inline-block; box-shadow: 0 2px 8px rgba(0,0,0,0.16); }
-  .brand img.mark { object-fit: cover; }
-  .nav-right { display: flex; align-items: center; gap: 22px; }
-  .nav-links { display: flex; align-items: center; gap: 24px; font-size: 15px; }
-  .nav-links a { color: var(--muted); font-weight: 500; }
-  .nav-links a:hover { color: var(--text); text-decoration: none; }
-  @media (max-width: 720px) { .nav-links { display: none; } }
-
-  /* ---------- Language switch ---------- */
-  .lang-switch { position: relative; }
-  .lang-switch summary {
-    list-style: none; cursor: pointer; user-select: none;
-    display: inline-flex; align-items: center; gap: 6px;
-    background: color-mix(in srgb, var(--muted) 16%, transparent); color: var(--text);
-    font: inherit; font-weight: 600; font-size: 13px;
-    padding: 7px 14px; border-radius: 999px; line-height: 1;
-  }
-  .lang-switch summary::-webkit-details-marker { display: none; }
-  .lang-switch summary::after {
-    content: ""; display: block; flex: none;
-    width: 10px; height: 10px;
-    background: var(--muted);
-    clip-path: polygon(18% 26%, 50% 74%, 82% 26%, 82% 41%, 50% 59%, 18% 41%);
-  }
-  .lang-switch[open] summary::after {
-    clip-path: polygon(18% 74%, 50% 26%, 82% 74%, 82% 59%, 50% 41%, 18% 59%);
-  }
-  .lang-switch .lang-menu {
-    position: absolute; top: calc(100% + 8px); right: 0; z-index: 60;
-    display: flex; flex-direction: column; min-width: 150px; gap: 2px;
-    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-    box-shadow: 0 12px 32px rgba(0,0,0,0.18); padding: 6px;
-  }
-  .lang-switch .lang-menu a, .lang-switch .lang-menu button {
-    display: block; width: 100%; text-align: left; border: none; background: transparent; cursor: pointer;
-    color: var(--text); font: inherit; font-size: 14px; font-weight: 500;
-    padding: 9px 12px; border-radius: 9px; text-decoration: none;
-  }
-  .lang-switch .lang-menu a:hover, .lang-switch .lang-menu button:hover,
-  .lang-switch .lang-menu a:focus-visible, .lang-switch .lang-menu button:focus-visible {
-    background: color-mix(in srgb, var(--muted) 14%, transparent); text-decoration: none;
-  }
-  .lang-switch .lang-menu a.active, .lang-switch .lang-menu button.active { color: var(--accent); font-weight: 700; }
-
-  /* ---------- Hero ---------- */
-  .hero { position: relative; text-align: center; padding: 76px 0 64px; overflow: hidden; }
-  .hero::before {
-    content: ""; position: absolute; inset: -40% -20% auto -20%; height: 620px;
-    background: radial-gradient(60% 60% at 50% 0%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%),
-                radial-gradient(50% 50% at 80% 10%, color-mix(in srgb, var(--accent-2) 30%, transparent), transparent 70%);
-    z-index: 0; pointer-events: none;
-  }
-  .hero .wrap { position: relative; z-index: 1; }
-  .hero h1 {
-    font-size: clamp(38px, 7vw, 64px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 800;
-    margin: 0 auto 20px; max-width: 15ch; padding-top: 8px;
-  }
-  .hero h1 .grad {
-    background: linear-gradient(120deg, var(--accent), var(--accent-2));
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .hero .sub { font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); max-width: 46ch; margin: 0 auto 32px; }
-  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; align-items: center; }
-
-  /* Official App Store badge */
-  .badge-link { display: inline-flex; align-items: center; transition: transform 0.18s ease, opacity 0.18s ease; }
-  .badge-link:hover { text-decoration: none; transform: translateY(-1px); opacity: 0.9; }
-  .badge-link img { height: 54px; width: auto; display: block; }
-  .ghost-btn { color: var(--text); background: var(--card); border: 1px solid var(--border); padding: 14px 24px; border-radius: 14px; font-weight: 600; }
-  .ghost-btn:hover { text-decoration: none; border-color: var(--accent); }
-  .platform-note { margin-top: 20px; color: var(--muted); font-size: 14px; }
-  .rating-note { margin-top: 8px; color: var(--muted); font-size: 13.5px; }
-  .rating-note .stars { color: #ff9f0a; letter-spacing: 1px; }
-
-  /* Hero — real, frameless iPhone screenshot */
-  .devices { position: relative; z-index: 1; margin: 48px auto 0; max-width: 288px; }
-  .shot { width: 100%; height: auto; display: block; filter: drop-shadow(0 34px 60px rgba(30,30,70,0.42)); }
-
-  /* ---------- Screenshot gallery ---------- */
-  .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 56px; max-width: 720px; margin: 0 auto; }
-  .gallery figure { margin: 0; width: 236px; max-width: 44vw; text-align: center; }
-  .gallery img { width: 100%; height: auto; display: block; filter: drop-shadow(0 26px 46px rgba(30,30,70,0.34)); }
-  .gallery figcaption { margin-top: 20px; font-weight: 600; font-size: 16px; color: var(--text); }
-  @media (max-width: 520px) { .gallery figure { width: 220px; max-width: 70vw; } }
-
-  /* ---------- Section shells ---------- */
-  section.block { padding: 68px 0; }
-  section.alt { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .section-head { text-align: center; max-width: 42ch; margin: 0 auto 46px; }
-  .section-head h2 { font-size: clamp(28px, 4.4vw, 40px); letter-spacing: -0.02em; margin: 0 0 14px; line-height: 1.12; }
-  .section-head p { color: var(--muted); font-size: 18px; margin: 0; }
-
-  /* ---------- Feature grid ---------- */
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  @media (max-width: 860px) { .features { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
-  .feature {
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 26px 24px; transition: transform 0.18s ease, box-shadow 0.18s ease;
-  }
-  .feature:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(40,40,90,0.4); }
-  .feature .ico {
-    width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; margin-bottom: 16px;
-  }
-  .feature .ico svg { width: 24px; height: 24px; }
-  .feature h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -0.01em; }
-  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
-
-  /* ---------- Tutorials / guides grid ---------- */
-  .guides { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  @media (max-width: 720px) { .guides { grid-template-columns: 1fr; } }
-  .popular { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; padding: 0; margin: 0 auto; max-width: 860px; }
-  .popular a { display: inline-flex; gap: 8px; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 10px 16px; color: var(--text); font-weight: 600; font-size: 15px; }
-  .popular a:hover { text-decoration: none; border-color: var(--accent); }
-  .popular-more { text-align: center; margin: 22px 0 0; font-weight: 600; }
-  .guide-card {
-    display: block; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 24px 26px; transition: transform 0.18s ease, box-shadow 0.18s ease;
-  }
-  .guide-card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(40,40,90,0.4); }
-  .guide-card .tag {
-    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-    color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent);
-    padding: 4px 11px; border-radius: 999px; margin-bottom: 12px;
-  }
-  .guide-card h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.01em; color: var(--text); }
-  .guide-card p { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; }
-  .guide-card .go { font-size: 14px; font-weight: 700; color: var(--accent); }
-
-  /* ---------- Steps ---------- */
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  @media (max-width: 720px) { .steps { grid-template-columns: 1fr; } }
-  .step { text-align: center; padding: 8px; }
-  .step .n {
-    width: 52px; height: 52px; margin: 0 auto 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 20px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  }
-  .step h3 { margin: 0 0 6px; font-size: 19px; }
-  .step p { margin: 0; color: var(--muted); font-size: 15.5px; }
-
-  /* ---------- Privacy banner ---------- */
-  .privacy-banner {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
-    border-radius: 28px; padding: 52px 40px; text-align: center;
-  }
-  .privacy-banner h2 { font-size: clamp(26px, 4vw, 36px); margin: 0 0 14px; letter-spacing: -0.02em; }
-  .privacy-banner p { margin: 0 auto 26px; max-width: 54ch; font-size: 18px; opacity: 0.95; }
-  .privacy-pills { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .privacy-pills span { background: rgba(255,255,255,0.18); padding: 9px 18px; border-radius: 999px; font-weight: 600; font-size: 15px; backdrop-filter: blur(6px); }
-
-  /* ---------- About ---------- */
-  .about-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 32px; max-width: 760px; margin: 0 auto; }
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0; }
-  @media (max-width: 640px) { .about-grid { grid-template-columns: 1fr; } }
-  .about-grid > div { padding: 18px 0; border-bottom: 1px solid var(--border); }
-  .about-grid > div:nth-last-child(-n+2) { border-bottom: none; }
-  @media (max-width: 640px) { .about-grid > div:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); } .about-grid > div:last-child { border-bottom: none; } }
-  .about-grid dt { margin: 0 0 4px; color: var(--muted); font-size: 13.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-  .about-grid dd { margin: 0; font-size: 17px; font-weight: 600; }
-
-  /* ---------- FAQ ---------- */
-  .faq { max-width: 760px; margin: 0 auto; }
-  .faq details {
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-    padding: 4px 22px; margin-bottom: 14px;
-  }
-  .faq summary {
-    cursor: pointer; list-style: none; font-weight: 600; font-size: 18px; padding: 18px 0;
-    display: flex; justify-content: space-between; align-items: center; gap: 16px;
-  }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; font-size: 26px; color: var(--accent); font-weight: 400; transition: transform 0.2s; line-height: 1; flex: none; }
-  .faq details[open] summary::after { transform: rotate(45deg); }
-  .faq details p { margin: 0 0 20px; color: var(--muted); font-size: 16px; }
-
-  /* ---------- Final CTA ---------- */
-  .final-cta { text-align: center; padding: 82px 0; }
-  .final-cta h2 { font-size: clamp(30px, 5vw, 46px); letter-spacing: -0.02em; margin: 0 0 16px; }
-  .final-cta p { color: var(--muted); font-size: 19px; margin: 0 auto 32px; max-width: 42ch; }
-
-  /* ---------- Footer ---------- */
-  footer.site { border-top: 1px solid var(--border); padding: 44px 0; color: var(--muted); font-size: 14.5px; }
-  footer.site .wrap { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center; }
-  footer.site .flinks { display: flex; gap: 22px; flex-wrap: wrap; }
-  footer.site a { color: var(--muted); }
-  footer.site a:hover { color: var(--text); }
-</style>
+<link rel="stylesheet" href="/css/site.css">
 </head>
-<body data-lang="en">
+<body class="cndwn" data-lang="en">
 
 <nav class="site">
   <div class="wrap">
-    <div style="display:flex;align-items:center;gap:10px;">
+    <div class="brand-row">
       <a class="brand" href="/cndwn/">
         <img class="mark" src="img/app-icon.png" width="34" height="34" alt="CNDWN app icon">
         CNDWN
       </a>
-      <a href="/" style="color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap;">by Schillan</a>
+      <a href="/" class="by">by Schillan</a>
     </div>
     <div class="nav-right">
       <div class="nav-links">
@@ -459,123 +211,112 @@
 <!-- ==================== HERO ==================== -->
 <header class="hero">
   <div class="wrap">
-    <h1>
-      <span lang="en">Count down to <span class="grad">what matters</span> most</span>
-      <span lang="de">Zähl herunter zu dem, <span class="grad">was zählt</span></span>
-      <span lang="es">Cuenta atrás para <span class="grad">lo que importa</span></span><span lang="fr">Compte à rebours pour <span class="grad">ce qui compte</span> vraiment</span><span lang="ja"><span class="grad">大切な瞬間</span>までカウントダウン</span><span lang="it">Il conto alla rovescia per <span class="grad">ciò che conta</span> davvero</span><span lang="pt">A contagem decrescente para <span class="grad">o que mais importa</span></span>
-    </h1>
-    <p class="sub">
-      <span lang="en">Beautiful countdowns, countups and progress bars for birthdays, holidays, trips and deadlines — right on your Home Screen, Lock Screen and StandBy. Every feature is free — including iCloud sync, Live Activities and every widget. No in-app purchases, no ads.</span>
-      <span lang="de">Schöne Countdowns, Countups und Fortschrittsbalken für Geburtstage, Feiertage, Reisen und Deadlines — direkt auf Home-Bildschirm, Sperrbildschirm und StandBy. Alle Funktionen gratis — auch iCloud-Sync, Live-Aktivitäten und alle Widgets. Keine In-App-Käufe, keine Werbung.</span>
-      <span lang="es">Bonitas cuentas atrás, cuentas hacia delante y barras de progreso para cumpleaños, vacaciones, viajes y fechas límite — en tu pantalla de inicio, pantalla de bloqueo y StandBy. Todas las funciones gratis — también la sincronización con iCloud, las actividades en vivo y todos los widgets. Sin compras dentro de la app ni anuncios.</span><span lang="fr">De magnifiques comptes à rebours, compteurs de jours et barres de progression pour anniversaires, fêtes, voyages et échéances — directement sur votre écran d'accueil, écran verrouillé et StandBy. Toutes les fonctionnalités sont gratuites — y compris la synchronisation iCloud, les Activités en direct et tous les widgets. Sans achats intégrés ni publicité.</span><span lang="ja">誕生日、記念日、旅行、締め切りまでの日数を、美しいカウントダウン・カウントアップ・プログレスバーで。ホーム画面、ロック画面、StandByにそのまま表示。iCloud同期、ライブアクティビティ、すべてのウィジェットを含む全機能が無料。App内課金も広告もありません。</span><span lang="it">Splendidi conto alla rovescia, conteggi crescenti e barre di progresso per compleanni, feste, viaggi e scadenze — direttamente sulla schermata Home, sulla schermata di Blocco e su StandBy. Tutte le funzioni sono gratuite — anche la sincronizzazione iCloud, le Attività Live e tutti i widget. Nessun acquisto in-app, nessuna pubblicità.</span><span lang="pt">Belas contagens decrescentes, crescentes e barras de progresso para aniversários, feriados, viagens e prazos — no teu ecrã principal, no ecrã bloqueado e no StandBy. Todas as funcionalidades são gratuitas — incluindo a sincronização iCloud, as Atividades em Direto e todos os widgets. Sem compras na app nem publicidade.</span>
-    </p>
-    <div class="cta-row">
-      <a class="badge-link" href="https://apps.apple.com/app/apple-store/id6455257754?pt=126072150&amp;ct=website&amp;mt=8" aria-label="Download CNDWN on the App Store">
+    <div class="copy">
+      <h1><span lang="en">Know how many days are left.</span><span lang="de">Wissen, wie viele Tage es noch sind.</span><span lang="es">Saber cuántos días faltan.</span><span lang="fr">Savoir combien de jours il reste.</span><span lang="ja">あと何日か、ひと目でわかる。</span><span lang="it">Sapere quanti giorni mancano.</span><span lang="pt">Saber quantos dias faltam.</span></h1>
+      <p class="sub"><span lang="en">CNDWN is a free countdown app for birthdays, holidays, trips and deadlines. It keeps the days left on your Home Screen, Lock Screen and in StandBy. iCloud sync, Live Activities and every widget are included. There are no ads and no in-app purchases.</span><span lang="de">CNDWN ist eine kostenlose Countdown-App für Geburtstage, Feiertage, Reisen und Deadlines. Die verbleibenden Tage stehen auf dem Home-Bildschirm, dem Sperrbildschirm und in StandBy. iCloud-Sync, Live-Aktivitäten und alle Widgets sind dabei. Es gibt keine Werbung und keine In-App-Käufe.</span><span lang="es">CNDWN es una app gratuita de cuenta atrás para cumpleaños, fiestas, viajes y fechas límite. Muestra los días que faltan en la pantalla de inicio, la pantalla de bloqueo y StandBy. Incluye sincronización con iCloud, actividades en vivo y todos los widgets. Sin anuncios ni compras dentro de la app.</span><span lang="fr">CNDWN est une app gratuite de compte à rebours pour les anniversaires, les fêtes, les voyages et les échéances. Elle affiche les jours restants sur l'écran d'accueil, l'écran verrouillé et dans StandBy. La synchronisation iCloud, les Activités en direct et tous les widgets sont inclus. Sans publicité ni achats intégrés.</span><span lang="ja">CNDWNは、誕生日、祝日、旅行、締め切りまでの日数を数える無料のカウントダウンアプリです。残り日数をホーム画面、ロック画面、StandByに表示します。iCloud同期、ライブアクティビティ、すべてのウィジェットが使えます。広告もApp内課金もありません。</span><span lang="it">CNDWN è un'app gratuita di conto alla rovescia per compleanni, feste, viaggi e scadenze. Mostra i giorni che mancano nella schermata Home, nella schermata di blocco e in StandBy. Sincronizzazione iCloud, Attività Live e tutti i widget sono inclusi. Nessuna pubblicità e nessun acquisto in-app.</span><span lang="pt">O CNDWN é uma app gratuita de contagem decrescente para aniversários, feriados, viagens e prazos. Mostra os dias que faltam no ecrã principal, no ecrã bloqueado e no StandBy. Inclui sincronização iCloud, Atividades em Direto e todos os widgets. Sem publicidade nem compras na app.</span></p>
+      <div class="cta-row">
+        <a class="badge-link" href="https://apps.apple.com/app/apple-store/id6455257754?pt=126072150&amp;ct=website&amp;mt=8" aria-label="Download CNDWN on the App Store">
         <img lang="en" src="img/appstore-en.svg" alt="Download on the App Store" width="162" height="54">
         <img lang="de" src="img/appstore-de.svg" alt="Laden im App Store" width="162" height="54">
         <img lang="es" src="img/appstore-es.svg" alt="Consíguelo en el App Store" width="162" height="54"><img lang="fr" src="img/appstore-fr.svg" alt="Télécharger dans l'App Store" width="171" height="54"><img lang="ja" src="img/appstore-ja.svg" alt="App Storeからダウンロード" width="147" height="54"><img lang="it" src="img/appstore-it.svg" alt="Scarica su App Store" width="162" height="54"><img lang="pt" src="img/appstore-pt.svg" alt="Descarregar na App Store" width="162" height="54">
       </a>
-      <a class="ghost-btn" href="#features"><span lang="en">See features</span><span lang="de">Funktionen ansehen</span><span lang="es">Ver funciones</span><span lang="fr">Voir les fonctionnalités</span><span lang="ja">機能を見る</span><span lang="it">Scopri le funzionalità</span><span lang="pt">Ver funcionalidades</span></a>
+        <a class="ghost-btn" href="#features"><span lang="en">See features</span><span lang="de">Funktionen ansehen</span><span lang="es">Ver funciones</span><span lang="fr">Voir les fonctionnalités</span><span lang="ja">機能を見る</span><span lang="it">Scopri le funzionalità</span><span lang="pt">Ver funcionalidades</span></a>
+      </div>
+      <p class="rating-note"><span lang="en">{{RATING}} on the App Store · {{RATING_COUNT}} ratings worldwide · Free</span><span lang="de">{{RATING}} im App Store · {{RATING_COUNT}} Bewertungen weltweit · Gratis</span><span lang="es">{{RATING}} en la App Store · {{RATING_COUNT}} valoraciones en todo el mundo · Gratis</span><span lang="fr">{{RATING}} sur l'App Store · {{RATING_COUNT}} notes dans le monde · Gratuit</span><span lang="ja">App Storeで{{RATING}}評価(世界{{RATING_COUNT}}件)・無料</span><span lang="it">{{RATING}} su App Store · {{RATING_COUNT}} valutazioni nel mondo · Gratuito</span><span lang="pt">{{RATING}} na App Store · {{RATING_COUNT}} avaliações em todo o mundo · Gratuita</span></p>
+      <p class="platform-note">iPhone · iPad · Mac · Apple Watch · Apple TV · Vision Pro · <span lang="en">Requires iOS 18</span><span lang="de">Erfordert iOS 18</span><span lang="es">Requiere iOS 18</span><span lang="fr">Nécessite iOS 18</span><span lang="ja">iOS 18が必要</span><span lang="it">Richiede iOS 18</span><span lang="pt">Requer iOS 18</span></p>
     </div>
-    <p class="platform-note">iPhone · iPad · Mac · Apple Watch · Apple TV · Vision Pro · <span lang="en">Requires iOS 18</span><span lang="de">Erfordert iOS 18</span><span lang="es">Requiere iOS 18</span><span lang="fr">Nécessite iOS 18</span><span lang="ja">iOS 18が必要</span><span lang="it">Richiede iOS 18</span><span lang="pt">Requer iOS 18</span></p>
-    <p class="rating-note"><span class="stars">★★★★★</span> <span lang="en">{{RATING}} on the App Store · {{RATING_COUNT}} ratings worldwide · Free</span><span lang="de">{{RATING}} im App Store · {{RATING_COUNT}} Bewertungen weltweit · Gratis</span><span lang="es">{{RATING}} en la App Store · {{RATING_COUNT}} valoraciones en todo el mundo · Gratis</span><span lang="fr">{{RATING}} sur l'App Store · {{RATING_COUNT}} notes dans le monde · Gratuit</span><span lang="ja">App Storeで{{RATING}}評価(世界{{RATING_COUNT}}件)・無料</span><span lang="it">{{RATING}} su App Store · {{RATING_COUNT}} valutazioni nel mondo · Gratuito</span><span lang="pt">{{RATING}} na App Store · {{RATING_COUNT}} avaliações em todo o mundo · Gratuita</span></p>
-
     <div class="devices">
-      <img class="shot" src="img/phone-1.webp" width="660" height="1351" alt="CNDWN countdown list on iPhone showing Graduation, Super Bowl, Birthday and Holiday countdowns">
+      <img class="back" src="img/phone-3.webp" width="660" height="1351" alt="CNDWN countdown list on iPhone with a custom color for each event">
+      <img class="front" src="img/phone-2.webp" width="660" height="1351" alt="CNDWN widgets on the iPhone Home Screen showing Birthday, Graduation and Holiday countdowns">
     </div>
   </div>
 </header>
 
+<!-- ==================== NEXT COUNTDOWNS ==================== -->
+<section id="countdowns">
+  <!-- filled per language by tools/build-i18n.mjs with the next upcoming countdown pages -->
+  <ul class="tiles" id="popular-countdowns"></ul>
+  <div class="wrap after-tiles">
+    <a href="/cndwn/countdowns/"><span lang="en">All countdowns →</span><span lang="de">Alle Countdowns →</span><span lang="es">Todas las cuentas atrás →</span><span lang="fr">Tous les comptes à rebours →</span><span lang="ja">すべてのカウントダウン →</span><span lang="it">Tutti i conti alla rovescia →</span><span lang="pt">Todas as contagens →</span></a>
+    <a href="/cndwn/days-calculator/"><span lang="en">Days calculator</span><span lang="de">Tage-Rechner</span><span lang="es">Calculadora de días</span><span lang="fr">Calculateur de jours</span><span lang="ja">日数計算</span><span lang="it">Calcolatore di giorni</span><span lang="pt">Calculadora de dias</span></a>
+    <a href="/cndwn/countdown-app-comparison/"><span lang="en">Comparison</span><span lang="de">Vergleich</span><span lang="es">Comparativa</span><span lang="fr">Comparatif</span><span lang="ja">比較</span><span lang="it">Confronto</span><span lang="pt">Comparação</span></a>
+  </div>
+</section>
+
 <!-- ==================== FEATURES ==================== -->
 <section class="block" id="features">
-  <div class="wrap">
+  <div class="wrap split">
     <div class="section-head">
       <h2><span lang="en">Every feature, free</span><span lang="de">Alle Funktionen, gratis</span><span lang="es">Todas las funciones, gratis</span><span lang="fr">Toutes les fonctionnalités, gratuites</span><span lang="ja">すべての機能が無料</span><span lang="it">Tutte le funzionalità, gratis</span><span lang="pt">Todas as funcionalidades, grátis</span></h2>
-      <p><span lang="en">CNDWN packs everything you'd expect from a premium countdown app — and gives it all away for free.</span><span lang="de">CNDWN bietet alles, was du von einer Premium-Countdown-App erwartest — und das komplett kostenlos.</span><span lang="es">CNDWN incluye todo lo que esperas de una app de cuenta atrás premium — y todo gratis.</span><span lang="fr">CNDWN réunit tout ce qu'on attend d'une app de compte à rebours haut de gamme — et l'offre entièrement gratuitement.</span><span lang="ja">CNDWNには、プレミアムなカウントダウンアプリに期待するすべての機能が詰まっています。それをすべて無料で。</span><span lang="it">CNDWN racchiude tutto ciò che ti aspetti da un'app di conto alla rovescia premium — e te lo regala, gratis.</span><span lang="pt">O CNDWN reúne tudo o que esperas de uma app de contagem decrescente premium — e oferece tudo gratuitamente.</span></p>
     </div>
     <div class="features">
 
       <div class="feature">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v-5M9 6l3-3 3 3"/><path d="M12 16v5M15 18l-3 3-3-3"/><path d="M4 12h16"/></svg></div>
         <h3><span lang="en">Countdowns &amp; countups</span><span lang="de">Countdowns &amp; Countups</span><span lang="es">Cuenta atrás y adelante</span><span lang="fr">Comptes à rebours et compteurs de jours</span><span lang="ja">カウントダウン＆カウントアップ</span><span lang="it">Conto alla rovescia e conteggio crescente</span><span lang="pt">Contagens decrescentes e crescentes</span></h3>
         <p><span lang="en">Count down to birthdays, weddings, exams, vacations or a product launch — or count up since a memorable day. Days, hours, minutes, as precise as you like.</span><span lang="de">Zähl herunter zu Geburtstagen, Hochzeiten, Prüfungen, Urlauben oder einem Produktstart — oder hinauf seit einem besonderen Tag. Tage, Stunden, Minuten, so genau du willst.</span><span lang="es">Cuenta atrás hacia cumpleaños, bodas, exámenes, vacaciones o un lanzamiento de producto — o adelante desde un día memorable. Días, horas, minutos, con la precisión que quieras.</span><span lang="fr">Comptez à rebours vers un anniversaire, un mariage, un examen, des vacances ou un lancement de produit — ou comptez les jours depuis une date mémorable. Jours, heures, minutes, aussi précis que vous le souhaitez.</span><span lang="ja">誕生日、結婚式、試験、休暇、製品発売まで秒読み。あるいは、思い出の日からの経過日数をカウントアップ。日、時間、分まで、お好みの精度で。</span><span lang="it">Fai il conto alla rovescia per compleanni, matrimoni, esami, vacanze o il lancio di un prodotto — oppure conta i giorni trascorsi da una data memorabile. Giorni, ore, minuti, con la precisione che preferisci.</span><span lang="pt">Faz a contagem decrescente para aniversários, casamentos, exames, férias ou o lançamento de um produto — ou conta o tempo passado desde um dia memorável. Dias, horas, minutos, com a precisão que quiseres.</span></p>
       </div>
 
       <div class="feature">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M21 3v6h-6"/></svg></div>
         <h3><span lang="en">Progress bars</span><span lang="de">Fortschrittsanzeigen</span><span lang="es">Barras de progreso</span><span lang="fr">Barres de progression</span><span lang="ja">プログレス表示</span><span lang="it">Barre di progresso</span><span lang="pt">Barras de progresso</span></h3>
         <p><span lang="en">Track long-term goals like a vacation, a semester, a pregnancy or a project deadline as a progress ring or a progress bar.</span><span lang="de">Verfolge langfristige Ziele wie einen Urlaub, ein Semester, eine Schwangerschaft oder eine Projekt-Deadline als Fortschrittsring oder Fortschrittsbalken.</span><span lang="es">Sigue metas a largo plazo como unas vacaciones, un semestre, un embarazo o una fecha límite como anillo o barra de progreso.</span><span lang="fr">Suivez vos objectifs à long terme — vacances, semestre, grossesse ou échéance de projet — sous forme d'anneau ou de barre de progression.</span><span lang="ja">休暇、学期、妊娠、プロジェクトの締め切りなど、長期的な目標をプログレスリングやプログレスバーで管理できます。</span><span lang="it">Tieni traccia di obiettivi a lungo termine come una vacanza, un semestre, una gravidanza o una scadenza con un anello o una barra di progresso.</span><span lang="pt">Acompanha objetivos de longo prazo como umas férias, um semestre, uma gravidez ou um prazo como anel ou barra de progresso.</span></p>
       </div>
 
       <div class="feature">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
         <h3><span lang="en">Home, Lock Screen &amp; StandBy widgets</span><span lang="de">Home-, Sperrbildschirm- &amp; StandBy-Widgets</span><span lang="es">Widgets de inicio, bloqueo y StandBy</span><span lang="fr">Widgets écran d'accueil, écran verrouillé et StandBy</span><span lang="ja">ホーム画面・ロック画面・StandByウィジェット</span><span lang="it">Widget per schermata Home, schermata di Blocco e StandBy</span><span lang="pt">Widgets para ecrã principal, ecrã bloqueado e StandBy</span></h3>
         <p><span lang="en">Pin your countdown widget to the Home Screen, Lock Screen or StandBy mode so the days until your event are always in view — no need to open the app.</span><span lang="de">Hefte dein Countdown-Widget an Home-Bildschirm, Sperrbildschirm oder StandBy-Modus — die Tage bis zu deinem Ereignis immer im Blick, ohne die App zu öffnen.</span><span lang="es">Fija tu widget de cuenta atrás en la pantalla de inicio, de bloqueo o en modo StandBy para ver siempre los días que faltan, sin abrir la app.</span><span lang="fr">Épinglez votre widget de compte à rebours sur l'écran d'accueil, l'écran verrouillé ou en mode StandBy pour garder les jours restants toujours sous les yeux — sans avoir à ouvrir l'app.</span><span lang="ja">カウントダウンウィジェットをホーム画面、ロック画面、StandByモードに配置すれば、アプリを開かなくてもイベントまでの日数がいつでも見えます。</span><span lang="it">Fissa il widget del conto alla rovescia sulla schermata Home, sulla schermata di Blocco o in modalità StandBy, così i giorni che mancano al tuo evento sono sempre in vista — senza bisogno di aprire l'app.</span><span lang="pt">Fixa o widget da contagem decrescente no ecrã principal, no ecrã bloqueado ou no modo StandBy, para que os dias que faltam para o teu evento estejam sempre à vista — sem precisares de abrir a app.</span></p>
       </div>
 
       <div class="feature">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="8" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg></div>
         <h3><span lang="en">Live Activities</span><span lang="de">Live-Aktivitäten</span><span lang="es">Actividades en vivo</span><span lang="fr">Activités en direct</span><span lang="ja">ライブアクティビティ</span><span lang="it">Attività Live</span><span lang="pt">Atividades em Direto</span></h3>
         <p><span lang="en">Watch a countdown tick down live on your Lock Screen and in the Dynamic Island as the moment approaches.</span><span lang="de">Verfolge einen Countdown live auf dem Sperrbildschirm und in der Dynamic Island, während der Moment näher rückt.</span><span lang="es">Observa una cuenta atrás en directo en la pantalla de bloqueo y en la Dynamic Island a medida que se acerca el momento.</span><span lang="fr">Regardez votre compte à rebours défiler en direct sur l'écran verrouillé et dans la Dynamic Island à mesure que l'instant approche.</span><span lang="ja">ロック画面とDynamic Islandで、瞬間が近づくにつれてカウントダウンがリアルタイムに進んでいく様子を確認できます。</span><span lang="it">Guarda il conto alla rovescia scorrere in tempo reale sulla schermata di Blocco e nella Dynamic Island man mano che il momento si avvicina.</span><span lang="pt">Vê a contagem decrescente a avançar em tempo real no ecrã bloqueado e na Dynamic Island à medida que o momento se aproxima.</span></p>
       </div>
 
       <div class="feature">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5-1.5A4.5 4.5 0 0 1 18 17z"/></svg></div>
         <h3><span lang="en">iCloud sync</span><span lang="de">iCloud-Sync</span><span lang="es">Sincronización con iCloud</span><span lang="fr">Synchronisation iCloud</span><span lang="ja">iCloud同期</span><span lang="it">Sincronizzazione iCloud</span><span lang="pt">Sincronização iCloud</span></h3>
         <p><span lang="en">Your countdowns follow you across iPhone, iPad, Mac, Apple Watch and Apple TV — automatically, through your own iCloud.</span><span lang="de">Deine Countdowns folgen dir über iPhone, iPad, Mac, Apple Watch und Apple TV — automatisch, über deine eigene iCloud.</span><span lang="es">Tus cuentas atrás te siguen en iPhone, iPad, Mac, Apple Watch y Apple TV — automáticamente, con tu propio iCloud.</span><span lang="fr">Vos comptes à rebours vous suivent sur iPhone, iPad, Mac, Apple Watch et Apple TV — automatiquement, via votre propre iCloud.</span><span lang="ja">カウントダウンはiPhone、iPad、Mac、Apple Watch、Apple TVのすべてであなたと一緒に。自分のiCloudで自動的に同期されます。</span><span lang="it">I tuoi conti alla rovescia ti seguono su iPhone, iPad, Mac, Apple Watch e Apple TV — automaticamente, tramite il tuo iCloud personale.</span><span lang="pt">As tuas contagens acompanham-te no iPhone, iPad, Mac, Apple Watch e Apple TV — automaticamente, através da tua própria iCloud.</span></p>
       </div>
 
       <div class="feature">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="14" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M12 3a9 9 0 1 0 9 9"/></svg></div>
         <h3><span lang="en">Colors, gradients &amp; photos</span><span lang="de">Farben, Verläufe &amp; Fotos</span><span lang="es">Colores, degradados y fotos</span><span lang="fr">Couleurs, dégradés et photos</span><span lang="ja">カラー・グラデーション・写真</span><span lang="it">Colori, sfumature e foto</span><span lang="pt">Cores, gradientes e fotos</span></h3>
         <p><span lang="en">Give every countdown its own look: a color, a gradient or one of your own photos as its background, so your most important dates stand out at a glance.</span><span lang="de">Gib jedem Countdown seinen eigenen Look: eine Farbe, einen Farbverlauf oder ein eigenes Foto als Hintergrund, damit deine wichtigsten Termine sofort ins Auge fallen.</span><span lang="es">Dale a cada cuenta atrás su propio estilo: un color, un degradado o una foto tuya de fondo, para reconocer tus fechas clave de un vistazo.</span><span lang="fr">Donnez à chaque compte à rebours son propre style : une couleur, un dégradé ou l'une de vos photos en arrière-plan, pour repérer vos dates importantes en un coup d'œil.</span><span lang="ja">カウントダウンごとに、色、グラデーション、自分の写真を背景に設定。大切な予定を一目で見分けられます。</span><span lang="it">Dai a ogni conto alla rovescia il suo stile: un colore, una sfumatura o una tua foto come sfondo, così le date più importanti si riconoscono a colpo d'occhio.</span><span lang="pt">Dá a cada contagem o seu próprio estilo: uma cor, um gradiente ou uma foto tua como fundo, para reconheceres as datas mais importantes num relance.</span></p>
       </div>
 
       <div class="feature">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M9 14l2 2 4-4"/></svg></div>
         <h3><span lang="en">Import from Calendar &amp; Reminders</span><span lang="de">Import aus Kalender &amp; Erinnerungen</span><span lang="es">Importar de Calendario y Recordatorios</span><span lang="fr">Importer depuis Calendrier et Rappels</span><span lang="ja">カレンダー＆リマインダーからインポート</span><span lang="it">Importa da Calendario e Promemoria</span><span lang="pt">Importação do Calendário e dos Lembretes</span></h3>
         <p><span lang="en">Turn any event from Calendar or Reminders into a countdown in a couple of taps — no retyping dates.</span><span lang="de">Mach aus jedem Termin in Kalender oder Erinnerungen mit wenigen Tipps einen Countdown — ohne Daten neu einzugeben.</span><span lang="es">Convierte cualquier evento de Calendario o Recordatorios en una cuenta atrás con un par de toques.</span><span lang="fr">Transformez n'importe quel événement de Calendrier ou de Rappels en compte à rebours en quelques appuis — sans ressaisir la moindre date.</span><span lang="ja">カレンダーやリマインダーの予定を、タップ数回でカウントダウンに変換。日付を入力し直す必要はありません。</span><span lang="it">Trasforma qualsiasi evento di Calendario o Promemoria in un conto alla rovescia con un paio di tocchi — senza dover reinserire le date.</span><span lang="pt">Transforma qualquer evento do Calendário ou dos Lembretes numa contagem decrescente com dois toques — sem voltar a escrever as datas.</span></p>
       </div>
 
       <div class="feature">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
         <h3><span lang="en">Custom notifications</span><span lang="de">Eigene Mitteilungen</span><span lang="es">Notificaciones a tu medida</span><span lang="fr">Notifications personnalisées</span><span lang="ja">カスタマイズできる通知</span><span lang="it">Notifiche personalizzate</span><span lang="pt">Notificações personalizadas</span></h3>
         <p><span lang="en">Decide when you get reminded — an hour, ten minutes or a minute before the end, for example — so a countdown never slips by unnoticed.</span><span lang="de">Lege selbst fest, wann du erinnert wirst — zum Beispiel eine Stunde, zehn Minuten oder eine Minute vor dem Ende — damit kein Countdown untergeht.</span><span lang="es">Decide cuándo quieres el aviso — por ejemplo, una hora, diez minutos o un minuto antes del final — para no perderte ninguna cuenta atrás.</span><span lang="fr">Choisissez quand vous êtes prévenu — par exemple une heure, dix minutes ou une minute avant la fin — pour qu'aucun compte à rebours ne passe inaperçu.</span><span lang="ja">1時間前、10分前、1分前など、通知のタイミングを自由に設定。カウントダウンの終わりを見逃しません。</span><span lang="it">Decidi tu quando ricevere un promemoria — per esempio un'ora, dieci minuti o un minuto prima della fine — così nessun conto alla rovescia passa inosservato.</span><span lang="pt">Decide quando queres ser avisado — por exemplo, uma hora, dez minutos ou um minuto antes do fim — para que nenhuma contagem passe despercebida.</span></p>
       </div>
 
       <div class="feature">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></div>
         <h3><span lang="en">Share by link, QR code, image &amp; Instagram</span><span lang="de">Teilen per Link, QR-Code, Bild &amp; Instagram</span><span lang="es">Compartir por enlace, QR, imagen e Instagram</span><span lang="fr">Partage par lien, QR code, image et Instagram</span><span lang="ja">リンク・QRコード・画像・Instagramで共有</span><span lang="it">Condividi via link, QR code, immagine e Instagram</span><span lang="pt">Partilha por ligação, QR code, imagem e Instagram</span></h3>
         <p><span lang="en">Send a countdown to friends by link or QR code, save it as a designed image, or post it straight to Instagram. Handoff lets you pick up where you left off on your other Apple devices.</span><span lang="de">Schick einen Countdown per Link oder QR-Code an Freunde, speichere ihn als gestaltetes Bild oder teile ihn direkt auf Instagram. Mit Handoff machst du auf deinen anderen Apple-Geräten nahtlos weiter.</span><span lang="es">Envía una cuenta atrás a tus amigos por enlace o código QR, guárdala como imagen con diseño o publícala directamente en Instagram. Con Handoff continúas en tus otros dispositivos Apple.</span><span lang="fr">Envoyez un compte à rebours à vos amis par lien ou QR code, enregistrez-le en image mise en forme ou publiez-le directement sur Instagram. Handoff vous permet de continuer sur vos autres appareils Apple.</span><span lang="ja">カウントダウンをリンクやQRコードで友だちに送ったり、デザインされた画像として保存したり、Instagramに直接投稿したりできます。ハンドオフでほかのApple製デバイスにも引き継げます。</span><span lang="it">Invia un conto alla rovescia agli amici con un link o un QR code, salvalo come immagine grafica o pubblicalo direttamente su Instagram. Con Handoff riprendi da dove eri rimasto sugli altri dispositivi Apple.</span><span lang="pt">Envia uma contagem aos amigos por ligação ou QR code, guarda-a como imagem com design ou publica-a diretamente no Instagram. Com o Handoff continuas nos teus outros dispositivos Apple.</span></p>
       </div>
 
       <div class="feature">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></div>
         <h3><span lang="en">Repeating countdowns</span><span lang="de">Wiederkehrende Countdowns</span><span lang="es">Cuentas atrás repetitivas</span><span lang="fr">Comptes à rebours récurrents</span><span lang="ja">繰り返しのカウントダウン</span><span lang="it">Conti alla rovescia ricorrenti</span><span lang="pt">Contagens repetidas</span></h3>
         <p><span lang="en">Birthdays, anniversaries and other recurring events start over automatically once the day has passed. Set them up once and never again.</span><span lang="de">Geburtstage, Jahrestage und andere wiederkehrende Ereignisse starten automatisch neu, sobald der Tag vorbei ist. Einmal anlegen, nie wieder.</span><span lang="es">Cumpleaños, aniversarios y otros eventos recurrentes vuelven a empezar solos cuando pasa el día. Créalos una vez y listo.</span><span lang="fr">Anniversaires, fêtes et autres événements récurrents repartent automatiquement une fois le jour passé. À créer une seule fois.</span><span lang="ja">誕生日や記念日など繰り返す予定は、当日が過ぎると自動で次回のカウントダウンが始まります。一度設定すればずっと使えます。</span><span lang="it">Compleanni, anniversari e altri eventi ricorrenti ripartono da soli quando il giorno è passato. Basta crearli una volta.</span><span lang="pt">Aniversários, datas especiais e outros eventos recorrentes recomeçam sozinhos quando o dia passa. Crias uma vez e pronto.</span></p>
       </div>
       <div class="feature">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M6 18h6"/><rect x="17" y="8" width="5" height="9" rx="1.5"/></svg></div>
         <h3><span lang="en">Apple Watch &amp; Apple TV</span><span lang="de">Apple Watch &amp; Apple TV</span><span lang="es">Apple Watch y Apple TV</span><span lang="fr">Apple Watch et Apple TV</span><span lang="ja">Apple Watch＆Apple TV</span><span lang="it">Apple Watch e Apple TV</span><span lang="pt">Apple Watch e Apple TV</span></h3>
         <p><span lang="en">Keep your countdowns on your wrist with the Apple Watch app and complications on your watch face, and on the big screen with the Apple TV app.</span><span lang="de">Behalte deine Countdowns am Handgelenk im Blick, mit der Apple-Watch-App und Komplikationen auf dem Zifferblatt, und auf dem großen Bildschirm mit der Apple-TV-App.</span><span lang="es">Lleva tus cuentas atrás en la muñeca con la app de Apple Watch y las complicaciones en la esfera, y en la pantalla grande con la app de Apple TV.</span><span lang="fr">Gardez vos comptes à rebours au poignet avec l'app Apple Watch et ses complications sur le cadran, et sur grand écran avec l'app Apple TV.</span><span lang="ja">Apple Watchアプリと文字盤のコンプリケーションで手首に、Apple TVアプリで大画面にカウントダウンを表示できます。</span><span lang="it">Tieni i tuoi conti alla rovescia al polso con l'app per Apple Watch e le complicazioni sul quadrante, e sul grande schermo con l'app per Apple TV.</span><span lang="pt">Tem as tuas contagens no pulso com a app para Apple Watch e as complicações no mostrador, e no ecrã grande com a app para Apple TV.</span></p>
       </div>
       <div class="feature">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.3L19.5 10.5l-5.3 2.2L12 18l-2.2-5.3L4.5 10.5l5.3-2.2z"/><path d="M19 17v4M17 19h4"/></svg></div>
         <h3><span lang="en">Siri, Shortcuts &amp; Spotlight</span><span lang="de">Siri, Kurzbefehle &amp; Spotlight</span><span lang="es">Siri, Atajos y Spotlight</span><span lang="fr">Siri, Raccourcis et Spotlight</span><span lang="ja">Siri・ショートカット・Spotlight</span><span lang="it">Siri, Comandi rapidi e Spotlight</span><span lang="pt">Siri, Atalhos e Spotlight</span></h3>
         <p><span lang="en">Use CNDWN with Siri and in your own automations in the Shortcuts app, and find any countdown instantly with Spotlight search.</span><span lang="de">Nutze CNDWN mit Siri und in eigenen Automationen in der Kurzbefehle-App, und finde jeden Countdown sofort über die Spotlight-Suche.</span><span lang="es">Usa CNDWN con Siri y en tus propias automatizaciones de la app Atajos, y encuentra cualquier cuenta atrás al instante con Spotlight.</span><span lang="fr">Utilisez CNDWN avec Siri et dans vos propres automatisations de l'app Raccourcis, et retrouvez n'importe quel compte à rebours avec la recherche Spotlight.</span><span lang="ja">SiriやショートカットAppのオートメーションでCNDWNを活用。Spotlight検索でどのカウントダウンもすぐに見つかります。</span><span lang="it">Usa CNDWN con Siri e nelle tue automazioni dell'app Comandi rapidi, e trova subito qualsiasi conto alla rovescia con la ricerca Spotlight.</span><span lang="pt">Usa o CNDWN com a Siri e nas tuas automatizações da app Atalhos, e encontra qualquer contagem num instante com a pesquisa Spotlight.</span></p>
       </div>
       <div class="feature">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4"/><rect x="13" y="4" width="8" height="6" rx="1.5"/><path d="M3 16h18M3 20h11"/></svg></div>
         <h3><span lang="en">Display styles</span><span lang="de">Anzeigestile</span><span lang="es">Estilos de visualización</span><span lang="fr">Styles d'affichage</span><span lang="ja">表示スタイル</span><span lang="it">Stili di visualizzazione</span><span lang="pt">Estilos de apresentação</span></h3>
         <p><span lang="en">Choose how each countdown, count-up or progress is shown — from a big day count to the exact time down to the second.</span><span lang="de">Wähle, wie jeder Countdown, Countup oder Fortschritt angezeigt wird — von der großen Tageszahl bis zur sekundengenauen Zeit.</span><span lang="es">Elige cómo se muestra cada cuenta atrás, cuenta adelante o progreso: desde el número de días hasta el tiempo exacto al segundo.</span><span lang="fr">Choisissez comment s'affiche chaque compte à rebours, compteur ou progression — du grand nombre de jours au temps exact à la seconde près.</span><span lang="ja">カウントダウン、カウントアップ、プログレスの表示方法を選べます。大きな日数表示から秒単位の正確な時間まで。</span><span lang="it">Scegli come mostrare ogni conto alla rovescia, conteggio o progresso — dal numero di giorni in grande al tempo esatto al secondo.</span><span lang="pt">Escolhe como cada contagem decrescente, crescente ou progresso é apresentada — do número de dias em grande ao tempo exato ao segundo.</span></p>
       </div>
       <div class="feature">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg></div>
         <h3><span lang="en">Archive &amp; reset</span><span lang="de">Archiv &amp; Zurücksetzen</span><span lang="es">Archivo y reinicio</span><span lang="fr">Archives et remise à zéro</span><span lang="ja">アーカイブ＆リセット</span><span lang="it">Archivio e azzeramento</span><span lang="pt">Arquivo e reposição</span></h3>
         <p><span lang="en">Archive countdowns that are over to keep your list tidy, and reset a count-up with one tap — perfect for restarting a streak.</span><span lang="de">Archiviere abgelaufene Countdowns, damit deine Liste aufgeräumt bleibt, und setz einen Countup mit einem Tipp zurück — ideal, um eine Serie neu zu starten.</span><span lang="es">Archiva las cuentas atrás que ya terminaron para mantener la lista ordenada y reinicia una cuenta adelante con un toque, ideal para empezar una racha de nuevo.</span><span lang="fr">Archivez les comptes à rebours terminés pour garder une liste claire, et remettez un compteur à zéro d'un simple toucher — idéal pour relancer une série.</span><span lang="ja">終わったカウントダウンはアーカイブしてリストをすっきり。カウントアップはワンタップでリセットでき、記録のやり直しに便利です。</span><span lang="it">Archivia i conti alla rovescia terminati per tenere la lista in ordine e azzera un conteggio con un tocco — perfetto per ricominciare una serie.</span><span lang="pt">Arquiva as contagens que já terminaram para manter a lista arrumada e repõe uma contagem crescente com um toque — ideal para recomeçar uma série.</span></p>
       </div>
       <div class="feature">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2"/><path d="M9 9h.01M15 9h.01"/></svg></div>
         <h3><span lang="en">Emoji &amp; Dark Mode</span><span lang="de">Emojis &amp; Dark Mode</span><span lang="es">Emojis y modo oscuro</span><span lang="fr">Emojis et mode sombre</span><span lang="ja">絵文字＆ダークモード</span><span lang="it">Emoji e modalità scura</span><span lang="pt">Emojis e modo escuro</span></h3>
         <p><span lang="en">Pick an emoji for every countdown from a large, recently expanded collection — and enjoy a design that looks great in Light and Dark Mode.</span><span lang="de">Wähle für jeden Countdown ein Emoji aus einer großen, frisch erweiterten Auswahl — in einem Design, das hell wie dunkel gut aussieht.</span><span lang="es">Elige un emoji para cada cuenta atrás entre una gran colección recién ampliada, con un diseño que luce bien en modo claro y oscuro.</span><span lang="fr">Choisissez un emoji pour chaque compte à rebours parmi une large collection récemment enrichie, avec un design soigné en mode clair comme en mode sombre.</span><span lang="ja">新しく追加された豊富な絵文字から、カウントダウンごとに好きなものを選べます。ライトモードでもダークモードでも美しいデザインです。</span><span lang="it">Scegli un'emoji per ogni conto alla rovescia da una grande raccolta appena ampliata, con un design che sta bene in modalità chiara e scura.</span><span lang="pt">Escolhe um emoji para cada contagem de uma grande coleção acabada de alargar, com um design bonito no modo claro e escuro.</span></p>
       </div>
@@ -584,186 +325,100 @@
 </section>
 
 <!-- ==================== HOW IT WORKS ==================== -->
-<section class="block alt" id="how">
+<section class="how" id="how">
   <div class="wrap">
-    <div class="section-head">
+    <div class="copy">
       <h2><span lang="en">Your first countdown in seconds</span><span lang="de">Dein erster Countdown in Sekunden</span><span lang="es">Tu primera cuenta atrás en segundos</span><span lang="fr">Votre premier compte à rebours en quelques secondes</span><span lang="ja">数秒で最初のカウントダウンを作成</span><span lang="it">Il tuo primo conto alla rovescia in pochi secondi</span><span lang="pt">A tua primeira contagem em segundos</span></h2>
       <p><span lang="en">No account, no setup, no clutter. Just pick a date and go.</span><span lang="de">Kein Konto, kein Setup, kein Ballast. Datum wählen und los.</span><span lang="es">Sin cuenta, sin configuración, sin líos. Elige una fecha y listo.</span><span lang="fr">Pas de compte, pas de configuration, pas d'encombrement. Choisissez une date et c'est parti.</span><span lang="ja">アカウント登録も、面倒な設定も、余計な機能もなし。日付を選ぶだけで、すぐに使えます。</span><span lang="it">Nessun account, nessuna configurazione, nessun fronzolo. Basta scegliere una data e via.</span><span lang="pt">Sem conta, sem configuração, sem confusão. Basta escolher uma data e pronto.</span></p>
+      <ol class="steps">
+        <li><div>
+          <h3><span lang="en">Add an event</span><span lang="de">Ereignis hinzufügen</span><span lang="es">Añade un evento</span><span lang="fr">Ajoutez un événement</span><span lang="ja">予定を追加</span><span lang="it">Aggiungi un evento</span><span lang="pt">Adiciona um evento</span></h3>
+          <p><span lang="en">Type a title and pick a date, or import an event straight from Calendar or Reminders.</span><span lang="de">Titel eingeben und Datum wählen — oder ein Ereignis direkt aus Kalender oder Erinnerungen importieren.</span><span lang="es">Escribe un título y elige una fecha, o importa un evento desde Calendario o Recordatorios.</span><span lang="fr">Saisissez un titre et choisissez une date, ou importez directement un événement depuis Calendrier ou Rappels.</span><span lang="ja">タイトルを入力して日付を選ぶか、カレンダーやリマインダーから予定を直接インポートします。</span><span lang="it">Digita un titolo e scegli una data, oppure importa un evento direttamente da Calendario o Promemoria.</span><span lang="pt">Escreve um título e escolhe uma data, ou importa um evento diretamente do Calendário ou dos Lembretes.</span></p>
+        </div></li>
+        <li><div>
+          <h3><span lang="en">Make it yours</span><span lang="de">Mach es persönlich</span><span lang="es">Hazlo tuyo</span><span lang="fr">Personnalisez-le</span><span lang="ja">自分らしくカスタマイズ</span><span lang="it">Rendilo tuo</span><span lang="pt">Torna-a tua</span></h3>
+          <p><span lang="en">Add an emoji, pick a custom color and choose a countdown, countup or progress bar.</span><span lang="de">Emoji hinzufügen, eigene Farbe wählen und zwischen Countdown, Countup oder Fortschrittsbalken entscheiden.</span><span lang="es">Añade un emoji, elige un color y decide entre cuenta atrás, adelante o barra de progreso.</span><span lang="fr">Ajoutez un emoji, choisissez une couleur personnalisée et optez pour un compte à rebours, un compteur de jours ou une barre de progression.</span><span lang="ja">絵文字を追加し、好きな色を選んで、カウントダウン・カウントアップ・プログレスバーのいずれかを選択します。</span><span lang="it">Aggiungi un'emoji, scegli un colore personalizzato e opta per un conto alla rovescia, un conteggio crescente o una barra di progresso.</span><span lang="pt">Adiciona um emoji, escolhe uma cor personalizada e opta por contagem decrescente, crescente ou barra de progresso.</span></p>
+        </div></li>
+        <li><div>
+          <h3><span lang="en">Watch it tick</span><span lang="de">Sieh ihm beim Ticken zu</span><span lang="es">Míralo avanzar</span><span lang="fr">Regardez-le défiler</span><span lang="ja">カウントを見守る</span><span lang="it">Guardalo scorrere</span><span lang="pt">Vê-a a avançar</span></h3>
+          <p><span lang="en">Pin a widget to your Home or Lock Screen and watch every day count down — even in the Dynamic Island.</span><span lang="de">Hefte ein Widget an Home- oder Sperrbildschirm und zähl jeden Tag herunter — sogar in der Dynamic Island.</span><span lang="es">Fija un widget en tu pantalla de inicio o bloqueo y ve pasar cada día — incluso en la Dynamic Island.</span><span lang="fr">Épinglez un widget sur votre écran d'accueil ou verrouillé et regardez chaque jour défiler — même dans la Dynamic Island.</span><span lang="ja">ウィジェットをホーム画面やロック画面に配置すれば、Dynamic Islandでも毎日のカウントダウンを確認できます。</span><span lang="it">Fissa un widget sulla schermata Home o di Blocco e guarda ogni giorno scorrere — anche nella Dynamic Island.</span><span lang="pt">Fixa um widget no ecrã principal ou bloqueado e vê os dias a passar — até na Dynamic Island.</span></p>
+        </div></li>
+      </ol>
     </div>
-    <div class="steps">
-      <div class="step">
-        <div class="n">1</div>
-        <h3><span lang="en">Add an event</span><span lang="de">Ereignis hinzufügen</span><span lang="es">Añade un evento</span><span lang="fr">Ajoutez un événement</span><span lang="ja">予定を追加</span><span lang="it">Aggiungi un evento</span><span lang="pt">Adiciona um evento</span></h3>
-        <p><span lang="en">Type a title and pick a date, or import an event straight from Calendar or Reminders.</span><span lang="de">Titel eingeben und Datum wählen — oder ein Ereignis direkt aus Kalender oder Erinnerungen importieren.</span><span lang="es">Escribe un título y elige una fecha, o importa un evento desde Calendario o Recordatorios.</span><span lang="fr">Saisissez un titre et choisissez une date, ou importez directement un événement depuis Calendrier ou Rappels.</span><span lang="ja">タイトルを入力して日付を選ぶか、カレンダーやリマインダーから予定を直接インポートします。</span><span lang="it">Digita un titolo e scegli una data, oppure importa un evento direttamente da Calendario o Promemoria.</span><span lang="pt">Escreve um título e escolhe uma data, ou importa um evento diretamente do Calendário ou dos Lembretes.</span></p>
-      </div>
-      <div class="step">
-        <div class="n">2</div>
-        <h3><span lang="en">Make it yours</span><span lang="de">Mach es persönlich</span><span lang="es">Hazlo tuyo</span><span lang="fr">Personnalisez-le</span><span lang="ja">自分らしくカスタマイズ</span><span lang="it">Rendilo tuo</span><span lang="pt">Torna-a tua</span></h3>
-        <p><span lang="en">Add an emoji, pick a custom color and choose a countdown, countup or progress bar.</span><span lang="de">Emoji hinzufügen, eigene Farbe wählen und zwischen Countdown, Countup oder Fortschrittsbalken entscheiden.</span><span lang="es">Añade un emoji, elige un color y decide entre cuenta atrás, adelante o barra de progreso.</span><span lang="fr">Ajoutez un emoji, choisissez une couleur personnalisée et optez pour un compte à rebours, un compteur de jours ou une barre de progression.</span><span lang="ja">絵文字を追加し、好きな色を選んで、カウントダウン・カウントアップ・プログレスバーのいずれかを選択します。</span><span lang="it">Aggiungi un'emoji, scegli un colore personalizzato e opta per un conto alla rovescia, un conteggio crescente o una barra di progresso.</span><span lang="pt">Adiciona um emoji, escolhe uma cor personalizada e opta por contagem decrescente, crescente ou barra de progresso.</span></p>
-      </div>
-      <div class="step">
-        <div class="n">3</div>
-        <h3><span lang="en">Watch it tick</span><span lang="de">Sieh ihm beim Ticken zu</span><span lang="es">Míralo avanzar</span><span lang="fr">Regardez-le défiler</span><span lang="ja">カウントを見守る</span><span lang="it">Guardalo scorrere</span><span lang="pt">Vê-a a avançar</span></h3>
-        <p><span lang="en">Pin a widget to your Home or Lock Screen and watch every day count down — even in the Dynamic Island.</span><span lang="de">Hefte ein Widget an Home- oder Sperrbildschirm und zähl jeden Tag herunter — sogar in der Dynamic Island.</span><span lang="es">Fija un widget en tu pantalla de inicio o bloqueo y ve pasar cada día — incluso en la Dynamic Island.</span><span lang="fr">Épinglez un widget sur votre écran d'accueil ou verrouillé et regardez chaque jour défiler — même dans la Dynamic Island.</span><span lang="ja">ウィジェットをホーム画面やロック画面に配置すれば、Dynamic Islandでも毎日のカウントダウンを確認できます。</span><span lang="it">Fissa un widget sulla schermata Home o di Blocco e guarda ogni giorno scorrere — anche nella Dynamic Island.</span><span lang="pt">Fixa um widget no ecrã principal ou bloqueado e vê os dias a passar — até na Dynamic Island.</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== SCREENSHOTS ==================== -->
-<section class="block" id="screenshots">
-  <div class="wrap">
-    <div class="section-head">
-      <h2><span lang="en">See it on your devices</span><span lang="de">Sieh es auf deinen Geräten</span><span lang="es">Míralo en tus dispositivos</span><span lang="fr">Découvrez-le sur vos appareils</span><span lang="ja">お使いのデバイスで見る</span><span lang="it">Guardalo sui tuoi dispositivi</span><span lang="pt">Vê-a nos teus dispositivos</span></h2>
-      <p><span lang="en">Home Screen widgets and custom colors — real screenshots from the App Store.</span><span lang="de">Home-Bildschirm-Widgets und eigene Farben — echte Screenshots aus dem App Store.</span><span lang="es">Widgets de pantalla de inicio y colores personalizados — capturas reales de la App Store.</span><span lang="fr">Widgets écran d'accueil et couleurs personnalisées — véritables captures d'écran de l'App Store.</span><span lang="ja">ホーム画面ウィジェットとカスタムカラー — App Store掲載の実際のスクリーンショットです。</span><span lang="it">Widget per la schermata Home e colori personalizzati — screenshot reali dall'App Store.</span><span lang="pt">Widgets no ecrã principal e cores personalizadas — capturas de ecrã reais da App Store.</span></p>
-    </div>
-    <div class="gallery">
-      <figure>
-        <img loading="lazy" src="img/phone-2.webp" width="660" height="1351" alt="CNDWN widgets on the iPhone Home Screen showing Birthday, Graduation and Holiday countdowns">
-        <figcaption><span lang="en">Home Screen widgets</span><span lang="de">Home-Bildschirm-Widgets</span><span lang="es">Widgets de pantalla de inicio</span><span lang="fr">Widgets écran d'accueil</span><span lang="ja">ホーム画面ウィジェット</span><span lang="it">Widget per la schermata Home</span><span lang="pt">Widgets no ecrã principal</span></figcaption>
-      </figure>
-      <figure>
-        <img loading="lazy" src="img/phone-3.webp" width="660" height="1351" alt="CNDWN countdown list with custom colors for each event">
-        <figcaption><span lang="en">Custom colors</span><span lang="de">Eigene Farben</span><span lang="es">Colores personalizados</span><span lang="fr">Couleurs personnalisées</span><span lang="ja">カスタムカラー</span><span lang="it">Colori personalizzati</span><span lang="pt">Cores personalizadas</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== PRIVACY ==================== -->
-<section class="block">
-  <div class="wrap">
-    <div class="privacy-banner">
-      <h2><span lang="en">Your countdowns are nobody's business but yours</span><span lang="de">Deine Countdowns gehen nur dich etwas an</span><span lang="es">Tus cuentas atrás solo son asunto tuyo</span><span lang="fr">Vos comptes à rebours ne regardent que vous</span><span lang="ja">あなたのカウントダウンは、あなただけのもの</span><span lang="it">I tuoi conto alla rovescia non riguardano nessun altro</span><span lang="pt">As tuas contagens só a ti dizem respeito</span></h2>
-      <p><span lang="en">CNDWN keeps your data on your device and in your personal iCloud account. There are no advertising trackers, no analytics profiles sold to anyone, and the developer can't see your countdowns.</span><span lang="de">CNDWN behält deine Daten auf deinem Gerät und in deiner persönlichen iCloud. Keine Werbe-Tracker, keine verkauften Analyse-Profile — und der Entwickler kann deine Countdowns nicht sehen.</span><span lang="es">CNDWN guarda tus datos en tu dispositivo y en tu cuenta personal de iCloud. Sin rastreadores publicitarios, sin perfiles de analítica vendidos, y el desarrollador no puede ver tus cuentas atrás.</span><span lang="fr">CNDWN conserve vos données sur votre appareil et dans votre compte iCloud personnel. Aucun tracker publicitaire, aucun profil analytique revendu, et le développeur ne peut pas voir vos comptes à rebours.</span><span lang="ja">CNDWNはあなたのデータをデバイス内と、あなた個人のiCloudアカウントにのみ保存します。広告トラッカーはなく、分析用プロファイルが売られることもなく、開発者があなたのカウントダウンを見ることもできません。</span><span lang="it">CNDWN conserva i tuoi dati sul tuo dispositivo e nel tuo account iCloud personale. Non ci sono tracker pubblicitari, nessun profilo di analisi venduto a terzi, e lo sviluppatore non può vedere i tuoi conto alla rovescia.</span><span lang="pt">O CNDWN mantém os teus dados no teu dispositivo e na tua conta iCloud pessoal. Não há rastreadores publicitários, não há perfis de análise vendidos a ninguém, e o desenvolvedor não consegue ver as tuas contagens.</span></p>
-      <div class="privacy-pills">
-        <span><span lang="en">No ads</span><span lang="de">Keine Werbung</span><span lang="es">Sin anuncios</span><span lang="fr">Aucune publicité</span><span lang="ja">広告なし</span><span lang="it">Nessuna pubblicità</span><span lang="pt">Sem publicidade</span></span>
-        <span><span lang="en">No trackers</span><span lang="de">Keine Tracker</span><span lang="es">Sin rastreadores</span><span lang="fr">Aucun tracker</span><span lang="ja">トラッキングなし</span><span lang="it">Nessun tracciamento</span><span lang="pt">Sem rastreadores</span></span>
-        <span><span lang="en">No data selling</span><span lang="de">Kein Datenverkauf</span><span lang="es">Sin venta de datos</span><span lang="fr">Aucune vente de données</span><span lang="ja">データ販売なし</span><span lang="it">Nessuna vendita di dati</span><span lang="pt">Sem venda de dados</span></span>
-        <span><span lang="en">Your own iCloud</span><span lang="de">Deine eigene iCloud</span><span lang="es">Tu propio iCloud</span><span lang="fr">Votre propre iCloud</span><span lang="ja">自分専用のiCloud</span><span lang="it">Il tuo iCloud personale</span><span lang="pt">A tua própria iCloud</span></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== ABOUT ==================== -->
-<section class="block" id="about">
-  <div class="wrap">
-    <div class="section-head">
-      <h2><span lang="en">About CNDWN</span><span lang="de">Über CNDWN</span><span lang="es">Sobre CNDWN</span><span lang="fr">À propos de CNDWN</span><span lang="ja">CNDWNについて</span><span lang="it">Informazioni su CNDWN</span><span lang="pt">Sobre o CNDWN</span></h2>
-      <p><span lang="en">The key facts, at a glance.</span><span lang="de">Die wichtigsten Fakten auf einen Blick.</span><span lang="es">Los datos clave, de un vistazo.</span><span lang="fr">Les informations essentielles, en un coup d'œil.</span><span lang="ja">重要な情報を一目で。</span><span lang="it">Le informazioni essenziali, a colpo d'occhio.</span><span lang="pt">Os dados essenciais, num relance.</span></p>
-    </div>
-    <div class="about-card">
-      <dl class="about-grid">
-        <div><dt><span lang="en">Developer</span><span lang="de">Entwickler</span><span lang="es">Desarrollador</span><span lang="fr">Développeur</span><span lang="ja">開発者</span><span lang="it">Sviluppatore</span><span lang="pt">Desenvolvedor</span></dt><dd>Konstantin Schillhahn</dd></div>
-        <div><dt><span lang="en">App Store name</span><span lang="de">Name im App Store</span><span lang="es">Nombre en la App Store</span><span lang="fr">Nom sur l'App Store</span><span lang="ja">App Storeでの名称</span><span lang="it">Nome su App Store</span><span lang="pt">Nome na App Store</span></dt><dd><span lang="en">CNDWN – Countdown Timer Widget</span><span lang="de">CNDWN – Countdown Timer Widget</span><span lang="es">CNDWN – Cuenta Regresiva</span><span lang="fr">CNDWN – Compte à rebours</span><span lang="ja">CNDWN – Countdown Timer Widget</span><span lang="it">CNDWN – Conto alla Rovescia</span><span lang="pt">CNDWN – Contagem Regressiva</span></dd></div>
-        <div><dt><span lang="en">Platform</span><span lang="de">Plattform</span><span lang="es">Plataforma</span><span lang="fr">Plateforme</span><span lang="ja">対応機種</span><span lang="it">Piattaforma</span><span lang="pt">Plataforma</span></dt><dd>iPhone, iPad, Mac, Apple Watch, Apple TV, Apple Vision Pro</dd></div>
-        <div><dt><span lang="en">Category</span><span lang="de">Kategorie</span><span lang="es">Categoría</span><span lang="fr">Catégorie</span><span lang="ja">カテゴリ</span><span lang="it">Categoria</span><span lang="pt">Categoria</span></dt><dd><span lang="en">Lifestyle / Productivity</span><span lang="de">Lifestyle / Produktivität</span><span lang="es">Estilo de vida / Productividad</span><span lang="fr">Style de vie / Productivité</span><span lang="ja">ライフスタイル／仕事効率化</span><span lang="it">Stile di vita / Produttività</span><span lang="pt">Estilo de vida / Produtividade</span></dd></div>
-        <div><dt><span lang="en">Requires</span><span lang="de">Voraussetzung</span><span lang="es">Requiere</span><span lang="fr">Configuration requise</span><span lang="ja">必要環境</span><span lang="it">Richiede</span><span lang="pt">Requer</span></dt><dd>iOS 18+</dd></div>
-        <div><dt><span lang="en">Pricing</span><span lang="de">Preis</span><span lang="es">Precio</span><span lang="fr">Tarif</span><span lang="ja">価格</span><span lang="it">Prezzo</span><span lang="pt">Preço</span></dt><dd><span lang="en">Free — every feature included</span><span lang="de">Gratis — alle Funktionen inklusive</span><span lang="es">Gratis — todas las funciones incluidas</span><span lang="fr">Gratuit — toutes les fonctionnalités incluses</span><span lang="ja">無料 — すべての機能を含む</span><span lang="it">Gratuito — tutte le funzionalità incluse</span><span lang="pt">Gratuita — todas as funcionalidades incluídas</span></dd></div>
-        <div><dt><span lang="en">Privacy</span><span lang="de">Datenschutz</span><span lang="es">Privacidad</span><span lang="fr">Confidentialité</span><span lang="ja">プライバシー</span><span lang="it">Privacy</span><span lang="pt">Privacidade</span></dt><dd><span lang="en">No ads, no trackers, your own iCloud</span><span lang="de">Keine Werbung, keine Tracker, eigene iCloud</span><span lang="es">Sin anuncios, sin rastreadores, tu propio iCloud</span><span lang="fr">Aucune publicité, aucun tracker, votre propre iCloud</span><span lang="ja">広告なし、トラッキングなし、自分専用のiCloud</span><span lang="it">Nessuna pubblicità, nessun tracciamento, il tuo iCloud personale</span><span lang="pt">Sem publicidade, sem rastreadores, a tua própria iCloud</span></dd></div>
-        <div><dt><span lang="en">Languages</span><span lang="de">Sprachen</span><span lang="es">Idiomas</span><span lang="fr">Langues</span><span lang="ja">対応言語</span><span lang="it">Lingue</span><span lang="pt">Idiomas</span></dt><dd>EN, DE, ES, FR, IT, JA, PT, ZH</dd></div>
-        <div><dt><span lang="en">Rating</span><span lang="de">Bewertung</span><span lang="es">Valoración</span><span lang="fr">Note</span><span lang="ja">評価</span><span lang="it">Valutazione</span><span lang="pt">Avaliação</span></dt><dd><span lang="en">{{RATING}} / 5 from {{RATING_COUNT}} ratings across all App Store countries ({{RATING_DATE}})</span><span lang="de">{{RATING}} / 5 aus {{RATING_COUNT}} Bewertungen in allen App-Store-Ländern ({{RATING_DATE}})</span><span lang="es">{{RATING}} / 5 con {{RATING_COUNT}} valoraciones en todos los países de la App Store ({{RATING_DATE}})</span><span lang="fr">{{RATING}} / 5 sur {{RATING_COUNT}} notes dans tous les pays de l'App Store ({{RATING_DATE}})</span><span lang="ja">全世界のApp Storeで{{RATING_COUNT}}件の評価、平均{{RATING}}／5({{RATING_DATE}}時点)</span><span lang="it">{{RATING}} / 5 su {{RATING_COUNT}} valutazioni in tutti i paesi dell'App Store ({{RATING_DATE}})</span><span lang="pt">{{RATING}} / 5 em {{RATING_COUNT}} avaliações em todos os países da App Store ({{RATING_DATE}})</span></dd></div>
-      </dl>
-    </div>
+    <img class="shot" loading="lazy" src="img/phone-1.webp" width="660" height="1351" alt="CNDWN countdown list on iPhone showing Graduation, Super Bowl, Birthday and Holiday countdowns">
   </div>
 </section>
 
 <!-- ==================== TUTORIALS ==================== -->
 <section class="block" id="tutorials">
-  <div class="wrap">
+  <div class="wrap split">
     <div class="section-head">
       <h2><span lang="en">Guides &amp; tutorials</span><span lang="de">Anleitungen &amp; Ratgeber</span><span lang="es">Guías y tutoriales</span><span lang="fr">Guides et tutoriels</span><span lang="ja">ガイド＆チュートリアル</span><span lang="it">Guide e tutorial</span><span lang="pt">Guias e tutoriais</span></h2>
-      <p><span lang="en">Everything you need to get the most out of CNDWN — and countdowns in general.</span><span lang="de">Alles, was du brauchst, um das Beste aus CNDWN herauszuholen — und aus Countdowns im Allgemeinen.</span><span lang="es">Todo lo que necesitas para sacar el máximo partido a CNDWN — y a las cuentas atrás en general.</span><span lang="fr">Tout ce qu'il vous faut pour tirer le meilleur parti de CNDWN — et des comptes à rebours en général.</span><span lang="ja">CNDWNを、そしてカウントダウンそのものを最大限に活用するために知っておきたいことをまとめました。</span><span lang="it">Tutto ciò che ti serve per sfruttare al meglio CNDWN — e i conto alla rovescia in generale.</span><span lang="pt">Tudo o que precisas para aproveitar o CNDWN ao máximo — e as contagens decrescentes em geral.</span></p>
     </div>
     <div class="guides">
 
       <a class="guide-card" href="/cndwn/best-countdown-app-iphone/">
-        <span class="tag"><span lang="en">Guide</span><span lang="de">Ratgeber</span><span lang="es">Guía</span><span lang="fr">Guide</span><span lang="ja">ガイド</span><span lang="it">Guida</span><span lang="pt">Guia</span></span>
         <h3><span lang="en">Best countdown app for iPhone</span><span lang="de">Beste Countdown-App für iPhone</span><span lang="es">Mejor app de cuenta atrás para iPhone</span><span lang="fr">Meilleure app de compte à rebours pour iPhone</span><span lang="ja">iPhone向けベストカウントダウンアプリ</span><span lang="it">Migliore app di conto alla rovescia per iPhone</span><span lang="pt">Melhor app de contagem decrescente para iPhone</span></h3>
         <p><span lang="en">What to look for in a countdown app, and why CNDWN checks every box.</span><span lang="de">Worauf es bei einer Countdown-App ankommt — und warum CNDWN alle Kriterien erfüllt.</span><span lang="es">Qué buscar en una app de cuenta atrás, y por qué CNDWN cumple todos los requisitos.</span><span lang="fr">Ce qu'il faut rechercher dans une app de compte à rebours, et pourquoi CNDWN coche toutes les cases.</span><span lang="ja">カウントダウンアプリに求めるべきポイントと、CNDWNがそのすべてを満たす理由。</span><span lang="it">Cosa cercare in un'app di conto alla rovescia, e perché CNDWN soddisfa ogni requisito.</span><span lang="pt">O que procurar numa app de contagem decrescente, e porque o CNDWN cumpre todos os requisitos.</span></p>
-        <span class="go"><span lang="en">Read guide →</span><span lang="de">Ratgeber lesen →</span><span lang="es">Leer guía →</span><span lang="fr">Lire le guide →</span><span lang="ja">ガイドを読む →</span><span lang="it">Leggi la guida →</span><span lang="pt">Ler o guia →</span></span>
       </a>
 
       <a class="guide-card" href="/cndwn/countdowns/">
-        <span class="tag"><span lang="en">Live</span><span lang="de">Live</span><span lang="es">En directo</span><span lang="fr">En direct</span><span lang="ja">ライブ</span><span lang="it">In diretta</span><span lang="pt">Em direto</span></span>
         <h3><span lang="en">How many days until…?</span><span lang="de">Wie viele Tage bis …?</span><span lang="es">¿Cuántos días faltan para…?</span><span lang="fr">Combien de jours avant… ?</span><span lang="ja">あと何日?</span><span lang="it">Quanti giorni mancano a…?</span><span lang="pt">Quantos dias faltam para…?</span></h3>
         <p><span lang="en">Live countdowns to Christmas, Easter, the seasons and more, plus a days calculator.</span><span lang="de">Live-Countdowns bis Weihnachten, Ostern, zu den Jahreszeiten und mehr, dazu ein Tage-Rechner.</span><span lang="es">Cuentas atrás en directo para Navidad, Pascua, las estaciones y más, y una calculadora de días.</span><span lang="fr">Comptes à rebours en direct avant Noël, Pâques, les saisons et plus, et un calculateur de jours.</span><span lang="ja">クリスマス、お正月、季節の節目までのライブカウントダウンと日数計算。</span><span lang="it">Conti alla rovescia in diretta per Natale, Pasqua, le stagioni e altro, più un calcolatore di giorni.</span><span lang="pt">Contagens em direto para o Natal, a Páscoa, as estações e mais, e uma calculadora de dias.</span></p>
-        <span class="go"><span lang="en">See countdowns →</span><span lang="de">Countdowns ansehen →</span><span lang="es">Ver cuentas atrás →</span><span lang="fr">Voir les comptes à rebours →</span><span lang="ja">カウントダウンを見る →</span><span lang="it">Vedi i conti alla rovescia →</span><span lang="pt">Ver contagens →</span></span>
       </a>
 
       <a class="guide-card" href="/cndwn/countdown-app-comparison/">
-        <span class="tag"><span lang="en">Comparison</span><span lang="de">Vergleich</span><span lang="es">Comparativa</span><span lang="fr">Comparatif</span><span lang="ja">比較</span><span lang="it">Confronto</span><span lang="pt">Comparação</span></span>
         <h3><span lang="en">Countdown apps compared</span><span lang="de">Countdown-Apps im Vergleich</span><span lang="es">Apps de cuenta atrás comparadas</span><span lang="fr">Apps de compte à rebours comparées</span><span lang="ja">カウントダウンアプリ比較</span><span lang="it">App di conto alla rovescia a confronto</span><span lang="pt">Apps de contagem decrescente comparadas</span></h3>
         <p><span lang="en">CNDWN, NanoCount, Countdown and Countdown Star: what is free, what costs extra and where you see ads.</span><span lang="de">CNDWN, NanoCount, Countdown und Countdown Star: was gratis ist, was extra kostet und wo Werbung läuft.</span><span lang="es">CNDWN, NanoCount, Countdown y Countdown Star: qué es gratis, qué cuesta aparte y dónde hay anuncios.</span><span lang="fr">CNDWN, NanoCount, Countdown et Countdown Star : ce qui est gratuit, ce qui est payant et où s'affiche la publicité.</span><span lang="ja">CNDWN、NanoCount、Countdown、Countdown Star:何が無料で、何が有料で、どこに広告があるのか。</span><span lang="it">CNDWN, NanoCount, Countdown e Countdown Star: cosa è gratis, cosa costa in più e dove compare la pubblicità.</span><span lang="pt">CNDWN, NanoCount, Countdown e Countdown Star: o que é grátis, o que custa extra e onde aparecem anúncios.</span></p>
-        <span class="go"><span lang="en">See comparison →</span><span lang="de">Vergleich ansehen →</span><span lang="es">Ver comparativa →</span><span lang="fr">Voir le comparatif →</span><span lang="ja">比較を見る →</span><span lang="it">Vedi il confronto →</span><span lang="pt">Ver comparação →</span></span>
       </a>
 
       <a class="guide-card" href="/cndwn/countdown-widget-ios/">
-        <span class="tag"><span lang="en">Guide</span><span lang="de">Ratgeber</span><span lang="es">Guía</span><span lang="fr">Guide</span><span lang="ja">ガイド</span><span lang="it">Guida</span><span lang="pt">Guia</span></span>
         <h3><span lang="en">Countdown widgets, explained</span><span lang="de">Countdown-Widgets erklärt</span><span lang="es">Widgets de cuenta atrás explicados</span><span lang="fr">Les widgets de compte à rebours expliqués</span><span lang="ja">カウントダウンウィジェット完全ガイド</span><span lang="it">I widget per il conto alla rovescia, spiegati</span><span lang="pt">Os widgets de contagem decrescente, explicados</span></h3>
         <p><span lang="en">Home Screen, Lock Screen, StandBy and Live Activities — what each one does.</span><span lang="de">Home-Bildschirm, Sperrbildschirm, StandBy und Live-Aktivitäten — was jedes davon macht.</span><span lang="es">Pantalla de inicio, de bloqueo, StandBy y actividades en vivo — qué hace cada uno.</span><span lang="fr">Écran d'accueil, écran verrouillé, StandBy et Activités en direct — à quoi sert chacun d'eux.</span><span lang="ja">ホーム画面、ロック画面、StandBy、ライブアクティビティ — それぞれの役割を解説します。</span><span lang="it">Schermata Home, schermata di Blocco, StandBy e Attività Live — a cosa serve ciascuno.</span><span lang="pt">Ecrã principal, ecrã bloqueado, StandBy e Atividades em Direto — para que serve cada um.</span></p>
-        <span class="go"><span lang="en">Read guide →</span><span lang="de">Ratgeber lesen →</span><span lang="es">Leer guía →</span><span lang="fr">Lire le guide →</span><span lang="ja">ガイドを読む →</span><span lang="it">Leggi la guida →</span><span lang="pt">Ler o guia →</span></span>
       </a>
 
       <a class="guide-card" href="/cndwn/how-to-add-countdown-widget/">
-        <span class="tag"><span lang="en">How-to</span><span lang="de">Anleitung</span><span lang="es">Cómo hacerlo</span><span lang="fr">Mode d'emploi</span><span lang="ja">使い方ガイド</span><span lang="it">Come fare</span><span lang="pt">Passo a passo</span></span>
         <h3><span lang="en">How to add a countdown widget</span><span lang="de">Countdown-Widget hinzufügen</span><span lang="es">Cómo añadir un widget de cuenta atrás</span><span lang="fr">Comment ajouter un widget de compte à rebours</span><span lang="ja">カウントダウンウィジェットの追加方法</span><span lang="it">Come aggiungere un widget per il conto alla rovescia</span><span lang="pt">Como adicionar um widget de contagem decrescente</span></h3>
         <p><span lang="en">Six steps, less than a minute — pin your first widget to the Home Screen.</span><span lang="de">Sechs Schritte, weniger als eine Minute — hefte dein erstes Widget an den Home-Bildschirm.</span><span lang="es">Seis pasos, menos de un minuto — fija tu primer widget en la pantalla de inicio.</span><span lang="fr">Six étapes, moins d'une minute — épinglez votre premier widget sur l'écran d'accueil.</span><span lang="ja">6ステップ、1分もかかりません — 最初のウィジェットをホーム画面に配置しましょう。</span><span lang="it">Sei passaggi, meno di un minuto — fissa il tuo primo widget sulla schermata Home.</span><span lang="pt">Seis passos, menos de um minuto — fixa o teu primeiro widget no ecrã principal.</span></p>
-        <span class="go"><span lang="en">Read guide →</span><span lang="de">Ratgeber lesen →</span><span lang="es">Leer guía →</span><span lang="fr">Lire le guide →</span><span lang="ja">ガイドを読む →</span><span lang="it">Leggi la guida →</span><span lang="pt">Ler o guia →</span></span>
       </a>
 
       <a class="guide-card" href="/cndwn/countdown-live-activities/">
-        <span class="tag"><span lang="en">How-to</span><span lang="de">Anleitung</span><span lang="es">Cómo hacerlo</span><span lang="fr">Mode d'emploi</span><span lang="ja">使い方ガイド</span><span lang="it">Come fare</span><span lang="pt">Passo a passo</span></span>
         <h3><span lang="en">How to add a countdown Live Activity</span><span lang="de">Countdown-Live-Aktivität hinzufügen</span><span lang="es">Cómo añadir una actividad en vivo</span><span lang="fr">Comment ajouter une Activité en direct de compte à rebours</span><span lang="ja">カウントダウンのライブアクティビティを追加する方法</span><span lang="it">Come aggiungere un'Attività Live per il conto alla rovescia</span><span lang="pt">Como adicionar uma Atividade em Direto de contagem decrescente</span></h3>
         <p><span lang="en">Follow a countdown in real time on your Lock Screen and Dynamic Island.</span><span lang="de">Verfolge einen Countdown in Echtzeit auf Sperrbildschirm und Dynamic Island.</span><span lang="es">Sigue una cuenta atrás en tiempo real en tu pantalla de bloqueo y Dynamic Island.</span><span lang="fr">Suivez un compte à rebours en temps réel sur votre écran verrouillé et dans la Dynamic Island.</span><span lang="ja">ロック画面とDynamic Islandで、カウントダウンをリアルタイムに確認できます。</span><span lang="it">Segui un conto alla rovescia in tempo reale sulla tua schermata di Blocco e nella Dynamic Island.</span><span lang="pt">Segue uma contagem decrescente em tempo real no teu ecrã bloqueado e na Dynamic Island.</span></p>
-        <span class="go"><span lang="en">Read guide →</span><span lang="de">Ratgeber lesen →</span><span lang="es">Leer guía →</span><span lang="fr">Lire le guide →</span><span lang="ja">ガイドを読む →</span><span lang="it">Leggi la guida →</span><span lang="pt">Ler o guia →</span></span>
       </a>
 
       <a class="guide-card" href="/cndwn/vacation-countdown/">
-        <span class="tag"><span lang="en">Use case</span><span lang="de">Anwendungsfall</span><span lang="es">Caso de uso</span><span lang="fr">Cas d'usage</span><span lang="ja">活用例</span><span lang="it">Caso d'uso</span><span lang="pt">Caso de uso</span></span>
         <h3><span lang="en">Vacation &amp; trip countdown</span><span lang="de">Urlaubs- &amp; Reise-Countdown</span><span lang="es">Cuenta atrás de vacaciones y viajes</span><span lang="fr">Compte à rebours de vacances et voyages</span><span lang="ja">休暇・旅行カウントダウン</span><span lang="it">Conto alla rovescia per vacanze e viaggi</span><span lang="pt">Contagem decrescente para férias e viagens</span></h3>
         <p><span lang="en">Count down to your next trip and share it with your travel companions.</span><span lang="de">Zähl herunter zu deiner nächsten Reise und teile sie mit deinen Reisebegleitern.</span><span lang="es">Cuenta atrás para tu próximo viaje y compártela con tus compañeros de viaje.</span><span lang="fr">Comptez à rebours jusqu'à votre prochain voyage et partagez-le avec vos compagnons de route.</span><span lang="ja">次の旅行までカウントダウンして、同行者と共有しましょう。</span><span lang="it">Fai il conto alla rovescia per il tuo prossimo viaggio e condividilo con i tuoi compagni di viaggio.</span><span lang="pt">Faz a contagem decrescente para a tua próxima viagem e partilha-a com os teus companheiros de viagem.</span></p>
-        <span class="go"><span lang="en">Read guide →</span><span lang="de">Ratgeber lesen →</span><span lang="es">Leer guía →</span><span lang="fr">Lire le guide →</span><span lang="ja">ガイドを読む →</span><span lang="it">Leggi la guida →</span><span lang="pt">Ler o guia →</span></span>
       </a>
 
       <a class="guide-card" href="/cndwn/countdown-icloud-sync/">
-        <span class="tag"><span lang="en">How-to</span><span lang="de">Anleitung</span><span lang="es">Cómo hacerlo</span><span lang="fr">Mode d'emploi</span><span lang="ja">使い方ガイド</span><span lang="it">Come fare</span><span lang="pt">Passo a passo</span></span>
         <h3><span lang="en">Sync countdowns across devices</span><span lang="de">Countdowns geräteübergreifend synchronisieren</span><span lang="es">Sincroniza cuentas atrás entre dispositivos</span><span lang="fr">Synchronisez vos comptes à rebours entre appareils</span><span lang="ja">デバイス間でカウントダウンを同期</span><span lang="it">Sincronizza i conto alla rovescia su più dispositivi</span><span lang="pt">Sincronizar contagens entre dispositivos</span></h3>
         <p><span lang="en">Set up iCloud sync once and follow every countdown on any Apple device.</span><span lang="de">Richte iCloud-Sync einmal ein und verfolge jeden Countdown auf jedem Apple-Gerät.</span><span lang="es">Configura la sincronización con iCloud una vez y sigue cada cuenta atrás en cualquier dispositivo Apple.</span><span lang="fr">Configurez la synchronisation iCloud une seule fois et suivez chaque compte à rebours sur tous vos appareils Apple.</span><span lang="ja">iCloud同期を一度設定するだけで、どのApple製デバイスでもすべてのカウントダウンを確認できます。</span><span lang="it">Configura la sincronizzazione iCloud una sola volta e segui ogni conto alla rovescia su qualsiasi dispositivo Apple.</span><span lang="pt">Configura a sincronização iCloud uma só vez e segue todas as contagens em qualquer dispositivo Apple.</span></p>
-        <span class="go"><span lang="en">Read guide →</span><span lang="de">Ratgeber lesen →</span><span lang="es">Leer guía →</span><span lang="fr">Lire le guide →</span><span lang="ja">ガイドを読む →</span><span lang="it">Leggi la guida →</span><span lang="pt">Ler o guia →</span></span>
       </a>
 
       <a class="guide-card" href="/cndwn/wedding-countdown/">
-        <span class="tag"><span lang="en">Use case</span><span lang="de">Anwendungsfall</span><span lang="es">Caso de uso</span><span lang="fr">Cas d'usage</span><span lang="ja">活用例</span><span lang="it">Caso d'uso</span><span lang="pt">Caso de uso</span></span>
         <h3><span lang="en">Wedding countdown</span><span lang="de">Hochzeits-Countdown</span><span lang="es">Cuenta atrás de boda</span><span lang="fr">Compte à rebours de mariage</span><span lang="ja">結婚式カウントダウン</span><span lang="it">Conto alla rovescia per il matrimonio</span><span lang="pt">Contagem decrescente para o casamento</span></h3>
         <p><span lang="en">From "she said yes" to "I do" — count down every day of your engagement.</span><span lang="de">Von der Verlobung bis zum Jawort — zähl jeden Tag deiner Verlobungszeit.</span><span lang="es">Desde el "sí, quiero" hasta el gran día — cuenta cada día de tu compromiso.</span><span lang="fr">Du « oui » aux fiançailles jusqu'au « oui, je le veux » — comptez chaque jour de vos fiançailles.</span><span lang="ja">プロポーズの「はい」から誓いの言葉まで — 婚約期間の一日一日をカウントダウン。</span><span lang="it">Dal «sì» al fidanzamento al «sì, lo voglio» — conta alla rovescia ogni giorno del tuo fidanzamento.</span><span lang="pt">Do «sim» do pedido ao «aceito» — conta cada dia do teu noivado.</span></p>
-        <span class="go"><span lang="en">Read guide →</span><span lang="de">Ratgeber lesen →</span><span lang="es">Leer guía →</span><span lang="fr">Lire le guide →</span><span lang="ja">ガイドを読む →</span><span lang="it">Leggi la guida →</span><span lang="pt">Ler o guia →</span></span>
       </a>
 
     </div>
   </div>
 </section>
 
-<!-- ==================== POPULAR COUNTDOWNS ==================== -->
-<section class="block" id="countdowns">
+<!-- ==================== PRIVACY ==================== -->
+<section class="statement" id="privacy">
   <div class="wrap">
-    <div class="section-head">
-      <h2><span lang="en">Popular countdowns</span><span lang="de">Beliebte Countdowns</span><span lang="es">Cuentas atrás populares</span><span lang="fr">Comptes à rebours populaires</span><span lang="ja">人気のカウントダウン</span><span lang="it">Conti alla rovescia popolari</span><span lang="pt">Contagens populares</span></h2>
-      <p><span lang="en">How many days until the next holidays? Live countdowns with the exact dates.</span><span lang="de">Wie viele Tage bis zu den nächsten Feiertagen? Live-Countdowns mit den genauen Terminen.</span><span lang="es">¿Cuántos días faltan para las próximas fiestas? Cuentas atrás en directo con las fechas exactas.</span><span lang="fr">Combien de jours avant les prochaines fêtes ? Des comptes à rebours en direct avec les dates exactes.</span><span lang="ja">次の行事まであと何日?正確な日付つきのライブカウントダウン。</span><span lang="it">Quanti giorni mancano alle prossime feste? Conti alla rovescia in diretta con le date esatte.</span><span lang="pt">Quantos dias faltam para as próximas festas? Contagens em direto com as datas exatas.</span></p>
-    </div>
-    <!-- filled per language by tools/build-i18n.mjs with the next upcoming countdown pages -->
-    <ul class="popular" id="popular-countdowns"></ul>
-    <p class="popular-more"><a href="/cndwn/countdowns/"><span lang="en">All countdowns →</span><span lang="de">Alle Countdowns →</span><span lang="es">Todas las cuentas atrás →</span><span lang="fr">Tous les comptes à rebours →</span><span lang="ja">すべてのカウントダウン →</span><span lang="it">Tutti i conti alla rovescia →</span><span lang="pt">Todas as contagens →</span></a> · <a href="/cndwn/days-calculator/"><span lang="en">Days calculator</span><span lang="de">Tage-Rechner</span><span lang="es">Calculadora de días</span><span lang="fr">Calculateur de jours</span><span lang="ja">日数計算</span><span lang="it">Calcolatore di giorni</span><span lang="pt">Calculadora de dias</span></a> · <a href="/cndwn/countdown-app-comparison/"><span lang="en">Comparison</span><span lang="de">Vergleich</span><span lang="es">Comparativa</span><span lang="fr">Comparatif</span><span lang="ja">比較</span><span lang="it">Confronto</span><span lang="pt">Comparação</span></a></p>
+    <h2><span lang="en">Your countdowns are nobody's business but yours</span><span lang="de">Deine Countdowns gehen nur dich etwas an</span><span lang="es">Tus cuentas atrás solo son asunto tuyo</span><span lang="fr">Vos comptes à rebours ne regardent que vous</span><span lang="ja">あなたのカウントダウンは、あなただけのもの</span><span lang="it">I tuoi conto alla rovescia non riguardano nessun altro</span><span lang="pt">As tuas contagens só a ti dizem respeito</span></h2>
+    <p><span lang="en">CNDWN keeps your data on your device and in your personal iCloud account. There are no advertising trackers, no analytics profiles sold to anyone, and the developer can't see your countdowns.</span><span lang="de">CNDWN behält deine Daten auf deinem Gerät und in deiner persönlichen iCloud. Keine Werbe-Tracker, keine verkauften Analyse-Profile — und der Entwickler kann deine Countdowns nicht sehen.</span><span lang="es">CNDWN guarda tus datos en tu dispositivo y en tu cuenta personal de iCloud. Sin rastreadores publicitarios, sin perfiles de analítica vendidos, y el desarrollador no puede ver tus cuentas atrás.</span><span lang="fr">CNDWN conserve vos données sur votre appareil et dans votre compte iCloud personnel. Aucun tracker publicitaire, aucun profil analytique revendu, et le développeur ne peut pas voir vos comptes à rebours.</span><span lang="ja">CNDWNはあなたのデータをデバイス内と、あなた個人のiCloudアカウントにのみ保存します。広告トラッカーはなく、分析用プロファイルが売られることもなく、開発者があなたのカウントダウンを見ることもできません。</span><span lang="it">CNDWN conserva i tuoi dati sul tuo dispositivo e nel tuo account iCloud personale. Non ci sono tracker pubblicitari, nessun profilo di analisi venduto a terzi, e lo sviluppatore non può vedere i tuoi conto alla rovescia.</span><span lang="pt">O CNDWN mantém os teus dados no teu dispositivo e na tua conta iCloud pessoal. Não há rastreadores publicitários, não há perfis de análise vendidos a ninguém, e o desenvolvedor não consegue ver as tuas contagens.</span></p>
   </div>
 </section>
 
 <!-- ==================== FAQ ==================== -->
-<section class="block alt" id="faq">
-  <div class="wrap">
+<section class="block" id="faq">
+  <div class="wrap split">
     <div class="section-head">
       <h2><span lang="en">Frequently asked questions</span><span lang="de">Häufige Fragen</span><span lang="es">Preguntas frecuentes</span><span lang="fr">Questions fréquentes</span><span lang="ja">よくある質問</span><span lang="it">Domande frequenti</span><span lang="pt">Perguntas frequentes</span></h2>
-      <p><span lang="en">Everything you might want to know before you download.</span><span lang="de">Alles, was du vor dem Download wissen möchtest.</span><span lang="es">Todo lo que quieras saber antes de descargar.</span><span lang="fr">Tout ce que vous voudriez savoir avant de télécharger.</span><span lang="ja">ダウンロード前に知っておきたいことをまとめました。</span><span lang="it">Tutto ciò che potresti voler sapere prima di scaricarla.</span><span lang="pt">Tudo o que podes querer saber antes de a descarregares.</span></p>
     </div>
     <div class="faq">
       <details open>
@@ -814,11 +469,33 @@
   </div>
 </section>
 
+<!-- ==================== ABOUT ==================== -->
+<section class="block" id="about">
+  <div class="wrap split">
+    <div class="section-head">
+      <h2><span lang="en">About CNDWN</span><span lang="de">Über CNDWN</span><span lang="es">Sobre CNDWN</span><span lang="fr">À propos de CNDWN</span><span lang="ja">CNDWNについて</span><span lang="it">Informazioni su CNDWN</span><span lang="pt">Sobre o CNDWN</span></h2>
+    </div>
+    <div>
+      <dl class="about-grid">
+        <div><dt><span lang="en">Developer</span><span lang="de">Entwickler</span><span lang="es">Desarrollador</span><span lang="fr">Développeur</span><span lang="ja">開発者</span><span lang="it">Sviluppatore</span><span lang="pt">Desenvolvedor</span></dt><dd>Konstantin Schillhahn</dd></div>
+        <div><dt><span lang="en">App Store name</span><span lang="de">Name im App Store</span><span lang="es">Nombre en la App Store</span><span lang="fr">Nom sur l'App Store</span><span lang="ja">App Storeでの名称</span><span lang="it">Nome su App Store</span><span lang="pt">Nome na App Store</span></dt><dd><span lang="en">CNDWN – Countdown Timer Widget</span><span lang="de">CNDWN – Countdown Timer Widget</span><span lang="es">CNDWN – Cuenta Regresiva</span><span lang="fr">CNDWN – Compte à rebours</span><span lang="ja">CNDWN – Countdown Timer Widget</span><span lang="it">CNDWN – Conto alla Rovescia</span><span lang="pt">CNDWN – Contagem Regressiva</span></dd></div>
+        <div><dt><span lang="en">Platform</span><span lang="de">Plattform</span><span lang="es">Plataforma</span><span lang="fr">Plateforme</span><span lang="ja">対応機種</span><span lang="it">Piattaforma</span><span lang="pt">Plataforma</span></dt><dd>iPhone, iPad, Mac, Apple Watch, Apple TV, Apple Vision Pro</dd></div>
+        <div><dt><span lang="en">Category</span><span lang="de">Kategorie</span><span lang="es">Categoría</span><span lang="fr">Catégorie</span><span lang="ja">カテゴリ</span><span lang="it">Categoria</span><span lang="pt">Categoria</span></dt><dd><span lang="en">Lifestyle / Productivity</span><span lang="de">Lifestyle / Produktivität</span><span lang="es">Estilo de vida / Productividad</span><span lang="fr">Style de vie / Productivité</span><span lang="ja">ライフスタイル／仕事効率化</span><span lang="it">Stile di vita / Produttività</span><span lang="pt">Estilo de vida / Produtividade</span></dd></div>
+        <div><dt><span lang="en">Requires</span><span lang="de">Voraussetzung</span><span lang="es">Requiere</span><span lang="fr">Configuration requise</span><span lang="ja">必要環境</span><span lang="it">Richiede</span><span lang="pt">Requer</span></dt><dd>iOS 18+</dd></div>
+        <div><dt><span lang="en">Pricing</span><span lang="de">Preis</span><span lang="es">Precio</span><span lang="fr">Tarif</span><span lang="ja">価格</span><span lang="it">Prezzo</span><span lang="pt">Preço</span></dt><dd><span lang="en">Free — every feature included</span><span lang="de">Gratis — alle Funktionen inklusive</span><span lang="es">Gratis — todas las funciones incluidas</span><span lang="fr">Gratuit — toutes les fonctionnalités incluses</span><span lang="ja">無料 — すべての機能を含む</span><span lang="it">Gratuito — tutte le funzionalità incluse</span><span lang="pt">Gratuita — todas as funcionalidades incluídas</span></dd></div>
+        <div><dt><span lang="en">Privacy</span><span lang="de">Datenschutz</span><span lang="es">Privacidad</span><span lang="fr">Confidentialité</span><span lang="ja">プライバシー</span><span lang="it">Privacy</span><span lang="pt">Privacidade</span></dt><dd><span lang="en">No ads, no trackers, your own iCloud</span><span lang="de">Keine Werbung, keine Tracker, eigene iCloud</span><span lang="es">Sin anuncios, sin rastreadores, tu propio iCloud</span><span lang="fr">Aucune publicité, aucun tracker, votre propre iCloud</span><span lang="ja">広告なし、トラッキングなし、自分専用のiCloud</span><span lang="it">Nessuna pubblicità, nessun tracciamento, il tuo iCloud personale</span><span lang="pt">Sem publicidade, sem rastreadores, a tua própria iCloud</span></dd></div>
+        <div><dt><span lang="en">Languages</span><span lang="de">Sprachen</span><span lang="es">Idiomas</span><span lang="fr">Langues</span><span lang="ja">対応言語</span><span lang="it">Lingue</span><span lang="pt">Idiomas</span></dt><dd>EN, DE, ES, FR, IT, JA, PT, ZH</dd></div>
+        <div><dt><span lang="en">Rating</span><span lang="de">Bewertung</span><span lang="es">Valoración</span><span lang="fr">Note</span><span lang="ja">評価</span><span lang="it">Valutazione</span><span lang="pt">Avaliação</span></dt><dd><span lang="en">{{RATING}} / 5 from {{RATING_COUNT}} ratings across all App Store countries ({{RATING_DATE}})</span><span lang="de">{{RATING}} / 5 aus {{RATING_COUNT}} Bewertungen in allen App-Store-Ländern ({{RATING_DATE}})</span><span lang="es">{{RATING}} / 5 con {{RATING_COUNT}} valoraciones en todos los países de la App Store ({{RATING_DATE}})</span><span lang="fr">{{RATING}} / 5 sur {{RATING_COUNT}} notes dans tous les pays de l'App Store ({{RATING_DATE}})</span><span lang="ja">全世界のApp Storeで{{RATING_COUNT}}件の評価、平均{{RATING}}／5({{RATING_DATE}}時点)</span><span lang="it">{{RATING}} / 5 su {{RATING_COUNT}} valutazioni in tutti i paesi dell'App Store ({{RATING_DATE}})</span><span lang="pt">{{RATING}} / 5 em {{RATING_COUNT}} avaliações em todos os países da App Store ({{RATING_DATE}})</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
 <!-- ==================== FINAL CTA ==================== -->
 <section class="final-cta">
   <div class="wrap">
-    <h2><span lang="en">Start counting down today</span><span lang="de">Fang heute an, herunterzuzählen</span><span lang="es">Empieza a contar hoy mismo</span><span lang="fr">Commencez votre compte à rebours dès aujourd'hui</span><span lang="ja">今日からカウントダウンを始めよう</span><span lang="it">Inizia il conto alla rovescia oggi stesso</span><span lang="pt">Começa a contagem decrescente hoje</span></h2>
-    <p><span lang="en">Download CNDWN and turn every important date into a moment worth waiting for.</span><span lang="de">Lade CNDWN und mach aus jedem wichtigen Datum einen Moment, auf den sich das Warten lohnt.</span><span lang="es">Descarga CNDWN y convierte cada fecha importante en un momento que merece la espera.</span><span lang="fr">Téléchargez CNDWN et transformez chaque date importante en un moment qui vaut la peine d'être attendu.</span><span lang="ja">CNDWNをダウンロードして、大切な日をワクワクしながら待てる特別な瞬間に変えましょう。</span><span lang="it">Scarica CNDWN e trasforma ogni data importante in un momento che vale la pena aspettare.</span><span lang="pt">Descarrega o CNDWN e transforma cada data importante num momento que vale a pena esperar.</span></p>
+    <h2><span lang="en">Get CNDWN</span><span lang="de">CNDWN laden</span><span lang="es">Descarga CNDWN</span><span lang="fr">Télécharger CNDWN</span><span lang="ja">CNDWNを入手</span><span lang="it">Scarica CNDWN</span><span lang="pt">Descarrega o CNDWN</span></h2>
+    <p><span lang="en">Free on the App Store, with every feature included.</span><span lang="de">Gratis im App Store, mit allen Funktionen.</span><span lang="es">Gratis en el App Store, con todas las funciones.</span><span lang="fr">Gratuite sur l'App Store, avec toutes les fonctions.</span><span lang="ja">App Storeで無料。全機能が使えます。</span><span lang="it">Gratis su App Store, con tutte le funzioni.</span><span lang="pt">Grátis na App Store, com todas as funcionalidades.</span></p>
     <div class="cta-row">
       <a class="badge-link" href="https://apps.apple.com/app/apple-store/id6455257754?pt=126072150&amp;ct=website&amp;mt=8" aria-label="Download CNDWN on the App Store">
         <img lang="en" src="img/appstore-en.svg" alt="Download on the App Store" width="162" height="54">
@@ -831,8 +508,8 @@
 
 <footer class="site">
   <div class="wrap">
-    <div class="brand" style="font-size:16px">
-      <img class="mark" src="img/app-icon.png" alt="" style="width:26px;height:26px;border-radius:7px">
+    <div class="brand">
+      <img class="mark" src="img/app-icon.png" alt="" width="28" height="28">
       CNDWN
     </div>
     <div class="flinks">
@@ -845,7 +522,7 @@
       <a href="/cndwn/privacy/"><span lang="en">Privacy Policy</span><span lang="de">Datenschutz</span><span lang="es">Privacidad</span><span lang="fr">Confidentialité</span><span lang="ja">プライバシー</span><span lang="it">Privacy</span><span lang="pt">Privacidade</span></a>
       <a href="mailto:cndwn@schillan.com">Contact</a>
     </div>
-    <div>© 2026 <a href="/">Schillan</a>. CNDWN.</div>
+    <div class="copyright">© 2026 <a href="/">Schillan</a>. CNDWN.</div>
   </div>
 </footer>
 

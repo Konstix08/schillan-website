@@ -6,8 +6,8 @@
 <title>Vacation & Trip Countdown: Count Down to Your Next Trip — CNDWN</title>
 <meta name="description" content="How to set up a vacation or trip countdown with CNDWN — add your departure date, pin a widget and share it with your travel companions.">
 <meta name="robots" content="noindex"><!-- template only; generated pages are indexable -->
-<meta name="theme-color" content="#5b6cff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#2438d8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2438d8" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://schillan.com/cndwn/vacation-countdown/">
 
 <link rel="alternate" hreflang="en" href="https://schillan.com/cndwn/vacation-countdown/">
@@ -83,68 +83,18 @@
 }
 </script>
 
-<style id="shared-styles"></style>
-<style>
-  /* ---------- Page head ---------- */
-  .page-head { position: relative; text-align: center; padding: 68px 0 30px; overflow: hidden; }
-  .page-head::before {
-    content: ""; position: absolute; inset: -60% -20% auto -20%; height: 460px;
-    background: radial-gradient(55% 60% at 50% 0%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
-                radial-gradient(45% 50% at 82% 8%, color-mix(in srgb, var(--accent-2) 26%, transparent), transparent 70%);
-    z-index: 0; pointer-events: none;
-  }
-  .page-head .wrap { position: relative; z-index: 1; }
-  .page-head .eyebrow {
-    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent);
-    padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
-  }
-  .page-head h1 {
-    font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 800; margin: 0 auto 14px; max-width: 22ch;
-  }
-  .page-head h1 .grad {
-    background: linear-gradient(120deg, var(--accent), var(--accent-2));
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .page-head .sub { font-size: clamp(16px, 2.2vw, 20px); color: var(--muted); max-width: 56ch; margin: 0 auto 28px; }
-  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; align-items: center; }
-  .badge-link { display: inline-flex; align-items: center; transition: transform 0.18s ease, opacity 0.18s ease; }
-  .badge-link:hover { text-decoration: none; transform: translateY(-1px); opacity: 0.9; }
-  .badge-link img { height: 54px; width: auto; display: block; }
-  .ghost-btn { color: var(--text); background: var(--card); border: 1px solid var(--border); padding: 14px 24px; border-radius: 14px; font-weight: 600; }
-  .ghost-btn:hover { text-decoration: none; border-color: var(--accent); }
-
-  /* ---------- Content ---------- */
-  main { max-width: 780px; margin: 0 auto; padding: 10px 22px 20px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 30px 30px 12px; margin-bottom: 22px; }
-  h2 { font-size: 24px; letter-spacing: -0.01em; margin: 0 0 14px; }
-  p { color: var(--text); }
-  .lead { font-size: 18px; color: var(--muted); }
-  .checklist { list-style: none; padding: 0; margin: 0 0 20px; }
-  .checklist li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist .ok { color: var(--accent); font-weight: 800; flex: none; }
-  .checklist strong { display: block; margin-bottom: 2px; }
-  .checklist span.desc { color: var(--muted); font-size: 15px; }
-  .usecases { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; margin: 0 0 8px; }
-  .usecases li { background: var(--bg-2); border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 600; }
-
-  /* ---------- Final CTA ---------- */
-  .final-cta { text-align: center; padding: 60px 0 82px; }
-  .final-cta h2 { font-size: clamp(26px, 4.4vw, 38px); letter-spacing: -0.02em; margin: 0 0 16px; }
-  .final-cta p { color: var(--muted); font-size: 18px; margin: 0 auto 28px; max-width: 42ch; }
-</style>
+<link rel="stylesheet" href="/css/site.css">
 </head>
-<body data-lang="en">
+<body class="cndwn" data-lang="en">
 
 <nav class="site">
   <div class="wrap">
-    <div style="display:flex;align-items:center;gap:10px;">
+    <div class="brand-row">
       <a class="brand" href="/cndwn/">
         <img class="mark" src="../img/app-icon.png" width="34" height="34" alt="CNDWN app icon">
         CNDWN
       </a>
-      <a href="/" style="color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap;">by Schillan</a>
+      <a href="/" class="by">by Schillan</a>
     </div>
     <div class="nav-right">
       <div class="nav-links">
@@ -167,15 +117,14 @@
 
 <header class="page-head">
   <div class="wrap">
-    <span class="eyebrow">CNDWN</span>
     <h1>
-      <span lang="en">Count down to your next <span class="grad">vacation or trip</span></span>
-      <span lang="de">Zähl herunter zu deinem nächsten <span class="grad">Urlaub oder deiner Reise</span></span>
-      <span lang="es">Cuenta atrás para tus próximas <span class="grad">vacaciones o viaje</span></span>
-      <span lang="fr">Compte à rebours jusqu'à tes prochaines <span class="grad">vacances ou ton voyage</span></span>
-      <span lang="ja">次の<span class="grad">休暇・旅行</span>までカウントダウン</span>
-      <span lang="it">Conto alla rovescia per la tua prossima <span class="grad">vacanza o il tuo viaggio</span></span>
-      <span lang="pt">A contagem decrescente para as tuas próximas <span class="grad">férias ou viagem</span></span>
+      <span lang="en">Count down to your next vacation or trip</span>
+      <span lang="de">Zähl herunter zu deinem nächsten Urlaub oder deiner Reise</span>
+      <span lang="es">Cuenta atrás para tus próximas vacaciones o viaje</span>
+      <span lang="fr">Compte à rebours jusqu'à tes prochaines vacances ou ton voyage</span>
+      <span lang="ja">次の休暇・旅行までカウントダウン</span>
+      <span lang="it">Conto alla rovescia per la tua prossima vacanza o il tuo viaggio</span>
+      <span lang="pt">A contagem decrescente para as tuas próximas férias ou viagem</span>
     </h1>
     <p class="sub">
       <span lang="en">Turn your departure date into a widget you'll glance at every day — and share it with everyone coming along.</span>
@@ -216,28 +165,24 @@
     </p>
     <ul class="checklist">
       <li>
-        <span class="ok">✓</span>
         <div>
           <strong><span lang="en">Add your departure date</span><span lang="de">Füge dein Abreisedatum hinzu</span><span lang="es">Añade tu fecha de salida</span><span lang="fr">Ajoute ta date de départ</span><span lang="ja">出発日を追加</span><span lang="it">Aggiungi la tua data di partenza</span><span lang="pt">Adiciona a tua data de partida</span></strong>
           <span class="desc"><span lang="en">Type it in manually, or import it straight from Calendar if your flight or booking is already there.</span><span lang="de">Gib es manuell ein oder importiere es direkt aus dem Kalender, falls dein Flug oder deine Buchung schon dort steht.</span><span lang="es">Escríbela manualmente o impórtala directamente desde Calendario si tu vuelo o reserva ya está ahí.</span><span lang="fr">Saisis-la manuellement, ou importe-la directement depuis Calendrier si ton vol ou ta réservation y figure déjà.</span><span lang="ja">手入力するか、フライトや予約がすでにカレンダーに登録されていれば、そこから直接インポートできます。</span><span lang="it">Inseriscila manualmente oppure importala direttamente da Calendario se il tuo volo o la tua prenotazione sono già lì.</span><span lang="pt">Escreve-a manualmente ou importa-a diretamente do Calendário, se o teu voo ou reserva já lá estiver.</span></span>
         </div>
       </li>
       <li>
-        <span class="ok">✓</span>
         <div>
           <strong><span lang="en">Give it a color and emoji</span><span lang="de">Gib ihm Farbe und Emoji</span><span lang="es">Dale un color y un emoji</span><span lang="fr">Donne-lui une couleur et un emoji</span><span lang="ja">カラーと絵文字を設定</span><span lang="it">Assegnagli un colore e un'emoji</span><span lang="pt">Dá-lhe uma cor e um emoji</span></strong>
           <span class="desc"><span lang="en">A palm tree for the beach, a mountain for a ski trip — make it instantly recognizable in your list.</span><span lang="de">Eine Palme für den Strand, ein Berg für den Skiurlaub — mach es in deiner Liste sofort erkennbar.</span><span lang="es">Una palmera para la playa, una montaña para el esquí — hazlo reconocible al instante en tu lista.</span><span lang="fr">Un palmier pour la plage, une montagne pour un séjour au ski — rends-le reconnaissable au premier coup d'œil dans ta liste.</span><span lang="ja">ビーチにはヤシの木、スキー旅行には山のアイコンを——リストの中で一目でわかるようになります。</span><span lang="it">Una palma per la spiaggia, una montagna per una vacanza sugli sci — rendilo riconoscibile a colpo d'occhio nella tua lista.</span><span lang="pt">Uma palmeira para a praia, uma montanha para o esqui — torna-a imediatamente reconhecível na tua lista.</span></span>
         </div>
       </li>
       <li>
-        <span class="ok">✓</span>
         <div>
           <strong><span lang="en">Pin it as a widget</span><span lang="de">Hefte es als Widget an</span><span lang="es">Fíjala como widget</span><span lang="fr">Épingle-le en widget</span><span lang="ja">ウィジェットとして固定</span><span lang="it">Fissalo come widget</span><span lang="pt">Fixa-a como widget</span></strong>
           <span class="desc"><span lang="en">Add it to your Home Screen or Lock Screen so the days until departure are always in view.</span><span lang="de">Füge es zu Home-Bildschirm oder Sperrbildschirm hinzu, damit die Tage bis zur Abreise immer sichtbar sind.</span><span lang="es">Añádelo a tu pantalla de inicio o de bloqueo para ver siempre los días que faltan para salir.</span><span lang="fr">Ajoute-le à ton écran d'accueil ou à ton écran verrouillé pour toujours voir les jours restants avant le départ.</span><span lang="ja">ホーム画面やロック画面に追加すれば、出発までの残り日数がいつでも見えます。</span><span lang="it">Aggiungilo alla tua schermata Home o alla schermata di Blocco per avere sempre sotto controllo i giorni che mancano alla partenza.</span><span lang="pt">Adiciona-a ao teu ecrã principal ou bloqueado para teres sempre à vista os dias que faltam para a partida.</span></span>
         </div>
       </li>
       <li>
-        <span class="ok">✓</span>
         <div>
           <strong><span lang="en">Share it with your travel companions</span><span lang="de">Teile es mit deinen Reisebegleitern</span><span lang="es">Compártela con tus compañeros de viaje</span><span lang="fr">Partage-le avec tes compagnons de voyage</span><span lang="ja">旅の仲間と共有</span><span lang="it">Condividilo con i tuoi compagni di viaggio</span><span lang="pt">Partilha-a com os teus companheiros de viagem</span></strong>
           <span class="desc"><span lang="en">Everyone coming along can follow the same countdown right up to takeoff.</span><span lang="de">Alle, die mitkommen, können denselben Countdown bis zum Abflug mitverfolgen.</span><span lang="es">Todos los que te acompañan pueden seguir la misma cuenta atrás hasta el despegue.</span><span lang="fr">Tous ceux qui t'accompagnent peuvent suivre le même compte à rebours jusqu'au décollage.</span><span lang="ja">同行するみんなが、出発まで同じカウントダウンを追いかけられます。</span><span lang="it">Tutti quelli che vengono con te possono seguire lo stesso conto alla rovescia fino al decollo.</span><span lang="pt">Todos os que vão contigo podem seguir a mesma contagem decrescente até à descolagem.</span></span>
@@ -272,7 +217,7 @@
     </p>
   </div>
 
-  <div style="margin-bottom:22px">
+  <div class="card">
     <h2><span lang="en">Frequently asked questions</span><span lang="de">Häufige Fragen</span><span lang="es">Preguntas frecuentes</span><span lang="fr">Questions fréquentes</span><span lang="ja">よくある質問</span><span lang="it">Domande frequenti</span><span lang="pt">Perguntas frequentes</span></h2>
     <div class="faq">
       <details open>
@@ -312,8 +257,8 @@
 
 <footer class="site">
   <div class="wrap">
-    <div class="brand" style="font-size:16px">
-      <img class="mark" src="../img/app-icon.png" alt="" style="width:26px;height:26px;border-radius:7px">
+    <div class="brand">
+      <img class="mark" src="../img/app-icon.png" alt="" width="28" height="28">
       CNDWN
     </div>
     <div class="flinks">
@@ -325,7 +270,7 @@
       <a href="/cndwn/privacy/"><span lang="en">Privacy Policy</span><span lang="de">Datenschutz</span><span lang="es">Privacidad</span><span lang="fr">Politique de confidentialité</span><span lang="ja">プライバシーポリシー</span><span lang="it">Informativa sulla privacy</span><span lang="pt">Política de Privacidade</span></a>
       <a href="mailto:cndwn@schillan.com">Contact</a>
     </div>
-    <div>© 2026 <a href="/">Schillan</a>. CNDWN.</div>
+    <div class="copyright">© 2026 <a href="/">Schillan</a>. CNDWN.</div>
   </div>
 </footer>
 

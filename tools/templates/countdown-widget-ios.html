@@ -6,8 +6,8 @@
 <title>Countdown Widgets for iPhone: Home Screen, Lock Screen & StandBy Guide — CNDWN</title>
 <meta name="description" content="A guide to countdown widgets on iOS: Home Screen, Lock Screen and StandBy widgets, Live Activities and the Dynamic Island — and how to set one up with CNDWN, a free countdown app for iPhone.">
 <meta name="robots" content="noindex"><!-- template only; generated pages are indexable -->
-<meta name="theme-color" content="#5b6cff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#2438d8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2438d8" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://schillan.com/cndwn/countdown-widget-ios/">
 
 <link rel="alternate" hreflang="en" href="https://schillan.com/cndwn/countdown-widget-ios/">
@@ -83,74 +83,18 @@
 }
 </script>
 
-<style id="shared-styles"></style>
-<style>
-  /* ---------- Page head ---------- */
-  .page-head { position: relative; text-align: center; padding: 68px 0 30px; overflow: hidden; }
-  .page-head::before {
-    content: ""; position: absolute; inset: -60% -20% auto -20%; height: 460px;
-    background: radial-gradient(55% 60% at 50% 0%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
-                radial-gradient(45% 50% at 82% 8%, color-mix(in srgb, var(--accent-2) 26%, transparent), transparent 70%);
-    z-index: 0; pointer-events: none;
-  }
-  .page-head .wrap { position: relative; z-index: 1; }
-  .page-head .eyebrow {
-    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent);
-    padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
-  }
-  .page-head h1 {
-    font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 800; margin: 0 auto 14px; max-width: 22ch;
-  }
-  .page-head h1 .grad {
-    background: linear-gradient(120deg, var(--accent), var(--accent-2));
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .page-head .sub { font-size: clamp(16px, 2.2vw, 20px); color: var(--muted); max-width: 56ch; margin: 0 auto 28px; }
-  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; align-items: center; }
-  .badge-link { display: inline-flex; align-items: center; transition: transform 0.18s ease, opacity 0.18s ease; }
-  .badge-link:hover { text-decoration: none; transform: translateY(-1px); opacity: 0.9; }
-  .badge-link img { height: 54px; width: auto; display: block; }
-  .ghost-btn { color: var(--text); background: var(--card); border: 1px solid var(--border); padding: 14px 24px; border-radius: 14px; font-weight: 600; }
-  .ghost-btn:hover { text-decoration: none; border-color: var(--accent); }
-
-  /* ---------- Content ---------- */
-  main { max-width: 780px; margin: 0 auto; padding: 10px 22px 20px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 30px 30px 12px; margin-bottom: 22px; }
-  h2 { font-size: 24px; letter-spacing: -0.01em; margin: 0 0 14px; }
-  p { color: var(--text); }
-  .lead { font-size: 18px; color: var(--muted); }
-
-  /* ---------- Widget type list ---------- */
-  .widget-types { list-style: none; padding: 0; margin: 0 0 8px; }
-  .widget-types li { padding: 16px 0; border-bottom: 1px solid var(--border); }
-  .widget-types li:last-child { border-bottom: none; }
-  .widget-types h3 { margin: 0 0 4px; font-size: 18px; }
-  .widget-types p { margin: 0; color: var(--muted); font-size: 15.5px; }
-
-  /* ---------- Screenshot gallery ---------- */
-  .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 56px; max-width: 720px; margin: 0 auto; }
-  .gallery figure { margin: 0; width: 236px; max-width: 44vw; text-align: center; }
-  .gallery img { width: 100%; height: auto; display: block; filter: drop-shadow(0 26px 46px rgba(30,30,70,0.34)); }
-  .gallery figcaption { margin-top: 20px; font-weight: 600; font-size: 16px; color: var(--text); }
-  @media (max-width: 520px) { .gallery figure { width: 220px; max-width: 70vw; } }
-
-  /* ---------- Final CTA ---------- */
-  .final-cta { text-align: center; padding: 60px 0 82px; }
-  .final-cta h2 { font-size: clamp(26px, 4.4vw, 38px); letter-spacing: -0.02em; margin: 0 0 16px; }
-  .final-cta p { color: var(--muted); font-size: 18px; margin: 0 auto 28px; max-width: 42ch; }
-</style>
+<link rel="stylesheet" href="/css/site.css">
 </head>
-<body data-lang="en">
+<body class="cndwn" data-lang="en">
 
 <nav class="site">
   <div class="wrap">
-    <div style="display:flex;align-items:center;gap:10px;">
+    <div class="brand-row">
       <a class="brand" href="/cndwn/">
         <img class="mark" src="../img/app-icon.png" width="34" height="34" alt="CNDWN app icon">
         CNDWN
       </a>
-      <a href="/" style="color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap;">by Schillan</a>
+      <a href="/" class="by">by Schillan</a>
     </div>
     <div class="nav-right">
       <div class="nav-links">
@@ -173,15 +117,14 @@
 
 <header class="page-head">
   <div class="wrap">
-    <span class="eyebrow">CNDWN</span>
     <h1>
-      <span lang="en"><span class="grad">Countdown widgets</span> for iPhone, explained</span>
-      <span lang="de"><span class="grad">Countdown-Widgets</span> für iPhone erklärt</span>
-      <span lang="es"><span class="grad">Widgets de cuenta atrás</span> para iPhone, explicados</span>
-      <span lang="fr"><span class="grad">Widgets de compte à rebours</span> pour iPhone, expliqués</span>
-      <span lang="ja">iPhone向け<span class="grad">カウントダウンウィジェット</span>を徹底解説</span>
-      <span lang="it"><span class="grad">Widget del conto alla rovescia</span> per iPhone, spiegati</span>
-      <span lang="pt"><span class="grad">Widgets de contagem decrescente</span> para iPhone, explicados</span>
+      <span lang="en">Countdown widgets for iPhone, explained</span>
+      <span lang="de">Countdown-Widgets für iPhone erklärt</span>
+      <span lang="es">Widgets de cuenta atrás para iPhone, explicados</span>
+      <span lang="fr">Widgets de compte à rebours pour iPhone, expliqués</span>
+      <span lang="ja">iPhone向けカウントダウンウィジェットを徹底解説</span>
+      <span lang="it">Widget del conto alla rovescia per iPhone, spiegati</span>
+      <span lang="pt">Widgets de contagem decrescente para iPhone, explicados</span>
     </h1>
     <p class="sub">
       <span lang="en">Home Screen, Lock Screen, StandBy, Live Activities, Dynamic Island — here's what each one does and how to set one up.</span>
@@ -257,7 +200,7 @@
     </p>
   </div>
 
-  <div style="margin-bottom:22px">
+  <div class="card">
     <h2><span lang="en">Frequently asked questions</span><span lang="de">Häufige Fragen</span><span lang="es">Preguntas frecuentes</span><span lang="fr">Questions fréquentes</span><span lang="ja">よくある質問</span><span lang="it">Domande frequenti</span><span lang="pt">Perguntas frequentes</span></h2>
     <div class="faq">
       <details open>
@@ -297,8 +240,8 @@
 
 <footer class="site">
   <div class="wrap">
-    <div class="brand" style="font-size:16px">
-      <img class="mark" src="../img/app-icon.png" alt="" style="width:26px;height:26px;border-radius:7px">
+    <div class="brand">
+      <img class="mark" src="../img/app-icon.png" alt="" width="28" height="28">
       CNDWN
     </div>
     <div class="flinks">
@@ -310,7 +253,7 @@
       <a href="/cndwn/privacy/"><span lang="en">Privacy Policy</span><span lang="de">Datenschutz</span><span lang="es">Privacidad</span><span lang="fr">Politique de confidentialité</span><span lang="ja">プライバシーポリシー</span><span lang="it">Informativa sulla privacy</span><span lang="pt">Política de Privacidade</span></a>
       <a href="mailto:cndwn@schillan.com">Contact</a>
     </div>
-    <div>© 2026 <a href="/">Schillan</a>. CNDWN.</div>
+    <div class="copyright">© 2026 <a href="/">Schillan</a>. CNDWN.</div>
   </div>
 </footer>
 

@@ -23,8 +23,9 @@
 import * as cheerio from 'cheerio';
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import { fileURLToPath } from 'url';
-import { buildCountdownPages, nextCountdowns } from './countdown-pages.mjs';
+import { buildCountdownPages, countdownScripts, nextCountdowns } from './countdown-pages.mjs';
 import { HUB_PATH, CALC_PATH } from './countdowns-data.mjs';
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), '..', '..');
@@ -867,7 +868,11 @@ const TEMPLATE_FILES = {
   comparison: 'countdown-app-comparison.html',
   home: 'home.html',
 };
-const SHARED_CSS = fs.readFileSync(path.join(ROOT, 'tools', 'templates', 'shared.css'), 'utf8');
+// One hand-written stylesheet for every page; the content hash busts caches when it changes.
+const CSS_HREF = '/css/site.css?v=' + crypto.createHash('sha256')
+  .update(fs.readFileSync(path.join(ROOT, 'css', 'site.css'))).digest('hex').slice(0, 8);
+const HEAD_ASSETS = '<link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>\n'
+  + `<link rel="stylesheet" href="${CSS_HREF}">`;
 
 function build(type, lang) {
   const tplFile = path.join(ROOT, 'tools', 'templates', TEMPLATE_FILES[type]);
@@ -876,9 +881,8 @@ function build(type, lang) {
   const canonical = absUrl(type, lang);
   const targets = pathFor[type];
 
-  // 0. inject shared design tokens/nav/footer CSS (new templates only opt in
-  //    via <style id="shared-styles">; landing/privacy keep their own copy)
-  if ($('style#shared-styles').length) $('style#shared-styles').text('\n' + SHARED_CSS);
+  // 0. stylesheet + font preload
+  $('link[rel="stylesheet"]').replaceWith(HEAD_ASSETS);
 
   // 1. document language
   $('html').attr('lang', lang);
@@ -899,8 +903,10 @@ function build(type, lang) {
   }
   $(`a[href="${HUB_PATH.en}"]`).attr('href', HUB_PATH[lang]);
   $(`a[href="${CALC_PATH.en}"]`).attr('href', CALC_PATH[lang]);
-  $('#popular-countdowns').html(nextCountdowns(lang, 12).map(c =>
-    `\n      <li><a href="${c.href}"><span aria-hidden="true">${c.emoji}</span>${c.name}</a></li>`).join('') + '\n    ');
+  if ($('#popular-countdowns').length) {
+    $('#popular-countdowns').html(nextCountdowns(lang, 8).join('') + '\n  ');
+    $('body').append(countdownScripts(lang));
+  }
   $('a[href^="/cndwn/#"]').each((_, el) => {
     const h = $(el).attr('href');
     $(el).attr('href', landingPath[lang] + h.slice('/cndwn/'.length));
@@ -1052,7 +1058,7 @@ for (const [type, lang, out] of OUTPUTS) {
 console.log(`Done. Regenerated ${OUTPUTS.length} pages from tools/templates/.`);
 
 // ---- countdown pages, overview, days calculator and embed widget ----
-const countdowns = buildCountdownPages({ SITE, SHARED_CSS, OG_LOCALE, entityGraph, langSwitchScript });
+const countdowns = buildCountdownPages({ SITE, HEAD_ASSETS, OG_LOCALE, entityGraph, langSwitchScript });
 for (const p of countdowns.pages) {
   const dest = path.join(ROOT, p.path.replace(/^\//, ''), 'index.html');
   fs.mkdirSync(path.dirname(dest), { recursive: true });
@@ -1061,6 +1067,12 @@ for (const p of countdowns.pages) {
 fs.mkdirSync(path.join(ROOT, 'cndwn', 'embed'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'cndwn', 'embed', 'index.html'), countdowns.embedHtml, 'utf8');
 console.log(`✓ ${countdowns.pages.length} countdown pages + cndwn/embed/index.html`);
+
+// The two hand-edited pages only need the current stylesheet URL.
+for (const file of ['terraguessr/index.html', 'cndwn/share/index.html']) {
+  const dest = path.join(ROOT, file);
+  fs.writeFileSync(dest, fs.readFileSync(dest, 'utf8').replace(/\/css\/site\.css(\?v=\w+)?/, CSS_HREF), 'utf8');
+}
 
 // ---- sitemap.xml: generated from the same pathFor/LANGS data so every URL
 // cluster always lists a full, reciprocal set of hreflang alternates. ----

@@ -155,61 +155,47 @@ function i18nScript(lang) {
 
 // ---------------------------------------------------------------- page chrome
 
-const PAGE_CSS = `
-  main { max-width: 820px; margin: 0 auto; padding: 0 22px 40px; }
-  .crumbs { font-size: 14px; color: var(--muted); padding: 22px 0 0; }
-  .crumbs a { color: var(--muted); }
-  .hero { text-align: center; padding: 26px 0 8px; }
-  .hero .emoji { font-size: 54px; line-height: 1; }
-  .hero h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 14px auto 18px; max-width: 22ch; }
-  .counter { display: inline-block; background: var(--card); border: 1px solid var(--border); border-radius: 26px; padding: 22px 34px 20px; min-width: min(100%, 360px); }
-  .counter .num { font-size: clamp(64px, 14vw, 104px); font-weight: 800; letter-spacing: -0.04em; line-height: 1;
-    background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .counter .unit { font-size: 22px; font-weight: 700; margin-left: 6px; }
-  .counter .clock { font-variant-numeric: tabular-nums; color: var(--muted); margin-top: 8px; font-size: 16px; }
-  .counter .until { margin-top: 6px; font-weight: 600; }
-  .counter .is-today { display: none; font-size: 30px; font-weight: 800; }
-  [data-cd].today .is-today { display: block; }
-  [data-cd].today .not-today { display: none; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 26px 28px; margin: 22px 0; }
-  .card h2 { font-size: 22px; margin: 0 0 12px; letter-spacing: -0.01em; }
-  .answer { font-size: 19px; }
-  .answer strong { color: var(--text); }
-  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .ways div { background: var(--bg); border-radius: 14px; padding: 14px; text-align: center; }
-  .ways b { display: block; font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-  .ways span { font-size: 18px; font-weight: 700; }
-  @media (max-width: 560px) { .ways { grid-template-columns: 1fr; } }
-  table.dates { width: 100%; border-collapse: collapse; }
-  table.dates th, table.dates td { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--border); }
-  table.dates th { font-size: 14px; color: var(--muted); }
-  .cta { display: flex; gap: 22px; align-items: center; }
-  .cta img.icon { width: 72px; height: 72px; border-radius: 17px; flex: none; box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
-  .cta p { margin: 0 0 14px; color: var(--muted); }
-  .badge-link img { height: 48px; width: auto; display: block; }
-  @media (max-width: 560px) { .cta { flex-direction: column; text-align: center; } .cta .badge-link { display: inline-block; } }
-  textarea.code { width: 100%; min-height: 96px; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text);
-    background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; resize: vertical; }
-  .btn { display: inline-block; margin-top: 10px; background: var(--accent); color: #fff; border: 0; border-radius: 12px; padding: 10px 18px; font: inherit; font-weight: 600; cursor: pointer; }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
-  .chips a { display: inline-block; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; color: var(--text); font-size: 15px; }
-  .chips a:hover { text-decoration: none; border-color: var(--accent); }
-  .faq { max-width: none; }
-  .grid .is-today { display: none; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; }
-  .grid a { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; color: var(--text); height: 100%; }
-  .grid a:hover { text-decoration: none; border-color: var(--accent); }
-  .grid .e { font-size: 28px; }
-  .grid .n { font-weight: 700; display: block; margin: 6px 0 2px; }
-  .grid .d { color: var(--muted); font-size: 14px; display: block; }
-  .grid .c { font-weight: 800; font-size: 26px; color: var(--accent); }
-  .lead { color: var(--muted); font-size: 18px; text-align: center; max-width: 52ch; margin: 0 auto 26px; }
-  .calc label { display: block; font-weight: 600; margin: 10px 0 6px; }
-  .calc input[type=date] { font: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
-  .calc .row { display: flex; gap: 18px; flex-wrap: wrap; }
-  .calc output { display: block; margin-top: 14px; font-size: 22px; font-weight: 700; min-height: 1.4em; }
-  .calc output small { display: block; font-size: 15px; color: var(--muted); font-weight: 500; }
-`;
+// Each occasion has its own flat color, like the countdowns in the app.
+const COLORS = {
+  christmas: '#0b5d3b', 'christmas-eve': '#b3202a', 'new-years-eve': '#171a4a', 'new-year': '#f2c230',
+  easter: '#ffe066', halloween: '#f26b1d', valentines: '#d81e4f', 'mothers-day': '#f7a6c4', 'fathers-day': '#1f5fa8',
+  spring: '#94d162', summer: '#ffb31a', autumn: '#a8421a', winter: '#a5d8f0', 'black-friday': '#10121a',
+  thanksgiving: '#7d3410', 'independence-day': '#1c3f94', 'st-patricks-day': '#0f7a3a', 'memorial-day': '#4d5c37', 'labor-day': '#c9402b',
+  nikolaus: '#c22b2b', 'sankt-martin': '#e8892b', 'erster-advent': '#54264f', rosenmontag: '#e6399b', pfingsten: '#e9eef2', 'tag-der-deutschen-einheit': '#ffce00',
+  reyes: '#5a2a82', 'semana-santa': '#5b2350', 'san-juan': '#e2541b', hispanidad: '#c60b1e', 'san-fermin': '#d4111f',
+  'fete-nationale': '#0a3a9e', chandeleur: '#e9b65a', 'fete-de-la-musique': '#00a6a0', toussaint: '#c9a3d6', epiphanie: '#e0ac2b',
+  'golden-week': '#e4572e', hinamatsuri: '#f6b3c2', 'white-day': '#dfeaf5', tanabata: '#1d2f7a', obon: '#c6382c',
+  ferragosto: '#1aa7c4', befana: '#3c3f58', 'festa-della-repubblica': '#008c45', carnevale: '#e6399b', liberazione: '#cd212a',
+  'santo-antonio': '#2a7fb8', 'dia-de-portugal': '#046a38', 'carnaval-pt': '#e6399b', '25-de-abril': '#d21f2b', 'dia-de-reis': '#5a2a82',
+};
+const INK = '#10121a';
+function luminance(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+// [background, whichever of ink or white has more contrast on it]
+function colorsOf(event) {
+  const c = COLORS[event.id];
+  if (!c) throw new Error(`No color for occasion "${event.id}" in COLORS`);
+  const l = luminance(c);
+  return [c, 1.05 / (l + 0.05) > (l + 0.05) / (luminance(INK) + 0.05) ? '#ffffff' : INK];
+}
+
+function tile(lang, event, t, occ) {
+  const [c, ci] = colorsOf(event);
+  const u = UI[lang];
+  return `
+      <li><a href="${pathOf(lang, t.slug)}" style="--c:${c};--ci:${ci}" ${cdAttrs(lang, occ)}>
+        <span class="n">${esc(t.name)}</span>
+        <span class="d">${esc(fmtDate(lang, occ[0]))}</span>
+        <span class="c"><span class="not-today"><span data-cd-days>–</span> <span data-cd-unit>${esc(u.days)}</span></span><span class="is-today">${esc(u.today)}</span></span>
+      </a></li>`;
+}
+
+export function countdownScripts(lang) {
+  return `${i18nScript(lang)}\n<script src="/cndwn/js/countdown.js" defer></script>`;
+}
 
 function nav(lang, alternates) {
   const [cd, calc, app] = NAV[lang];
@@ -218,12 +204,12 @@ function nav(lang, alternates) {
   const landing = `/cndwn/${lang === 'en' ? '' : lang + '/'}`;
   return `<nav class="site">
   <div class="wrap">
-    <div style="display:flex;align-items:center;gap:10px;">
+    <div class="brand-row">
       <a class="brand" href="${landing}">
         <img class="mark" src="/cndwn/img/app-icon.png" width="34" height="34" alt="CNDWN app icon">
         CNDWN
       </a>
-      <a href="${lang === 'en' ? '/' : '/' + lang + '/'}" style="color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap;">by Schillan</a>
+      <a href="${lang === 'en' ? '/' : '/' + lang + '/'}" class="by">by Schillan</a>
     </div>
     <div class="nav-right">
       <div class="nav-links">
@@ -247,8 +233,8 @@ function footer(lang) {
   const [features, privacy] = FOOT[lang];
   return `<footer class="site">
   <div class="wrap">
-    <div class="brand" style="font-size:16px">
-      <img class="mark" src="/cndwn/img/app-icon.png" alt="" style="width:26px;height:26px;border-radius:7px">
+    <div class="brand">
+      <img class="mark" src="/cndwn/img/app-icon.png" alt="" width="28" height="28">
       CNDWN
     </div>
     <div class="flinks">
@@ -259,7 +245,7 @@ function footer(lang) {
       <a href="${landing}privacy/">${privacy}</a>
       <a href="mailto:cndwn@schillan.com">Contact</a>
     </div>
-    <div>© 2026 <a href="${lang === 'en' ? '/' : '/' + lang + '/'}">Schillan</a>. CNDWN.</div>
+    <div class="copyright">© 2026 <a href="${lang === 'en' ? '/' : '/' + lang + '/'}">Schillan</a>. CNDWN.</div>
   </div>
 </footer>`;
 }
@@ -269,7 +255,7 @@ function badge(lang) {
   return `<a class="badge-link" href="${APP_STORE}" aria-label="${esc(UI[lang].getApp)}"><img src="/cndwn/img/${file}" alt="${esc(alt)}" width="${w}" height="54"></a>`;
 }
 
-function page(ctx, { lang, title, desc, canonical, alternates, body, jsonLd, type, scripts = '' }) {
+function page(ctx, { lang, title, desc, canonical, alternates, body, jsonLd, type, scripts = '', field = ['#2438d8', '#ffffff'] }) {
   const hreflangs = Object.entries(alternates).map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${ctx.SITE}${p}">`);
   if (Object.keys(alternates).length > 1) hreflangs.push(`<link rel="alternate" hreflang="x-default" href="${ctx.SITE}${alternates.en || Object.values(alternates)[0]}">`);
   const graph = ctx.entityGraph(type, lang, { title, desc }, ctx.SITE + canonical);
@@ -282,8 +268,7 @@ function page(ctx, { lang, title, desc, canonical, alternates, body, jsonLd, typ
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#5b6cff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="${field[0]}">
 <link rel="canonical" href="${ctx.SITE}${canonical}">
 ${hreflangs.join('\n')}
 <meta property="og:type" content="website">
@@ -297,12 +282,9 @@ ${hreflangs.join('\n')}
 <link rel="icon" type="image/png" href="/cndwn/img/app-icon.png">
 <link rel="apple-touch-icon" href="/cndwn/img/app-icon.png">
 ${ld}
-<style>
-${ctx.SHARED_CSS}
-${PAGE_CSS}
-</style>
+${ctx.HEAD_ASSETS}
 </head>
-<body>
+<body class="cndwn" style="--field:${field[0]};--field-ink:${field[1]}">
 ${nav(lang, alternates)}
 ${body}
 ${footer(lang)}
@@ -346,23 +328,23 @@ function eventPage(ctx, event, lang, now, langEvents) {
   const embedUrl = `${ctx.SITE}/cndwn/embed/?c=${lang}/${t.slug}`;
   const snippet = `<iframe src="${embedUrl}" width="360" height="200" style="border:0;max-width:100%" loading="lazy" title="${esc(t.q)}"></iframe>\n<p><a href="${ctx.SITE}${canonical}">${esc(t.q)}</a> – ${esc(u.byCndwn)}</p>`;
   const others = langEvents.filter(e => e.event !== event).map(e =>
-    `<li><a href="${pathOf(lang, e.t.slug)}">${e.event.emoji} ${esc(e.t.name)}</a></li>`).join('\n        ');
+    `<li><a href="${pathOf(lang, e.t.slug)}">${esc(e.t.name)}</a></li>`).join('\n        ');
 
-  const body = `<main>
-  <div class="crumbs"><a href="/cndwn/${lang === 'en' ? '' : lang + '/'}">CNDWN</a> › <a href="${HUB_PATH[lang]}">${esc(u.hubBreadcrumb)}</a> › ${esc(t.name)}</div>
-  <header class="hero">
-    <div class="emoji" aria-hidden="true">${event.emoji}</div>
+  const body = `<header class="page-head cd-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="/cndwn/${lang === 'en' ? '' : lang + '/'}">CNDWN</a> › <a href="${HUB_PATH[lang]}">${esc(u.hubBreadcrumb)}</a> › ${esc(t.name)}</div>
     <h1>${esc(t.q)}</h1>
     <div class="counter" ${cdAttrs(lang, occ)}>
       <div class="is-today">${esc(u.today)}</div>
-      <div class="not-today">
-        <span class="num" data-cd-days>–</span><span class="unit" data-cd-unit>${esc(u.days)}</span>
-        <div class="clock" data-cd-clock></div>
+      <div class="not-today"><span class="num" data-cd-days>–</span><span class="unit" data-cd-unit>${esc(u.days)}</span></div>
+      <div class="foot">
+        <div data-cd-until>${esc(fill(u.until, { date: vars.date }))}</div>
+        <div class="clock not-today" data-cd-clock></div>
       </div>
-      <div class="until" data-cd-until>${esc(fill(u.until, { date: vars.date }))}</div>
     </div>
-  </header>
-
+  </div>
+</header>
+<main>
   <section class="card">
     <p class="answer"><strong>${esc(answer)}</strong> ${esc(t.about)}</p>
   </section>
@@ -386,8 +368,8 @@ ${occ.map(o => `        <tr><td>${o.year}</td><td>${esc(fmtDate(lang, o))}</td><
     </table>
   </section>
 
-  <section class="card cta">
-    <img class="icon" src="/cndwn/img/app-icon.png" width="72" height="72" alt="CNDWN app icon">
+  <section class="app-band">
+    <img class="icon" src="/cndwn/img/app-icon.png" width="104" height="104" alt="CNDWN app icon">
     <div>
       <h2>${esc(u.ctaH)}</h2>
       <p>${esc(u.ctaP)}</p>
@@ -395,7 +377,7 @@ ${occ.map(o => `        <tr><td>${o.year}</td><td>${esc(fmtDate(lang, o))}</td><
     </div>
   </section>
 
-  <section>
+  <section class="card">
     <h2>${esc(u.faqH)}</h2>
     ${faqHtml(qa)}
   </section>
@@ -412,7 +394,7 @@ ${occ.map(o => `        <tr><td>${o.year}</td><td>${esc(fmtDate(lang, o))}</td><
     <ul class="chips">
         ${others}
         <li><a href="${HUB_PATH[lang]}">${esc(u.allLink)} →</a></li>
-        <li><a href="${CALC_PATH[lang]}">🧮 ${esc(u.calcLink)}</a></li>
+        <li><a href="${CALC_PATH[lang]}">${esc(u.calcLink)}</a></li>
     </ul>
   </section>
 </main>`;
@@ -420,7 +402,7 @@ ${occ.map(o => `        <tr><td>${o.year}</td><td>${esc(fmtDate(lang, o))}</td><
   const html = page(ctx, {
     lang, title, desc, canonical, alternates, type: 'countdown',
     jsonLd: [breadcrumb(ctx, [['CNDWN', `/cndwn/${lang === 'en' ? '' : lang + '/'}`], [u.hubBreadcrumb, HUB_PATH[lang]], [t.name, canonical]]), faqLd(qa)],
-    body, scripts: `${i18nScript(lang)}\n<script src="/cndwn/js/countdown.js" defer></script>`,
+    body, scripts: countdownScripts(lang), field: colorsOf(event),
   });
   return { path: canonical, html, alternates, type: 'countdown', priority: lang === 'en' ? 0.7 : 0.6 };
 }
@@ -430,25 +412,20 @@ ${occ.map(o => `        <tr><td>${o.year}</td><td>${esc(fmtDate(lang, o))}</td><
 function hubPage(ctx, lang, langEvents) {
   const u = UI[lang];
   const alternates = { ...HUB_PATH };
-  const items = langEvents.map(({ event, t, occ }) =>
-    `<li><a href="${pathOf(lang, t.slug)}" ${cdAttrs(lang, occ)}>
-        <span class="e" aria-hidden="true">${event.emoji}</span>
-        <span class="n">${esc(t.name)}</span>
-        <span class="d">${esc(fmtDate(lang, occ[0]))}</span>
-        <span class="c"><span class="not-today"><span data-cd-days>–</span> <span data-cd-unit>${esc(u.days)}</span></span><span class="is-today">${esc(u.today)}</span></span>
-      </a></li>`).join('\n      ');
-  const body = `<main>
-  <div class="crumbs"><a href="/cndwn/${lang === 'en' ? '' : lang + '/'}">CNDWN</a> › ${esc(u.hubBreadcrumb)}</div>
-  <header class="hero">
+  const items = langEvents.map(({ event, t, occ }) => tile(lang, event, t, occ)).join('');
+  const body = `<header class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="/cndwn/${lang === 'en' ? '' : lang + '/'}">CNDWN</a> › ${esc(u.hubBreadcrumb)}</div>
     <h1>${esc(u.hubH1)}</h1>
     <p class="lead">${esc(u.hubLead)}</p>
-  </header>
-  <ul class="grid">
-      ${items}
-      <li><a href="${CALC_PATH[lang]}"><span class="e" aria-hidden="true">🧮</span><span class="n">${esc(u.calcLink)}</span><span class="d">${esc(CALC[lang].lead)}</span></a></li>
-  </ul>
-  <section class="card cta" style="margin-top:34px">
-    <img class="icon" src="/cndwn/img/app-icon.png" width="72" height="72" alt="CNDWN app icon">
+    <div class="cta-row"><a class="ghost-btn" href="${CALC_PATH[lang]}">${esc(u.calcLink)}</a></div>
+  </div>
+</header>
+<ul class="tiles lead-first">${items}
+</ul>
+<main>
+  <section class="app-band">
+    <img class="icon" src="/cndwn/img/app-icon.png" width="104" height="104" alt="CNDWN app icon">
     <div>
       <h2>${esc(u.ctaH)}</h2>
       <p>${esc(u.ctaP)}</p>
@@ -463,7 +440,7 @@ function hubPage(ctx, lang, langEvents) {
   const html = page(ctx, {
     lang, title: `${u.hubTitle} | CNDWN`, desc: u.hubDesc, canonical: HUB_PATH[lang], alternates, type: 'countdownHub',
     jsonLd: [breadcrumb(ctx, [['CNDWN', `/cndwn/${lang === 'en' ? '' : lang + '/'}`], [u.hubBreadcrumb, HUB_PATH[lang]]]), itemList],
-    body, scripts: `${i18nScript(lang)}\n<script src="/cndwn/js/countdown.js" defer></script>`,
+    body, scripts: countdownScripts(lang),
   });
   return { path: HUB_PATH[lang], html, alternates: { ...HUB_PATH }, type: 'countdownHub', priority: lang === 'en' ? 0.8 : 0.7 };
 }
@@ -474,13 +451,14 @@ function calcPage(ctx, lang) {
   const c = CALC[lang];
   const u = UI[lang];
   const strings = { locale: COUNTRY[lang].locale, resUntil: c.resUntil, resSince: c.resSince, resToday: c.resToday, resBetween: c.resBetween, resWeeks: c.resWeeks, resMonths: c.resMonths };
-  const body = `<main>
-  <div class="crumbs"><a href="/cndwn/${lang === 'en' ? '' : lang + '/'}">CNDWN</a> › <a href="${HUB_PATH[lang]}">${esc(u.hubBreadcrumb)}</a> › ${esc(c.breadcrumb)}</div>
-  <header class="hero">
-    <div class="emoji" aria-hidden="true">🧮</div>
+  const body = `<header class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="/cndwn/${lang === 'en' ? '' : lang + '/'}">CNDWN</a> › <a href="${HUB_PATH[lang]}">${esc(u.hubBreadcrumb)}</a> › ${esc(c.breadcrumb)}</div>
     <h1>${esc(c.h1)}</h1>
     <p class="lead">${esc(c.lead)}</p>
-  </header>
+  </div>
+</header>
+<main>
   <section class="card calc">
     <h2>${esc(c.untilH)}</h2>
     <label for="calc-date">${esc(c.dateLabel)}</label>
@@ -499,15 +477,15 @@ function calcPage(ctx, lang) {
     <h2>${esc(c.howH)}</h2>
     <p>${esc(c.how)}</p>
   </section>
-  <section class="card cta">
-    <img class="icon" src="/cndwn/img/app-icon.png" width="72" height="72" alt="CNDWN app icon">
+  <section class="app-band">
+    <img class="icon" src="/cndwn/img/app-icon.png" width="104" height="104" alt="CNDWN app icon">
     <div>
       <h2>${esc(u.ctaH)}</h2>
       <p>${esc(u.ctaP)}</p>
       ${badge(lang)}
     </div>
   </section>
-  <section>
+  <section class="card">
     <h2>${esc(u.faqH)}</h2>
     ${faqHtml(c.faq)}
   </section>
@@ -564,7 +542,7 @@ function embedPage(all) {
   const data = {};
   for (const { lang, t, occ, event, path } of all) {
     data[`${lang}/${t.slug}`] = {
-      q: t.q, e: event.emoji, u: path, l: lang,
+      q: t.q, e: event.emoji, u: path, l: lang, c: colorsOf(event),
       ...(occ[0].day ? { d: occ.map(o => iso(o.day)).join(',') } : { i: occ.map(o => o.instant.toISOString()).join(',') }),
     };
   }
@@ -579,18 +557,16 @@ function embedPage(all) {
 <meta name="robots" content="noindex">
 <title>Countdown · CNDWN</title>
 <style>
-  :root { --text: #1d1d1f; --muted: #6e6e73; --accent: #5b6cff; --accent-2: #9b5bff; --card: #ffffff; --border: #e3e3e8; }
-  @media (prefers-color-scheme: dark) { :root { --text: #f5f5f7; --muted: #9a9aa2; --accent: #7d8bff; --accent-2: #b885ff; --card: #17171d; --border: #26262e; } }
+  @font-face { font-family: "Schibsted Grotesk"; src: url("/fonts/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
   html, body { margin: 0; background: transparent; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); }
-  .w { box-sizing: border-box; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px 18px; text-align: center; max-width: 360px; margin: 0 auto; }
-  .t { font-weight: 700; font-size: 16px; }
-  .num { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05;
-    background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .unit { font-weight: 700; margin-left: 4px; }
-  .clock, .until { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-  .by { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--muted); text-decoration: none; }
-  .is-today { display: none; font-size: 26px; font-weight: 800; margin: 8px 0; }
+  body { font: 14px/1.35 "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", Helvetica, Arial, sans-serif; }
+  .w { box-sizing: border-box; background: var(--c, #2438d8); color: var(--ci, #ffffff); padding: 13px 18px; max-width: 360px; min-height: 200px; margin: 0 auto; display: flex; flex-direction: column; }
+  .t { font-weight: 700; font-size: 17px; line-height: 1.25; }
+  .num { font-size: 66px; font-weight: 700; letter-spacing: -0.055em; line-height: 0.95; }
+  .unit { font-weight: 700; font-size: 18px; margin-left: 8px; }
+  .clock { font-variant-numeric: tabular-nums; }
+  .by { margin-top: auto; padding-top: 4px; color: inherit; font-size: 13px; }
+  .is-today { display: none; font-size: 34px; font-weight: 700; margin: 8px 0; }
   [data-cd].today .is-today { display: block; } [data-cd].today .not-today { display: none; }
 </style>
 </head>
@@ -614,6 +590,7 @@ function embedPage(all) {
   var s = S[item.l] || S.en;
   document.documentElement.lang = item.l;
   var w = document.getElementById('w');
+  if (item.c) { w.style.setProperty('--c', item.c[0]); w.style.setProperty('--ci', item.c[1]); }
   var t = document.createElement('div'); t.className = 't'; t.textContent = (item.e ? item.e + ' ' : '') + item.q;
   var box = document.createElement('div'); box.setAttribute('data-cd', ''); box.setAttribute('data-lang', item.l);
   if (item.d) box.setAttribute('data-dates', item.d); else box.setAttribute('data-instants', item.i);
@@ -658,14 +635,14 @@ export function buildCountdownPages(ctx, now = new Date()) {
   return { pages, embedHtml: embedPage(all) };
 }
 
-// The next `count` occasions in a language, soonest first, for linking from other pages.
+// Color tiles for the next `count` occasions in a language, soonest first, for linking from other pages.
 export function nextCountdowns(lang, count, now = new Date()) {
   return EVENTS.filter(e => e.langs[lang])
-    .map(e => ({ e, occ: upcoming(e, lang, now)[0] }))
-    .sort((a, b) => (a.occ.day ? Date.UTC(a.occ.day.y, a.occ.day.m - 1, a.occ.day.d) : +a.occ.instant)
-      - (b.occ.day ? Date.UTC(b.occ.day.y, b.occ.day.m - 1, b.occ.day.d) : +b.occ.instant))
+    .map(e => ({ e, occ: upcoming(e, lang, now) }))
+    .sort(({ occ: [a] }, { occ: [b] }) => (a.day ? Date.UTC(a.day.y, a.day.m - 1, a.day.d) : +a.instant)
+      - (b.day ? Date.UTC(b.day.y, b.day.m - 1, b.day.d) : +b.instant))
     .slice(0, count)
-    .map(({ e }) => ({ href: pathOf(lang, e.langs[lang].slug), emoji: e.emoji, name: e.langs[lang].name }));
+    .map(({ e, occ }) => tile(lang, e, e.langs[lang], occ));
 }
 
 export { upcoming, seasonInstant, easter, occurrence };
