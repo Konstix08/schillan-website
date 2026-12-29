@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="fr">
+  <id>https://schillan.com/cndwn/fr/whats-new/</id>
+  <title>Nouveautés de CNDWN</title>
+  <link href="https://schillan.com/cndwn/fr/whats-new/"/>
+  <link rel="self" type="application/atom+xml" href="https://schillan.com/cndwn/fr/whats-new/feed.xml"/>
+  <updated>2026-12-29T00:00:00Z</updated>
+  <author><name>Konstantin Schillhahn</name></author>
+  <entry>
+    <id>https://schillan.com/cndwn/fr/whats-new/3-2/</id>
+    <title>CNDWN 3.2 : des widgets en jours, semaines, mois ou années</title>
+    <link href="https://schillan.com/cndwn/fr/whats-new/3-2/"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>CNDWN 3.2 ajoute des widgets en jours, semaines, mois et années, le choix des unités pour chaque compte à rebours et les mêmes options sur Apple Watch.</summary>
+    <content type="html">&lt;p&gt;Un utilisateur souhaitait un widget qui affiche simplement les jours restants. La version 3.2 l’apporte, avec en plus le choix des unités pour chaque compte à rebours.&lt;/p&gt;&lt;p&gt;La version 3.2 n’est pas encore dans l’App Store. La version actuelle est la 3.1.&lt;/p&gt;&lt;h2&gt;Quatre nouveaux styles de widget&lt;/h2&gt;&lt;p&gt;Le style Texte commence toujours par la plus grande unité : une date dans 272 jours s’affiche donc en mois. Les nouveaux styles Jours, Semaines, Mois et Années affichent un seul nombre entier, par exemple 272 jours ou 39 semaines. Ils sont disponibles pour les widgets de l’écran d’accueil et de l’écran verrouillé.&lt;/p&gt;&lt;h2&gt;Choisissez les unités de chaque compte à rebours&lt;/h2&gt;&lt;p&gt;Chaque compte à rebours reçoit un réglage Unités : années, mois, semaines, jours, heures, minutes et secondes. Une unité retirée est ajoutée à la suivante plus petite. Sans les semaines, vous voyez 1 mois 8 jours au lieu de 1 mois 1 semaine 1 jour. L’app et ses widgets suivent votre choix sur iPhone, iPad, Mac, Apple Watch et Apple TV. Les semaines sont nouvelles et désactivées au départ : vos comptes à rebours existants gardent leur apparence.&lt;/p&gt;&lt;h2&gt;Le dernier jour compte pour 1&lt;/h2&gt;&lt;p&gt;Les nombres seuls sont désormais arrondis au supérieur. S’il reste 271 jours et 9 heures, vous voyez 272 jours, et le dernier jour affiche 1 jour jusqu’à la fin au lieu de 0. Les secondes ne sont pas arrondies.&lt;/p&gt;&lt;h2&gt;Un widget pour le prochain compte à rebours&lt;/h2&gt;&lt;p&gt;Activez « Counter se terminant en premier » dans les réglages d’un widget de l’écran d’accueil ou de l’écran verrouillé : il affiche toujours le compte à rebours qui se termine en premier, puis passe au suivant.&lt;/p&gt;&lt;h2&gt;Apple Watch et Apple TV&lt;/h2&gt;&lt;p&gt;La complication Apple Watch propose les mêmes styles que le widget de l’écran verrouillé : minuteur, texte, date, jours, semaines, mois, années et progression en anneau, en barre ou en pourcentage. Sur la montre, un balayage suffit pour marquer un favori. Sur Apple TV, vous pouvez maintenant régler les unités et la couleur du texte.&lt;/p&gt;&lt;h2&gt;Une fin précise à la seconde&lt;/h2&gt;&lt;p&gt;Avec « Définir les secondes », vous choisissez la seconde exacte à laquelle un compte à rebours se termine. Sans cette option, il se termine à la minute pile.&lt;/p&gt;&lt;h2&gt;Corrigé&lt;/h2&gt;&lt;p&gt;La notification de fin arrivait une heure trop tôt. Modifier un compte à rebours récurrent supprimait ses notifications. Après la suppression d’un compte à rebours, son activité en direct continuait. Une photo d’arrière-plan retirée restait visible.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>https://schillan.com/cndwn/fr/whats-new/3-1/</id>
+    <title>CNDWN 3.1 : les comptes à rebours partagés s’ouvrent dans l’app</title>
+    <link href="https://schillan.com/cndwn/fr/whats-new/3-1/"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>CNDWN 3.1 ouvre les liens partagés directement dans l’app, propose les phrases Siri dans toutes ses langues et traduit les durées des notifications.</summary>
+    <content type="html">&lt;p&gt;Une mise à jour plus légère après la 3.0 : les liens s’ouvrent au bon endroit, et Siri et les notifications parlent votre langue.&lt;/p&gt;&lt;p&gt;Dans l’App Store depuis le 22 août 2026&lt;/p&gt;&lt;h2&gt;Les liens partagés ouvrent l’app&lt;/h2&gt;&lt;p&gt;Touchez le lien d’un compte à rebours reçu : CNDWN s’ouvre avec celui-ci. Auparavant, le lien passait d’abord par le navigateur, ce qui échouait souvent dans des apps comme Instagram.&lt;/p&gt;&lt;h2&gt;Siri dans toutes les langues de l’app&lt;/h2&gt;&lt;p&gt;Les phrases Siri pour créer un compte à rebours, demander le temps restant ou lancer une activité en direct fonctionnent désormais en français, anglais, allemand, espagnol, italien, japonais, portugais et chinois simplifié.&lt;/p&gt;&lt;h2&gt;Durées traduites&lt;/h2&gt;&lt;p&gt;Les durées dans les réponses de Siri et dans les notifications suivent maintenant votre langue au lieu d’abréviations anglaises.&lt;/p&gt;&lt;h2&gt;Corrigé&lt;/h2&gt;&lt;p&gt;Les pourcentages utilisent le séparateur décimal de votre région. Les comptes à rebours dont le nom contient un signe pour cent peuvent de nouveau être partagés.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>https://schillan.com/cndwn/fr/whats-new/3-0/</id>
+    <title>CNDWN 3.0 : comptes à rebours récurrents, dégradés et Instagram</title>
+    <link href="https://schillan.com/cndwn/fr/whats-new/3-0/"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>CNDWN 3.0 apporte les comptes à rebours récurrents, les dégradés, une couleur pour chacun, Siri et Raccourcis, et le partage en story Instagram.</summary>
+    <content type="html">&lt;p&gt;La plus grande mise à jour à ce jour. Les comptes à rebours peuvent se répéter, avoir chacun leur apparence et partir directement dans votre story Instagram.&lt;/p&gt;&lt;p&gt;Dans l’App Store depuis le 7 août 2026&lt;/p&gt;&lt;h2&gt;Comptes à rebours récurrents&lt;/h2&gt;&lt;p&gt;Anniversaires, jour de paie ou entraînement hebdomadaire : quand un compte à rebours récurrent se termine, il repart vers la date suivante. Vous choisissez le rythme, de la minute à l’année, y compris toutes les 2 semaines par exemple.&lt;/p&gt;&lt;h2&gt;Une couleur pour chaque compte à rebours&lt;/h2&gt;&lt;p&gt;Les couleurs personnalisées dépendaient d’un seul réglage pour toute l’app. Désormais, vous décidez pour chaque compte à rebours s’il a sa propre couleur.&lt;/p&gt;&lt;h2&gt;Dégradés et photos recadrées&lt;/h2&gt;&lt;p&gt;En plus d’une couleur ou d’une photo, l’arrière-plan peut être un dégradé de deux couleurs ou plus, dans l’une de huit directions. Les photos se recadrent séparément en portrait, en carré et en paysage, pour bien rendre en plein écran, dans les petits widgets et dans les widgets larges.&lt;/p&gt;&lt;h2&gt;Partager sur Instagram&lt;/h2&gt;&lt;p&gt;Chaque compte à rebours devient une carte dont vous modifiez les unités et l’apparence. Envoyez-la dans votre story Instagram, enregistrez-la en image, copiez le lien ou affichez un code QR.&lt;/p&gt;&lt;h2&gt;Siri et Raccourcis&lt;/h2&gt;&lt;p&gt;Créez un compte à rebours, demandez le temps restant ou ce qui se termine en premier, et lancez des activités en direct à la voix ou dans l’app Raccourcis.&lt;/p&gt;&lt;h2&gt;Votre propre ordre&lt;/h2&gt;&lt;p&gt;Faites glisser vos comptes à rebours dans l’ordre voulu ou triez-les par date de fin, date de début ou nom.&lt;/p&gt;&lt;h2&gt;Deux langues de plus&lt;/h2&gt;&lt;p&gt;CNDWN est aussi disponible en italien et en portugais.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>https://schillan.com/cndwn/fr/whats-new/2-2/</id>
+    <title>CNDWN 2.2 : complications Apple Watch et tous les emojis</title>
+    <link href="https://schillan.com/cndwn/fr/whats-new/2-2/"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>CNDWN 2.2 place vos comptes à rebours sur le cadran de l’Apple Watch, ouvre le clavier emoji du système et ajoute de grands chiffres sur Apple TV.</summary>
+    <content type="html">&lt;p&gt;Vos comptes à rebours arrivent sur le cadran de la montre, et vous pouvez choisir n’importe quel emoji de votre clavier.&lt;/p&gt;&lt;p&gt;Dans l’App Store depuis le 1er juillet 2026&lt;/p&gt;&lt;h2&gt;Complications pour Apple Watch&lt;/h2&gt;&lt;p&gt;Il y en a deux : l’une affiche le compte à rebours de votre choix, l’autre toujours celui qui se termine en premier. Elles s’ajoutent à un cadran comme toute autre complication.&lt;/p&gt;&lt;h2&gt;Le clavier emoji complet&lt;/h2&gt;&lt;p&gt;Quand vous choisissez une icône pour un compte à rebours, le clavier emoji de votre iPhone ou iPad s’ouvre. Vous disposez ainsi de tous les emojis de votre système, y compris les plus récents.&lt;/p&gt;&lt;h2&gt;De grands chiffres sur Apple TV&lt;/h2&gt;&lt;p&gt;Sur Apple TV, un compte à rebours peut remplir l’écran avec une seule unité, par exemple uniquement les jours ou les heures.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>https://schillan.com/cndwn/fr/whats-new/2-0/</id>
+    <title>CNDWN 2.0 : votre photo derrière chaque compte à rebours</title>
+    <link href="https://schillan.com/cndwn/fr/whats-new/2-0/"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>CNDWN 2.0 permet de choisir une couleur ou votre propre photo comme arrière-plan de chaque compte à rebours et met l’app à jour pour iOS 26.</summary>
+    <content type="html">&lt;p&gt;Les comptes à rebours ont leur propre arrière-plan, et l’app est mise à jour pour iOS 26.&lt;/p&gt;&lt;p&gt;Dans l’App Store depuis le 6 février 2026&lt;/p&gt;&lt;h2&gt;Des arrière-plans pour les comptes à rebours&lt;/h2&gt;&lt;p&gt;Donnez à un compte à rebours une couleur d’arrière-plan ou une photo de votre photothèque, par exemple la plage où vous partez. Le réglage se fait en modifiant le compte à rebours, séparément pour chacun. Les dégradés sont arrivés avec la version 3.0.&lt;/p&gt;&lt;h2&gt;Mise à jour pour iOS 26&lt;/h2&gt;&lt;p&gt;La version 2.0 adapte l’app à iOS 26 et corrige plusieurs bugs.&lt;/p&gt;</content>
+  </entry>
+</feed>

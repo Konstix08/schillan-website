@@ -80,6 +80,19 @@ multilingual templates and regenerate:
    node tools/build-i18n.mjs
    ```
 
+### What's new (versions and articles)
+
+`tools/whats-new-data.mjs` holds every CNDWN version: its App Store date and,
+for recent ones, an article in all seven languages. The build turns it into
+`/cndwn/whats-new/` (overview, one article per version, an Atom feed), the
+"What's new" rows on the landing page, `softwareVersion` in the landing page's
+structured data and the "What's new in CNDWN" section of `llms.txt`. That
+section is generated, so don't edit it by hand.
+
+A version that isn't out yet has `released: null` and is shown as "coming soon"
+everywhere. When it appears in the App Store, set `released` to that date and
+`updated` to today, then rebuild.
+
 The App Store rating shown on the site (`{{RATING}}`, `{{RATING_COUNT}}`,
 `{{RATING_DATE}}` in the templates) is the worldwide total from `APP_RATING` in
 `tools/build-i18n.mjs`. Refresh it with `node tools/app-store-rating.mjs`, paste

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="it">
+  <id>https://schillan.com/cndwn/it/whats-new/</id>
+  <title>Novità di CNDWN</title>
+  <link href="https://schillan.com/cndwn/it/whats-new/"/>
+  <link rel="self" type="application/atom+xml" href="https://schillan.com/cndwn/it/whats-new/feed.xml"/>
+  <updated>2026-12-29T00:00:00Z</updated>
+  <author><name>Konstantin Schillhahn</name></author>
+  <entry>
+    <id>https://schillan.com/cndwn/it/whats-new/3-2/</id>
+    <title>CNDWN 3.2: widget in giorni, settimane, mesi o anni</title>
+    <link href="https://schillan.com/cndwn/it/whats-new/3-2/"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>CNDWN 3.2 aggiunge widget in giorni, settimane, mesi e anni, la scelta delle unità per ogni conto alla rovescia e le stesse opzioni su Apple Watch.</summary>
+    <content type="html">&lt;p&gt;Un utente voleva un widget che mostrasse semplicemente i giorni mancanti. La versione 3.2 lo aggiunge, insieme alla scelta delle unità per ogni conto alla rovescia.&lt;/p&gt;&lt;p&gt;La versione 3.2 non è ancora su App Store. La versione attuale è la 3.1.&lt;/p&gt;&lt;h2&gt;Quattro nuovi stili di widget&lt;/h2&gt;&lt;p&gt;Lo stile Testo parte sempre dall’unità più grande, quindi una data tra 272 giorni appare in mesi. I nuovi stili Giorni, Settimane, Mesi e Anni mostrano un solo numero intero, per esempio 272 giorni o 39 settimane. Funzionano nei widget della schermata Home e della schermata di blocco.&lt;/p&gt;&lt;h2&gt;Scegli le unità di ogni conto alla rovescia&lt;/h2&gt;&lt;p&gt;Ogni conto alla rovescia ha ora l’impostazione Unità: anni, mesi, settimane, giorni, ore, minuti e secondi. L’unità che togli viene aggiunta a quella più piccola successiva. Senza settimane vedi 1 mese 8 giorni invece di 1 mese 1 settimana 1 giorno. L’app e i suoi widget seguono la tua scelta su iPhone, iPad, Mac, Apple Watch e Apple TV. Le settimane sono nuove e all’inizio disattivate, quindi i conti alla rovescia che hai già restano come prima.&lt;/p&gt;&lt;h2&gt;L’ultimo giorno vale 1&lt;/h2&gt;&lt;p&gt;I numeri singoli ora sono arrotondati per eccesso. Se mancano 271 giorni e 9 ore vedi 272 giorni, e l’ultimo giorno mostra 1 giorno fino alla fine invece di 0. I secondi non vengono arrotondati.&lt;/p&gt;&lt;h2&gt;Un widget per il prossimo conto alla rovescia&lt;/h2&gt;&lt;p&gt;Attiva «Counter che termina per primo» nelle impostazioni di un widget della schermata Home o di blocco: mostra sempre il conto alla rovescia che finisce per primo e poi passa al successivo.&lt;/p&gt;&lt;h2&gt;Apple Watch e Apple TV&lt;/h2&gt;&lt;p&gt;La complicazione di Apple Watch offre gli stessi stili del widget della schermata di blocco: timer, testo, data, giorni, settimane, mesi, anni e avanzamento come anello, barra o percentuale. Sull’orologio puoi anche segnare i preferiti con uno swipe. Su Apple TV ora si possono impostare le unità e il colore del testo.&lt;/p&gt;&lt;h2&gt;Fine precisa al secondo&lt;/h2&gt;&lt;p&gt;Con «Imposta secondi» scegli il secondo esatto in cui un conto alla rovescia finisce. Se non lo attivi, finisce al minuto esatto.&lt;/p&gt;&lt;h2&gt;Corretto&lt;/h2&gt;&lt;p&gt;La notifica di fine arrivava un’ora prima. Modificando un conto alla rovescia ricorrente si cancellavano le sue notifiche. Eliminando un conto alla rovescia, la sua Attività in tempo reale restava attiva. Una foto di sfondo rimossa restava visibile.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>https://schillan.com/cndwn/it/whats-new/3-1/</id>
+    <title>CNDWN 3.1: i conti alla rovescia condivisi si aprono nell’app</title>
+    <link href="https://schillan.com/cndwn/it/whats-new/3-1/"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>CNDWN 3.1 apre i link condivisi direttamente nell’app, porta le frasi di Siri in tutte le sue lingue e traduce le durate nelle notifiche.</summary>
+    <content type="html">&lt;p&gt;Un aggiornamento più piccolo dopo la 3.0: i link si aprono dove devono, e Siri e le notifiche parlano la tua lingua.&lt;/p&gt;&lt;p&gt;Data di uscita su App Store: 22 agosto 2026&lt;/p&gt;&lt;h2&gt;I link condivisi aprono l’app&lt;/h2&gt;&lt;p&gt;Tocca il link di un conto alla rovescia che hai ricevuto e CNDWN si apre su quello. Prima il link passava dal browser, e in app come Instagram spesso non funzionava.&lt;/p&gt;&lt;h2&gt;Siri in tutte le lingue dell’app&lt;/h2&gt;&lt;p&gt;Le frasi di Siri per creare un conto alla rovescia, chiedere quanto manca o avviare un’Attività in tempo reale ora funzionano in italiano, inglese, tedesco, spagnolo, francese, giapponese, portoghese e cinese semplificato.&lt;/p&gt;&lt;h2&gt;Durate tradotte&lt;/h2&gt;&lt;p&gt;Le durate nelle risposte di Siri e nelle notifiche seguono ora la tua lingua invece di usare abbreviazioni inglesi.&lt;/p&gt;&lt;h2&gt;Corretto&lt;/h2&gt;&lt;p&gt;Le percentuali usano il separatore decimale della tua regione. I conti alla rovescia con un segno di percentuale nel nome si possono di nuovo condividere.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>https://schillan.com/cndwn/it/whats-new/3-0/</id>
+    <title>CNDWN 3.0: conti alla rovescia ricorrenti, gradienti e Instagram</title>
+    <link href="https://schillan.com/cndwn/it/whats-new/3-0/"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>CNDWN 3.0 porta conti alla rovescia ricorrenti, sfondi a gradiente, un colore per ciascuno, Siri e Comandi Rapidi e la condivisione su Instagram.</summary>
+    <content type="html">&lt;p&gt;Il più grande aggiornamento finora. I conti alla rovescia possono ripetersi, avere ognuno il proprio aspetto e finire direttamente nella tua storia di Instagram.&lt;/p&gt;&lt;p&gt;Data di uscita su App Store: 7 agosto 2026&lt;/p&gt;&lt;h2&gt;Conti alla rovescia ricorrenti&lt;/h2&gt;&lt;p&gt;Compleanni, giorno di paga o allenamento settimanale: quando un conto alla rovescia ricorrente finisce, riparte verso la data successiva. Il ritmo lo scegli tu, dai minuti agli anni, anche a intervalli come ogni 2 settimane.&lt;/p&gt;&lt;h2&gt;Un colore per ogni conto alla rovescia&lt;/h2&gt;&lt;p&gt;Prima i colori personalizzati dipendevano da un solo interruttore per tutta l’app. Ora decidi per ogni conto alla rovescia se ha un colore proprio.&lt;/p&gt;&lt;h2&gt;Gradienti e foto ritagliate&lt;/h2&gt;&lt;p&gt;Oltre a un colore o a una foto, lo sfondo può essere un gradiente di due o più colori in una di otto direzioni. Le foto si ritagliano separatamente in verticale, quadrato e orizzontale, così vanno bene a schermo intero, nei widget piccoli e in quelli larghi.&lt;/p&gt;&lt;h2&gt;Condividere su Instagram&lt;/h2&gt;&lt;p&gt;Ogni conto alla rovescia diventa una scheda di cui puoi cambiare unità e aspetto. Mandala nella tua storia di Instagram, salvala come immagine, copia il link o mostra un codice QR.&lt;/p&gt;&lt;h2&gt;Siri e Comandi Rapidi&lt;/h2&gt;&lt;p&gt;Crea un conto alla rovescia, chiedi quanto manca o quale finisce per primo e avvia Attività in tempo reale con la voce o nell’app Comandi Rapidi.&lt;/p&gt;&lt;h2&gt;Il tuo ordine&lt;/h2&gt;&lt;p&gt;Trascina i conti alla rovescia nell’ordine che vuoi oppure ordinali per data di fine, data di inizio o nome.&lt;/p&gt;&lt;h2&gt;Altre due lingue&lt;/h2&gt;&lt;p&gt;CNDWN è disponibile anche in italiano e portoghese.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>https://schillan.com/cndwn/it/whats-new/2-2/</id>
+    <title>CNDWN 2.2: complicazioni per Apple Watch e tutte le emoji</title>
+    <link href="https://schillan.com/cndwn/it/whats-new/2-2/"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>CNDWN 2.2 porta i conti alla rovescia sul quadrante di Apple Watch, apre la tastiera emoji di sistema e aggiunge grandi numeri su Apple TV.</summary>
+    <content type="html">&lt;p&gt;I tuoi conti alla rovescia arrivano sul quadrante e puoi scegliere qualsiasi emoji della tua tastiera.&lt;/p&gt;&lt;p&gt;Data di uscita su App Store: 1 luglio 2026&lt;/p&gt;&lt;h2&gt;Complicazioni per Apple Watch&lt;/h2&gt;&lt;p&gt;Sono due: una mostra il conto alla rovescia che scegli tu, l’altra sempre quello che finisce per primo. Si aggiungono a un quadrante come ogni altra complicazione.&lt;/p&gt;&lt;h2&gt;La tastiera emoji completa&lt;/h2&gt;&lt;p&gt;Quando scegli un’icona per un conto alla rovescia si apre la tastiera emoji del tuo iPhone o iPad. Così hai tutte le emoji del tuo sistema, anche le più recenti.&lt;/p&gt;&lt;h2&gt;Grandi numeri su Apple TV&lt;/h2&gt;&lt;p&gt;Su Apple TV un conto alla rovescia può riempire lo schermo con una sola unità, per esempio solo i giorni o solo le ore.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>https://schillan.com/cndwn/it/whats-new/2-0/</id>
+    <title>CNDWN 2.0: la tua foto dietro ogni conto alla rovescia</title>
+    <link href="https://schillan.com/cndwn/it/whats-new/2-0/"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>CNDWN 2.0 ti permette di usare un colore o una tua foto come sfondo di ogni conto alla rovescia e aggiorna l’app per iOS 26.</summary>
+    <content type="html">&lt;p&gt;I conti alla rovescia hanno uno sfondo proprio e l’app è aggiornata per iOS 26.&lt;/p&gt;&lt;p&gt;Data di uscita su App Store: 6 febbraio 2026&lt;/p&gt;&lt;h2&gt;Sfondi per i conti alla rovescia&lt;/h2&gt;&lt;p&gt;Dai a un conto alla rovescia un colore di sfondo o una foto della tua libreria, per esempio la spiaggia dove stai per andare. Si imposta modificando il conto alla rovescia, separatamente per ognuno. I gradienti sono arrivati con la versione 3.0.&lt;/p&gt;&lt;h2&gt;Aggiornata per iOS 26&lt;/h2&gt;&lt;p&gt;La versione 2.0 adatta l’app a iOS 26 e corregge diversi bug.&lt;/p&gt;</content>
+  </entry>
+</feed>

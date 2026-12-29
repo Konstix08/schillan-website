@@ -56,12 +56,39 @@ CNDWN shows the time remaining until (or elapsed since) events you care about. Y
 - Large emoji collection and Dark Mode
 - Import events directly from Calendar and Reminders
 - Customizable notifications (e.g. an hour, ten minutes or a minute before the end)
+- Sort countdowns by date or name, or drag them into your own order
 - Archive finished countdowns; reset a count-up with one tap (e.g. to restart a streak)
 - Siri and Shortcuts (App Intents) and Spotlight search
 - Handoff between Apple devices
 - Share countdowns via link or QR code, save them as a designed image, or post them straight to Instagram; shared links show a live preview on the web
 - Works on iPhone, iPad, Mac, Apple Watch (with complications), Apple TV and Apple Vision Pro
 - Privacy-first: no ads, no third-party trackers, no data selling; countdowns stay on your device and in your own iCloud
+
+## What's new in CNDWN
+
+Current version: 3.1, in the App Store since 2026-08-22. Version 3.2 is coming soon and is not in the App Store yet. Dates are App Store release dates.
+
+- **3.2** (coming soon, not released yet): Four new widget styles; Choose the units of each countdown; The last day counts as 1; A widget that always shows the next countdown; Apple Watch and Apple TV; End times to the second; Fixed. Article: https://schillan.com/cndwn/whats-new/3-2/
+- **3.1** (2026-08-22): Shared links open in the app; Siri in every app language; Translated times; Fixed. Article: https://schillan.com/cndwn/whats-new/3-1/
+- **3.0** (2026-08-07): Repeating countdowns; A color for each countdown; Gradients and cropped photos; Sharing to Instagram; Siri and Shortcuts; Your own order; Two more languages. Article: https://schillan.com/cndwn/whats-new/3-0/
+- **2.2** (2026-07-01): Complications for Apple Watch; The full emoji keyboard; Large numbers on Apple TV. Article: https://schillan.com/cndwn/whats-new/2-2/
+- **2.0** (2026-02-06): Backgrounds for countdowns; Updated for iOS 26. Article: https://schillan.com/cndwn/whats-new/2-0/
+- **1.8** (2025-01-19): More options for notifications
+- **1.7** (2025-01-18): Share countdowns by link or QR code
+- **1.6** (2025-01-14): Spotlight search
+- **1.5** (2024-02-04): New views for countdowns and countups
+- **1.4** (2023-12-22): New view for progress
+- **1.3.3** (2023-10-23): British English added
+- **1.3.2** (2023-10-20): Bug fixes
+- **1.3.1** (2023-10-11): Import from Calendar
+- **1.3** (2023-10-05): Lock Screen widgets and more Live Activity options
+- **1.2** (2023-10-01): Reset a countup with one button
+- **1.1** (2023-09-22): Archive countdowns
+- **1.0.1** (2023-09-15): Bug fixes
+- **1.0** (2023-09-15): First version in the App Store
+
+- All updates with dates: https://schillan.com/cndwn/whats-new/ · https://schillan.com/cndwn/de/whats-new/ · https://schillan.com/cndwn/es/whats-new/ · https://schillan.com/cndwn/fr/whats-new/ · https://schillan.com/cndwn/ja/whats-new/ · https://schillan.com/cndwn/it/whats-new/ · https://schillan.com/cndwn/pt/whats-new/
+- Atom feed: https://schillan.com/cndwn/whats-new/feed.xml
 
 ## Countdowns and days calculator
 

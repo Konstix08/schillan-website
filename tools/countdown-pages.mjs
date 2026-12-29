@@ -10,6 +10,7 @@
  * after an occasion moves its "next date" on to the following year.
  */
 import { EVENTS, UI, CALC, COUNTRY, HUB_PATH, CALC_PATH } from './countdowns-data.mjs';
+import { NEWS_PATH, NEWS_UI } from './whats-new-data.mjs';
 
 const YEARS_SHOWN = 5;
 const APP_STORE = 'https://apps.apple.com/app/apple-store/id6455257754?pt=126072150&ct=countdowns&mt=8';
@@ -215,6 +216,7 @@ function nav(lang, alternates) {
       <div class="nav-links">
         <a href="${HUB_PATH[lang]}">${cd}</a>
         <a href="${CALC_PATH[lang]}">${calc}</a>
+        <a href="${NEWS_PATH[lang]}">${NEWS_UI[lang].name}</a>
         <a href="${landing}">${app}</a>
       </div>
       <details class="lang-switch">
@@ -242,6 +244,7 @@ function footer(lang) {
       <a href="${HUB_PATH[lang]}">${NAV[lang][0]}</a>
       <a href="${CALC_PATH[lang]}">${NAV[lang][1]}</a>
       <a href="${landing}countdown-app-comparison/">${COMPARE[lang]}</a>
+      <a href="${NEWS_PATH[lang]}">${NEWS_UI[lang].name}</a>
       <a href="${landing}privacy/">${privacy}</a>
       <a href="mailto:cndwn@schillan.com">Contact</a>
     </div>
@@ -255,10 +258,10 @@ function badge(lang) {
   return `<a class="badge-link" href="${APP_STORE}" aria-label="${esc(UI[lang].getApp)}"><img src="/cndwn/img/${file}" alt="${esc(alt)}" width="${w}" height="54"></a>`;
 }
 
-function page(ctx, { lang, title, desc, canonical, alternates, body, jsonLd, type, scripts = '', field = ['#2438d8', '#ffffff'] }) {
+function page(ctx, { lang, title, desc, canonical, alternates, body, jsonLd, type, scripts = '', field = ['#2438d8', '#ffffff'], ogType = 'website', head = '', modified }) {
   const hreflangs = Object.entries(alternates).map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${ctx.SITE}${p}">`);
   if (Object.keys(alternates).length > 1) hreflangs.push(`<link rel="alternate" hreflang="x-default" href="${ctx.SITE}${alternates.en || Object.values(alternates)[0]}">`);
-  const graph = ctx.entityGraph(type, lang, { title, desc }, ctx.SITE + canonical);
+  const graph = ctx.entityGraph(type, lang, { title, desc, modified }, ctx.SITE + canonical);
   const ld = [...jsonLd, graph].map(d => `<script type="application/ld+json">\n${JSON.stringify(d, null, 2)}\n</script>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -271,7 +274,7 @@ function page(ctx, { lang, title, desc, canonical, alternates, body, jsonLd, typ
 <meta name="theme-color" content="${field[0]}">
 <link rel="canonical" href="${ctx.SITE}${canonical}">
 ${hreflangs.join('\n')}
-<meta property="og:type" content="website">
+<meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="CNDWN">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -281,7 +284,7 @@ ${hreflangs.join('\n')}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/cndwn/img/app-icon.png">
 <link rel="apple-touch-icon" href="/cndwn/img/app-icon.png">
-${ld}
+${head}${ld}
 ${ctx.HEAD_ASSETS}
 </head>
 <body class="cndwn" style="--field:${field[0]};--field-ink:${field[1]}">
@@ -645,4 +648,4 @@ export function nextCountdowns(lang, count, now = new Date()) {
     .map(({ e, occ }) => tile(lang, e, e.langs[lang], occ));
 }
 
-export { upcoming, seasonInstant, easter, occurrence };
+export { upcoming, seasonInstant, easter, occurrence, page, breadcrumb, faqLd, faqHtml, badge, esc };

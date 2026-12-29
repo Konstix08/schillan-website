@@ -27,6 +27,8 @@ import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { buildCountdownPages, countdownScripts, nextCountdowns } from './countdown-pages.mjs';
 import { HUB_PATH, CALC_PATH } from './countdowns-data.mjs';
+import { NEWS_PATH, RELEASES } from './whats-new-data.mjs';
+import { buildNews, latestNews, CURRENT } from './whats-new.mjs';
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), '..', '..');
 const SITE = 'https://schillan.com';
@@ -751,8 +753,8 @@ const META = {
 
 // Per page type: sitemap fields, and lastmod doubles as the page's dateModified.
 const SITEMAP_META = {
-  home: { lastmod: '2026-10-23', changefreq: 'monthly', priority: 1.0, prioritySecondary: 0.9, image: 'https://schillan.com/og-image.png' },
-  landing: { lastmod: '2026-10-23', changefreq: 'monthly', priority: 0.9, prioritySecondary: 0.8, image: 'https://schillan.com/cndwn/og-image.png' },
+  home: { lastmod: '2026-12-29', changefreq: 'monthly', priority: 1.0, prioritySecondary: 0.9, image: 'https://schillan.com/og-image.png' },
+  landing: { lastmod: '2026-12-29', changefreq: 'monthly', priority: 0.9, prioritySecondary: 0.8, image: 'https://schillan.com/cndwn/og-image.png' },
   privacy: { lastmod: '2026-06-25', changefreq: 'yearly', priority: 0.5, prioritySecondary: 0.5 },
   bestApp: { lastmod: '2026-10-23', changefreq: 'monthly', priority: 0.8, prioritySecondary: 0.7 },
   widgetGuide: { lastmod: '2026-07-07', changefreq: 'monthly', priority: 0.8, prioritySecondary: 0.7 },
@@ -766,6 +768,9 @@ const SITEMAP_META = {
   countdown: { lastmod: '2026-10-23', changefreq: 'monthly' },
   countdownHub: { lastmod: '2026-10-23', changefreq: 'weekly' },
   daysCalculator: { lastmod: '2026-10-23', changefreq: 'monthly' },
+  // what's new (tools/whats-new.mjs); each article carries its own date
+  news: { lastmod: RELEASES.map(r => r.updated).sort().at(-1), changefreq: 'weekly' },
+  newsArticle: { changefreq: 'monthly' },
 };
 
 // One entity graph shared by every page: the same @ids for the studio, its
@@ -800,7 +805,7 @@ function entityGraph(type, lang, meta, canonical) {
   }
   graph.push({
     '@type': 'WebPage', '@id': canonical + '#webpage', url: canonical, name: meta.title, description: meta.desc,
-    inLanguage: lang, dateModified: SITEMAP_META[type].lastmod, isPartOf: { '@id': WEBSITE_ID },
+    inLanguage: lang, dateModified: meta.modified || SITEMAP_META[type].lastmod, isPartOf: { '@id': WEBSITE_ID },
     ...(type === 'home' ? { about: { '@id': ORG_ID } } : { about: { '@id': APP_ID } }),
   });
   return { '@context': 'https://schema.org', '@graph': graph };
@@ -903,6 +908,8 @@ function build(type, lang) {
   }
   $(`a[href="${HUB_PATH.en}"]`).attr('href', HUB_PATH[lang]);
   $(`a[href="${CALC_PATH.en}"]`).attr('href', CALC_PATH[lang]);
+  $(`a[href="${NEWS_PATH.en}"]`).attr('href', NEWS_PATH[lang]);
+  $('#latest-news').html(latestNews(lang, 4));
   if ($('#popular-countdowns').length) {
     $('#popular-countdowns').html(nextCountdowns(lang, 8).join('') + '\n  ');
     $('body').append(countdownScripts(lang));
@@ -994,6 +1001,9 @@ function rebuildJsonLd($, type, lang, meta, canonical) {
       data.description = meta.desc;
       data.url = canonical;
       data.inLanguage = lang;
+      data.softwareVersion = CURRENT.version;
+      data.dateModified = CURRENT.released;
+      data.releaseNotes = SITE + NEWS_PATH[lang];
       if (featureList.length) data.featureList = featureList;
     } else if (data['@type'] === 'FAQPage') {
       if (faq.length) data.mainEntity = faq.map(f => ({
@@ -1068,6 +1078,20 @@ fs.mkdirSync(path.join(ROOT, 'cndwn', 'embed'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'cndwn', 'embed', 'index.html'), countdowns.embedHtml, 'utf8');
 console.log(`✓ ${countdowns.pages.length} countdown pages + cndwn/embed/index.html`);
 
+// ---- what's new: overview, one article per version, feeds, llms.txt section ----
+const news = buildNews({ SITE, HEAD_ASSETS, OG_LOCALE, entityGraph, langSwitchScript });
+for (const f of news.files) {
+  const dest = path.join(ROOT, f.file);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, f.content, 'utf8');
+}
+const llmsFile = path.join(ROOT, 'llms.txt');
+const llms = fs.readFileSync(llmsFile, 'utf8');
+const llmsSection = /## What's new in CNDWN\n[\s\S]*?(?=\n## )/;
+if (!llmsSection.test(llms)) throw new Error("llms.txt needs a \"## What's new in CNDWN\" section");
+fs.writeFileSync(llmsFile, llms.replace(llmsSection, () => news.llms), 'utf8');
+console.log(`✓ ${news.pages.length} what's new pages + feeds + llms.txt section`);
+
 // The two hand-edited pages only need the current stylesheet URL.
 for (const file of ['terraguessr/index.html', 'cndwn/share/index.html']) {
   const dest = path.join(ROOT, file);
@@ -1091,13 +1115,13 @@ const sitemapUrls = [];
 for (const type of Object.keys(TEMPLATE_FILES)) {
   for (const lang of LANGS) sitemapUrls.push(sitemapUrlBlock(type, lang));
 }
-for (const p of countdowns.pages) {
+for (const p of [...countdowns.pages, ...news.pages]) {
   const type = p.type;
   const alts = Object.entries(p.alternates);
   const links = alts.length > 1
     ? [...alts, ['x-default', p.alternates.en || alts[0][1]]].map(([hl, href]) => `    <xhtml:link rel="alternate" hreflang="${hl}" href="${SITE}${href}"/>`).join('\n') + '\n'
     : '';
-  sitemapUrls.push(`  <url>\n    <loc>${SITE}${p.path}</loc>\n${links}    <lastmod>${SITEMAP_META[type].lastmod}</lastmod>\n    <changefreq>${SITEMAP_META[type].changefreq}</changefreq>\n    <priority>${p.priority.toFixed(1)}</priority>\n  </url>`);
+  sitemapUrls.push(`  <url>\n    <loc>${SITE}${p.path}</loc>\n${links}    <lastmod>${p.modified || SITEMAP_META[type].lastmod}</lastmod>\n    <changefreq>${SITEMAP_META[type].changefreq}</changefreq>\n    <priority>${p.priority.toFixed(1)}</priority>\n  </url>`);
 }
 // TerraGuessr is a separate product outside this i18n system — kept as a single static entry.
 sitemapUrls.push(
