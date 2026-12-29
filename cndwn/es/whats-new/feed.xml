@@ -7,45 +7,45 @@
   <updated>2026-12-29T00:00:00Z</updated>
   <author><name>Konstantin Schillhahn</name></author>
   <entry>
-    <id>https://schillan.com/cndwn/es/whats-new/3-2/</id>
+    <id>https://schillan.com/cndwn/es/whats-new/#v3-2</id>
     <title>CNDWN 3.2: widgets en días, semanas, meses o años</title>
-    <link href="https://schillan.com/cndwn/es/whats-new/3-2/"/>
+    <link href="https://schillan.com/cndwn/es/whats-new/#v3-2"/>
     <published>2026-12-29T00:00:00Z</published>
     <updated>2026-12-29T00:00:00Z</updated>
     <summary>CNDWN 3.2 añade widgets en días, semanas, meses y años, unidades a elegir en cada cuenta atrás y las mismas opciones en el Apple Watch.</summary>
     <content type="html">&lt;p&gt;Un usuario pidió un widget que mostrara simplemente los días que faltan. La versión 3.2 lo incorpora y además te deja elegir las unidades de cada cuenta atrás.&lt;/p&gt;&lt;p&gt;La versión 3.2 aún no está en el App Store. La versión actual es la 3.1.&lt;/p&gt;&lt;h2&gt;Cuatro estilos nuevos de widget&lt;/h2&gt;&lt;p&gt;El estilo Texto empieza siempre por la unidad más grande, así que una fecha a 272 días aparece en meses. Los estilos nuevos Días, Semanas, Meses y Años muestran un único número entero, por ejemplo 272 días o 39 semanas. Funcionan en los widgets de la pantalla de inicio y de la pantalla de bloqueo.&lt;/p&gt;&lt;h2&gt;Elige las unidades de cada cuenta atrás&lt;/h2&gt;&lt;p&gt;Cada cuenta atrás tiene ahora el ajuste Unidades: años, meses, semanas, días, horas, minutos y segundos. La unidad que quitas se suma a la siguiente más pequeña. Sin semanas verás 1 mes 8 días en lugar de 1 mes 1 semana 1 día. La app y sus widgets respetan tu elección en iPhone, iPad, Mac, Apple Watch y Apple TV. Las semanas son nuevas y vienen desactivadas, por lo que tus cuentas atrás actuales se ven igual que antes.&lt;/p&gt;&lt;h2&gt;El último día cuenta como 1&lt;/h2&gt;&lt;p&gt;Los números sueltos se redondean ahora hacia arriba. Si faltan 271 días y 9 horas, verás 272 días, y el último día pone 1 día hasta el final en lugar de 0. Los segundos no se redondean.&lt;/p&gt;&lt;h2&gt;Un widget con la próxima cuenta atrás&lt;/h2&gt;&lt;p&gt;Activa «Counter que termina antes» en los ajustes de un widget de la pantalla de inicio o de bloqueo y mostrará siempre la cuenta atrás que acaba primero. Cuando termina, pasa a la siguiente.&lt;/p&gt;&lt;h2&gt;Apple Watch y Apple TV&lt;/h2&gt;&lt;p&gt;La complicación del Apple Watch ofrece los mismos estilos que el widget de la pantalla de bloqueo: temporizador, texto, fecha, días, semanas, meses, años y progreso en anillo, barra o porcentaje. En el reloj también puedes marcar favoritos deslizando el dedo. En el Apple TV ya se pueden ajustar las unidades y el color del texto.&lt;/p&gt;&lt;h2&gt;Final exacto al segundo&lt;/h2&gt;&lt;p&gt;Con «Fijar segundos» eliges el segundo exacto en que termina una cuenta atrás. Si no lo activas, termina en el minuto en punto.&lt;/p&gt;&lt;h2&gt;Corregido&lt;/h2&gt;&lt;p&gt;El aviso de fin de una cuenta atrás llegaba una hora antes. Al editar una cuenta atrás periódica se borraban sus avisos. Al eliminar una cuenta atrás, su Actividad en Directo seguía en marcha. Una foto de fondo quitada seguía visible.&lt;/p&gt;</content>
   </entry>
   <entry>
-    <id>https://schillan.com/cndwn/es/whats-new/3-1/</id>
+    <id>https://schillan.com/cndwn/es/whats-new/#v3-1</id>
     <title>CNDWN 3.1: las cuentas atrás compartidas se abren en la app</title>
-    <link href="https://schillan.com/cndwn/es/whats-new/3-1/"/>
+    <link href="https://schillan.com/cndwn/es/whats-new/#v3-1"/>
     <published>2026-12-29T00:00:00Z</published>
     <updated>2026-12-29T00:00:00Z</updated>
     <summary>CNDWN 3.1 abre los enlaces compartidos directamente en la app, lleva las frases de Siri a todos sus idiomas y traduce los tiempos en los avisos.</summary>
     <content type="html">&lt;p&gt;Una actualización más pequeña tras la 3.0: los enlaces se abren donde deben, y Siri y los avisos hablan tu idioma.&lt;/p&gt;&lt;p&gt;En el App Store desde el 22 de agosto de 2026&lt;/p&gt;&lt;h2&gt;Los enlaces compartidos abren la app&lt;/h2&gt;&lt;p&gt;Toca el enlace de una cuenta atrás que te han enviado y CNDWN se abre con ella. Antes el enlace pasaba primero por el navegador, algo que fallaba a menudo dentro de apps como Instagram.&lt;/p&gt;&lt;h2&gt;Siri en todos los idiomas de la app&lt;/h2&gt;&lt;p&gt;Las frases de Siri para crear una cuenta atrás, preguntar el tiempo que falta o iniciar una Actividad en Directo funcionan ahora en español, inglés, alemán, francés, italiano, japonés, portugués y chino simplificado.&lt;/p&gt;&lt;h2&gt;Tiempos traducidos&lt;/h2&gt;&lt;p&gt;Las duraciones en las respuestas de Siri y en los avisos siguen ahora tu idioma en lugar de usar abreviaturas en inglés.&lt;/p&gt;&lt;h2&gt;Corregido&lt;/h2&gt;&lt;p&gt;Los porcentajes usan el separador decimal de tu región. Las cuentas atrás con un signo de porcentaje en el nombre se pueden volver a compartir.&lt;/p&gt;</content>
   </entry>
   <entry>
-    <id>https://schillan.com/cndwn/es/whats-new/3-0/</id>
+    <id>https://schillan.com/cndwn/es/whats-new/#v3-0</id>
     <title>CNDWN 3.0: cuentas atrás periódicas, degradados e Instagram</title>
-    <link href="https://schillan.com/cndwn/es/whats-new/3-0/"/>
+    <link href="https://schillan.com/cndwn/es/whats-new/#v3-0"/>
     <published>2026-12-29T00:00:00Z</published>
     <updated>2026-12-29T00:00:00Z</updated>
     <summary>CNDWN 3.0 trae cuentas atrás periódicas, fondos degradados, un color para cada una, Siri y Atajos, y compartir en las historias de Instagram.</summary>
     <content type="html">&lt;p&gt;La mayor actualización hasta ahora. Las cuentas atrás pueden repetirse, tener cada una su aspecto e ir directas a tu historia de Instagram.&lt;/p&gt;&lt;p&gt;En el App Store desde el 7 de agosto de 2026&lt;/p&gt;&lt;h2&gt;Cuentas atrás periódicas&lt;/h2&gt;&lt;p&gt;Cumpleaños, día de cobro o entrenamiento semanal: cuando termina una cuenta atrás periódica, empieza de nuevo hacia la siguiente fecha. Tú eliges el ritmo, de minutos a años, también en pasos como cada 2 semanas.&lt;/p&gt;&lt;h2&gt;Un color para cada cuenta atrás&lt;/h2&gt;&lt;p&gt;Los colores propios eran antes un interruptor para toda la app. Ahora decides en cada cuenta atrás si tiene su propio color.&lt;/p&gt;&lt;h2&gt;Degradados y fotos recortadas&lt;/h2&gt;&lt;p&gt;Además de un color o una foto, el fondo puede ser un degradado de dos o más colores en una de ocho direcciones. Las fotos se recortan por separado en vertical, cuadrado y horizontal, para que encajen a pantalla completa, en widgets pequeños y en widgets anchos.&lt;/p&gt;&lt;h2&gt;Compartir en Instagram&lt;/h2&gt;&lt;p&gt;Cada cuenta atrás se convierte en una tarjeta cuyas unidades y aspecto puedes cambiar. Envíala a tu historia de Instagram, guárdala como imagen, copia el enlace o muestra un código QR.&lt;/p&gt;&lt;h2&gt;Siri y Atajos&lt;/h2&gt;&lt;p&gt;Crea una cuenta atrás, pregunta cuánto falta o cuál termina antes e inicia Actividades en Directo con la voz o en la app Atajos.&lt;/p&gt;&lt;h2&gt;Tu propio orden&lt;/h2&gt;&lt;p&gt;Arrastra las cuentas atrás al orden que quieras u ordénalas por fecha de fin, fecha de inicio o nombre.&lt;/p&gt;&lt;h2&gt;Dos idiomas más&lt;/h2&gt;&lt;p&gt;CNDWN está disponible también en italiano y portugués.&lt;/p&gt;</content>
   </entry>
   <entry>
-    <id>https://schillan.com/cndwn/es/whats-new/2-2/</id>
+    <id>https://schillan.com/cndwn/es/whats-new/#v2-2</id>
     <title>CNDWN 2.2: complicaciones para el Apple Watch y todos los emojis</title>
-    <link href="https://schillan.com/cndwn/es/whats-new/2-2/"/>
+    <link href="https://schillan.com/cndwn/es/whats-new/#v2-2"/>
     <published>2026-12-29T00:00:00Z</published>
     <updated>2026-12-29T00:00:00Z</updated>
     <summary>CNDWN 2.2 lleva las cuentas atrás a la esfera del Apple Watch, abre el teclado de emojis del sistema y añade vistas de una sola unidad en el Apple TV.</summary>
     <content type="html">&lt;p&gt;Tus cuentas atrás llegan a la esfera del reloj y puedes elegir cualquier emoji de tu teclado.&lt;/p&gt;&lt;p&gt;En el App Store desde el 1 de julio de 2026&lt;/p&gt;&lt;h2&gt;Complicaciones para el Apple Watch&lt;/h2&gt;&lt;p&gt;Hay dos: una muestra la cuenta atrás que elijas y la otra siempre la que termina antes. Se añaden a una esfera como cualquier otra complicación.&lt;/p&gt;&lt;h2&gt;El teclado de emojis completo&lt;/h2&gt;&lt;p&gt;Al elegir un icono para una cuenta atrás se abre el teclado de emojis de tu iPhone o iPad. Así tienes todos los emojis que conoce tu sistema, también los más nuevos.&lt;/p&gt;&lt;h2&gt;Números grandes en el Apple TV&lt;/h2&gt;&lt;p&gt;En el Apple TV una cuenta atrás puede ocupar la pantalla con una sola unidad, por ejemplo solo días o solo horas.&lt;/p&gt;</content>
   </entry>
   <entry>
-    <id>https://schillan.com/cndwn/es/whats-new/2-0/</id>
+    <id>https://schillan.com/cndwn/es/whats-new/#v2-0</id>
     <title>CNDWN 2.0: tu propia foto detrás de cada cuenta atrás</title>
-    <link href="https://schillan.com/cndwn/es/whats-new/2-0/"/>
+    <link href="https://schillan.com/cndwn/es/whats-new/#v2-0"/>
     <published>2026-12-29T00:00:00Z</published>
     <updated>2026-12-29T00:00:00Z</updated>
     <summary>CNDWN 2.0 te deja poner un color o tu propia foto como fondo de cada cuenta atrás y actualiza la app para iOS 26.</summary>

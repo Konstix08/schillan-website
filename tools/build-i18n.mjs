@@ -14,9 +14,7 @@
  * LANGS and the URL for each pair in the *Path maps below:
  *
  *   languages:  en (at the bare path) + de, es, fr, ja, it, pt (under /<lang>/)
- *   page types: home, landing, privacy, bestApp, widgetGuide, widgetHowTo,
- *               liveActivities, vacationCountdown, icloudSync, weddingCountdown,
- *               comparison
+ *   page types: home, landing, privacy, widgetHowTo, comparison
  *
  *   e.g. /  /de/  /pt/ … and /cndwn/privacy/  /cndwn/de/privacy/  /cndwn/pt/privacy/ …
  */
@@ -42,14 +40,8 @@ const DEFAULT_STORAGE_KEY = 'cndwn-lang';
 
 const landingPath = { en: '/cndwn/', de: '/cndwn/de/', es: '/cndwn/es/', fr: '/cndwn/fr/', ja: '/cndwn/ja/', it: '/cndwn/it/', pt: '/cndwn/pt/' };
 const privacyPath = { en: '/cndwn/privacy/', de: '/cndwn/de/privacy/', es: '/cndwn/es/privacy/', fr: '/cndwn/fr/privacy/', ja: '/cndwn/ja/privacy/', it: '/cndwn/it/privacy/', pt: '/cndwn/pt/privacy/' };
-const bestAppPath = { en: '/cndwn/best-countdown-app-iphone/', de: '/cndwn/de/best-countdown-app-iphone/', es: '/cndwn/es/best-countdown-app-iphone/', fr: '/cndwn/fr/best-countdown-app-iphone/', ja: '/cndwn/ja/best-countdown-app-iphone/', it: '/cndwn/it/best-countdown-app-iphone/', pt: '/cndwn/pt/best-countdown-app-iphone/' };
-const widgetGuidePath = { en: '/cndwn/countdown-widget-ios/', de: '/cndwn/de/countdown-widget-ios/', es: '/cndwn/es/countdown-widget-ios/', fr: '/cndwn/fr/countdown-widget-ios/', ja: '/cndwn/ja/countdown-widget-ios/', it: '/cndwn/it/countdown-widget-ios/', pt: '/cndwn/pt/countdown-widget-ios/' };
 const widgetHowToPath = { en: '/cndwn/how-to-add-countdown-widget/', de: '/cndwn/de/how-to-add-countdown-widget/', es: '/cndwn/es/how-to-add-countdown-widget/', fr: '/cndwn/fr/how-to-add-countdown-widget/', ja: '/cndwn/ja/how-to-add-countdown-widget/', it: '/cndwn/it/how-to-add-countdown-widget/', pt: '/cndwn/pt/how-to-add-countdown-widget/' };
-const liveActivitiesPath = { en: '/cndwn/countdown-live-activities/', de: '/cndwn/de/countdown-live-activities/', es: '/cndwn/es/countdown-live-activities/', fr: '/cndwn/fr/countdown-live-activities/', ja: '/cndwn/ja/countdown-live-activities/', it: '/cndwn/it/countdown-live-activities/', pt: '/cndwn/pt/countdown-live-activities/' };
-const vacationCountdownPath = { en: '/cndwn/vacation-countdown/', de: '/cndwn/de/vacation-countdown/', es: '/cndwn/es/vacation-countdown/', fr: '/cndwn/fr/vacation-countdown/', ja: '/cndwn/ja/vacation-countdown/', it: '/cndwn/it/vacation-countdown/', pt: '/cndwn/pt/vacation-countdown/' };
-const icloudSyncPath = { en: '/cndwn/countdown-icloud-sync/', de: '/cndwn/de/countdown-icloud-sync/', es: '/cndwn/es/countdown-icloud-sync/', fr: '/cndwn/fr/countdown-icloud-sync/', ja: '/cndwn/ja/countdown-icloud-sync/', it: '/cndwn/it/countdown-icloud-sync/', pt: '/cndwn/pt/countdown-icloud-sync/' };
 const comparisonPath = { en: '/cndwn/countdown-app-comparison/', de: '/cndwn/de/countdown-app-comparison/', es: '/cndwn/es/countdown-app-comparison/', fr: '/cndwn/fr/countdown-app-comparison/', ja: '/cndwn/ja/countdown-app-comparison/', it: '/cndwn/it/countdown-app-comparison/', pt: '/cndwn/pt/countdown-app-comparison/' };
-const weddingCountdownPath = { en: '/cndwn/wedding-countdown/', de: '/cndwn/de/wedding-countdown/', es: '/cndwn/es/wedding-countdown/', fr: '/cndwn/fr/wedding-countdown/', ja: '/cndwn/ja/wedding-countdown/', it: '/cndwn/it/wedding-countdown/', pt: '/cndwn/pt/wedding-countdown/' };
 // The app's localized App Store titles (apps.apple.com/<country>/app/id6455257754),
 // used as the SoftwareApplication alternateName so it matches the store listing.
 const APP_STORE_NAME = {
@@ -63,9 +55,7 @@ const APP_STORE_NAME = {
 const APP_RATING = { value: 4.6, count: 63, asOf: '2026-10' };
 const homePath = { en: '/', de: '/de/', es: '/es/', fr: '/fr/', ja: '/ja/', it: '/it/', pt: '/pt/' };
 const pathFor = {
-  landing: landingPath, privacy: privacyPath, bestApp: bestAppPath, widgetGuide: widgetGuidePath,
-  widgetHowTo: widgetHowToPath, liveActivities: liveActivitiesPath, vacationCountdown: vacationCountdownPath,
-  icloudSync: icloudSyncPath, weddingCountdown: weddingCountdownPath, comparison: comparisonPath, home: homePath,
+  landing: landingPath, privacy: privacyPath, widgetHowTo: widgetHowToPath, comparison: comparisonPath, home: homePath,
 };
 
 const META = {
@@ -199,85 +189,11 @@ const META = {
       desc: "Política de Privacidade do CNDWN (RGPD). Sem publicidade nem rastreadores: as tuas contagens ficam no teu dispositivo e na tua iCloud.",
     },
   },
-  bestApp: {
-    en: {
-      title: "Best Free Countdown App for iPhone (2026 Guide) — CNDWN",
-      desc: "What to look for in the best iPhone countdown app — privacy, widgets, Live Activities, iCloud sync — and why CNDWN includes every feature free.",
-      breadcrumbName: 'Best Countdown App for iPhone',
-    },
-    de: {
-      title: "Beste kostenlose Countdown-App fürs iPhone (2026) — CNDWN",
-      desc: "Worauf es bei der besten Countdown-App fürs iPhone ankommt — Datenschutz, Widgets, Live-Aktivitäten, iCloud-Sync — und warum CNDWN alles gratis bietet.",
-      breadcrumbName: 'Beste Countdown-App für iPhone',
-    },
-    es: {
-      title: "Mejor app de cuenta atrás gratis para iPhone (2026) — CNDWN",
-      desc: "Qué buscar en la mejor app de cuenta atrás para iPhone — privacidad, widgets, actividades en vivo, iCloud — y por qué CNDWN lo ofrece todo gratis.",
-      breadcrumbName: 'Mejor app de cuenta atrás para iPhone',
-    },
-    fr: {
-      title: "Meilleure app de compte à rebours gratuite (2026) — CNDWN",
-      desc: "Ce qu'il faut chercher dans la meilleure app de compte à rebours iPhone — confidentialité, widgets, Activités en direct — et pourquoi CNDWN est gratuite.",
-      breadcrumbName: "Meilleure app de compte à rebours pour iPhone",
-    },
-    ja: {
-      title: "iPhone最強の無料カウントダウンアプリ — CNDWN",
-      desc: "プライバシー、ウィジェット、ライブアクティビティ、iCloud同期など、iPhone向けカウントダウンアプリの選び方とCNDWNが無料な理由。",
-      breadcrumbName: "iPhone向け最高のカウントダウンアプリ",
-    },
-    it: {
-      title: "Migliore app di conto alla rovescia gratis (2026) — CNDWN",
-      desc: "Cosa cercare nella migliore app di conto alla rovescia per iPhone — privacy, widget, Attività Live — e perché CNDWN è gratis al 100%.",
-      breadcrumbName: "Migliore app di conto alla rovescia per iPhone",
-    },
-    pt: {
-      title: "Melhor app de contagem decrescente grátis (2026) — CNDWN",
-      desc: "O que procurar na melhor app de contagem decrescente para iPhone — privacidade, widgets, Atividades em Direto — e porque o CNDWN é grátis a 100%.",
-      breadcrumbName: "Melhor app de contagem decrescente para iPhone",
-    },
-  },
-  widgetGuide: {
-    en: {
-      title: "Countdown Widgets for iPhone: Home, Lock & StandBy — CNDWN",
-      desc: "A guide to iOS countdown widgets — Home Screen, Lock Screen, StandBy and Live Activities — and how to set one up with CNDWN, free for iPhone.",
-      breadcrumbName: 'Countdown Widgets for iOS',
-    },
-    de: {
-      title: "Countdown-Widgets fürs iPhone: Home & StandBy — CNDWN",
-      desc: "Ein Leitfaden zu Countdown-Widgets unter iOS: Home-, Sperrbildschirm und StandBy, Live-Aktivitäten und Dynamic Island — mit CNDWN einrichten.",
-      breadcrumbName: 'Countdown-Widgets für iOS',
-    },
-    es: {
-      title: "Widgets de cuenta atrás para iPhone: inicio y StandBy — CNDWN",
-      desc: "Guía de widgets de cuenta atrás en iOS: inicio, bloqueo, StandBy, actividades en vivo y Dynamic Island — cómo configurarlos con CNDWN.",
-      breadcrumbName: 'Widgets de cuenta atrás para iOS',
-    },
-    fr: {
-      title: "Widgets de compte à rebours : accueil et StandBy — CNDWN",
-      desc: "Guide des widgets de compte à rebours iOS : accueil, verrouillé, StandBy, Activités en direct et Dynamic Island — avec CNDWN.",
-      breadcrumbName: "Widgets de compte à rebours pour iOS",
-    },
-    ja: {
-      title: "iPhoneカウントダウンウィジェットガイド — CNDWN",
-      desc: "ホーム画面・ロック画面・StandByウィジェットとライブアクティビティの使い方、CNDWNでの設定方法。",
-      breadcrumbName: "iOS向けカウントダウンウィジェット",
-    },
-    it: {
-      title: "Widget di conto alla rovescia iPhone: Home e StandBy — CNDWN",
-      desc: "Guida ai widget di conto alla rovescia su iOS: Home, Blocco, StandBy, Attività Live e Dynamic Island — come configurarli con CNDWN.",
-      breadcrumbName: "Widget di conto alla rovescia per iOS",
-    },
-    pt: {
-      title: "Widgets de contagem decrescente iPhone: ecrã e StandBy — CNDWN",
-      desc: "Guia dos widgets de contagem decrescente no iOS: ecrã principal, ecrã bloqueado, StandBy, Atividades em Direto e Dynamic Island — como configurá-los com o CNDWN.",
-      breadcrumbName: "Widgets de contagem decrescente para iOS",
-    },
-  },
   widgetHowTo: {
     en: {
-      title: "How to Add a Countdown Widget on iPhone — CNDWN",
-      desc: "A simple step-by-step guide to adding a CNDWN countdown widget to your iPhone Home Screen, Lock Screen or StandBy.",
-      breadcrumbName: 'How to Add a Countdown Widget',
+      title: "Set up countdown widgets, Live Activities and sync | CNDWN",
+      desc: "Put a countdown on your Home Screen, Lock Screen or StandBy, follow it live, and keep it in sync on all your devices.",
+      breadcrumbName: "Set up widgets, Live Activities and sync",
       howTo: {
         name: 'How to add a countdown widget on iPhone',
         steps: [
@@ -291,9 +207,9 @@ const META = {
       },
     },
     de: {
-      title: "So fügst du ein Countdown-Widget aufs iPhone hinzu — CNDWN",
-      desc: "Schritt-für-Schritt-Anleitung: Countdown-Widget von CNDWN auf Home-Bildschirm, Sperrbildschirm oder StandBy hinzufügen.",
-      breadcrumbName: 'Countdown-Widget hinzufügen',
+      title: "Countdown-Widgets und Live-Aktivitäten einrichten | CNDWN",
+      desc: "So kommt ein Countdown auf Home-Bildschirm, Sperrbildschirm oder in StandBy, läuft live mit und bleibt auf allen deinen Geräten synchron.",
+      breadcrumbName: "Widgets, Live-Aktivitäten und Sync einrichten",
       howTo: {
         name: 'So fügst du ein Countdown-Widget auf dem iPhone hinzu',
         steps: [
@@ -307,9 +223,9 @@ const META = {
       },
     },
     es: {
-      title: "Cómo añadir un widget de cuenta atrás en iPhone — CNDWN",
-      desc: "Guía paso a paso para añadir un widget de cuenta atrás de CNDWN a tu pantalla de inicio, bloqueo o StandBy.",
-      breadcrumbName: 'Cómo añadir un widget de cuenta atrás',
+      title: "Configurar widgets de cuenta atrás en el iPhone | CNDWN",
+      desc: "Pon una cuenta atrás en la pantalla de inicio, la de bloqueo o StandBy, síguela en directo y mantenla sincronizada en todos tus dispositivos.",
+      breadcrumbName: "Configura widgets, actividades en vivo y sincronización",
       howTo: {
         name: 'Cómo añadir un widget de cuenta atrás en iPhone',
         steps: [
@@ -323,9 +239,9 @@ const META = {
       },
     },
     fr: {
-      title: "Comment ajouter un widget de compte à rebours iPhone — CNDWN",
-      desc: "Guide étape par étape pour ajouter un widget de compte à rebours CNDWN à l'écran d'accueil, verrouillé ou StandBy.",
-      breadcrumbName: "Comment ajouter un widget de compte à rebours",
+      title: "Configurer un widget de compte à rebours iPhone | CNDWN",
+      desc: "Affichez un compte à rebours sur l'écran d'accueil, l'écran verrouillé ou en veille, suivez-le en direct et gardez-le synchronisé sur tous vos appareils.",
+      breadcrumbName: "Configurer les widgets, les activités en direct et la synchronisation",
       howTo: {
         name: "Comment ajouter un widget de compte à rebours sur iPhone",
         steps: [
@@ -339,9 +255,9 @@ const META = {
       },
     },
     ja: {
-      title: "iPhoneにカウントダウンウィジェットを追加 — CNDWN",
-      desc: "CNDWNのカウントダウンウィジェットをホーム画面・ロック画面・StandByに追加する手順。",
-      breadcrumbName: "カウントダウンウィジェットの追加方法",
+      title: "カウントダウンウィジェットの設定方法 | CNDWN",
+      desc: "カウントダウンをホーム画面、ロック画面、スタンバイに表示し、リアルタイムで確認し、すべてのデバイスで同期する方法です。",
+      breadcrumbName: "ウィジェット、ライブアクティビティ、同期の設定方法",
       howTo: {
         name: "iPhoneでカウントダウンウィジェットを追加する方法",
         steps: [
@@ -355,9 +271,9 @@ const META = {
       },
     },
     it: {
-      title: "Come aggiungere un widget di conto alla rovescia — CNDWN",
-      desc: "Guida passo dopo passo per aggiungere un widget di conto alla rovescia CNDWN su Home, Blocco o StandBy.",
-      breadcrumbName: "Come aggiungere un widget di conto alla rovescia",
+      title: "Configurare i widget del conto alla rovescia | CNDWN",
+      desc: "Metti un conto alla rovescia sulla schermata Home, su quella di blocco o in StandBy, seguilo in tempo reale e tienilo sincronizzato su tutti i dispositivi.",
+      breadcrumbName: "Configurare widget, attività live e sincronizzazione",
       howTo: {
         name: "Come aggiungere un widget di conto alla rovescia su iPhone",
         steps: [
@@ -371,9 +287,9 @@ const META = {
       },
     },
     pt: {
-      title: "Como adicionar um widget de contagem no iPhone — CNDWN",
-      desc: "Guia passo a passo para adicionar um widget de contagem decrescente do CNDWN ao ecrã principal, ao ecrã bloqueado ou ao StandBy.",
-      breadcrumbName: "Como adicionar um widget de contagem decrescente",
+      title: "Configurar widgets de contagem decrescente | CNDWN",
+      desc: "Põe uma contagem no ecrã principal, no ecrã bloqueado ou no StandBy, acompanha-a em direto e mantém-na sincronizada em todos os teus dispositivos.",
+      breadcrumbName: "Configurar widgets, atividades em direto e sincronização",
       howTo: {
         name: "Como adicionar um widget de contagem decrescente no iPhone",
         steps: [
@@ -385,287 +301,6 @@ const META = {
           { name: "Escolhe um tamanho e adiciona-o", text: "Desliza para escolher pequeno, médio ou grande e toca em Adicionar widget. Toca em Concluído." },
         ],
       },
-    },
-  },
-  liveActivities: {
-    en: {
-      title: "How to Add a Countdown Live Activity on iPhone — CNDWN",
-      desc: "How to turn on Live Activities and start a real-time countdown on your iPhone Lock Screen and in the Dynamic Island with CNDWN.",
-      breadcrumbName: 'Countdown Live Activities',
-      howTo: {
-        name: 'How to add a countdown Live Activity on iPhone',
-        steps: [
-          { name: 'Check your iOS version', text: 'Make sure your iPhone is running iOS 16.1 or later — Live Activities require it.' },
-          { name: 'Turn on Live Activities for CNDWN', text: 'Open Settings, scroll to CNDWN and make sure Live Activities is switched on.' },
-          { name: 'Open a countdown in CNDWN', text: 'Open the app and select the countdown you want to follow live.' },
-          { name: 'Start the Live Activity', text: 'Tap Start Live Activity on the countdown. It will appear right away.' },
-          { name: 'Lock your phone to see it', text: 'Lock your iPhone to see the live countdown on the Lock Screen, and in the Dynamic Island if your model has one.' },
-        ],
-      },
-    },
-    de: {
-      title: "Countdown-Live-Aktivität aufs iPhone hinzufügen — CNDWN",
-      desc: "So schaltest du Live-Aktivitäten ein und startest einen Countdown in Echtzeit auf dem Sperrbildschirm und in der Dynamic Island mit CNDWN.",
-      breadcrumbName: 'Countdown-Live-Aktivitäten',
-      howTo: {
-        name: 'So fügst du eine Countdown-Live-Aktivität auf dem iPhone hinzu',
-        steps: [
-          { name: 'Prüfe deine iOS-Version', text: 'Stelle sicher, dass dein iPhone mit iOS 16.1 oder neuer läuft — das ist Voraussetzung für Live-Aktivitäten.' },
-          { name: 'Aktiviere Live-Aktivitäten für CNDWN', text: 'Öffne Einstellungen, gehe zu CNDWN und stelle sicher, dass Live-Aktivitäten aktiviert ist.' },
-          { name: 'Öffne einen Countdown in CNDWN', text: 'Öffne die App und wähle den Countdown, den du live verfolgen möchtest.' },
-          { name: 'Starte die Live-Aktivität', text: 'Tippe beim Countdown auf Live-Aktivität starten. Sie erscheint sofort.' },
-          { name: 'Sperre dein Handy, um sie zu sehen', text: 'Sperre dein iPhone, um den Live-Countdown auf dem Sperrbildschirm zu sehen — und in der Dynamic Island, falls dein Modell eine hat.' },
-        ],
-      },
-    },
-    es: {
-      title: "Actividad en vivo de cuenta atrás en iPhone — CNDWN",
-      desc: "Cómo activar las actividades en vivo e iniciar una cuenta atrás en tiempo real en la pantalla de bloqueo y la Dynamic Island de tu iPhone con CNDWN.",
-      breadcrumbName: 'Actividades en vivo de cuenta atrás',
-      howTo: {
-        name: 'Cómo añadir una actividad en vivo de cuenta atrás en iPhone',
-        steps: [
-          { name: 'Comprueba tu versión de iOS', text: 'Asegúrate de que tu iPhone tiene iOS 16.1 o posterior — es un requisito para las actividades en vivo.' },
-          { name: 'Activa las actividades en vivo para CNDWN', text: 'Abre Ajustes, ve a CNDWN y comprueba que las actividades en vivo estén activadas.' },
-          { name: 'Abre una cuenta atrás en CNDWN', text: 'Abre la app y elige la cuenta atrás que quieres seguir en vivo.' },
-          { name: 'Inicia la actividad en vivo', text: 'Toca Iniciar actividad en vivo en la cuenta atrás. Aparecerá al instante.' },
-          { name: 'Bloquea tu teléfono para verla', text: 'Bloquea tu iPhone para ver la cuenta atrás en vivo en la pantalla de bloqueo, y en la Dynamic Island si tu modelo la tiene.' },
-        ],
-      },
-    },
-    fr: {
-      title: "Activité en direct de compte à rebours iPhone — CNDWN",
-      desc: "Comment activer les Activités en direct et démarrer un compte à rebours en temps réel avec CNDWN.",
-      breadcrumbName: "Activités en direct de compte à rebours",
-      howTo: {
-        name: "Comment ajouter une Activité en direct de compte à rebours sur iPhone",
-        steps: [
-          { name: "Vérifiez votre version d'iOS", text: "Assurez-vous que votre iPhone utilise iOS 16.1 ou une version ultérieure — c'est nécessaire pour les Activités en direct." },
-          { name: "Activez les Activités en direct pour CNDWN", text: "Ouvrez Réglages, faites défiler jusqu'à CNDWN et vérifiez que les Activités en direct sont activées." },
-          { name: "Ouvrez un compte à rebours dans CNDWN", text: "Ouvrez l'app et sélectionnez le compte à rebours que vous voulez suivre en direct." },
-          { name: "Démarrez l'Activité en direct", text: "Appuyez sur Démarrer l'Activité en direct sur le compte à rebours. Elle apparaît aussitôt." },
-          { name: "Verrouillez votre téléphone pour la voir", text: "Verrouillez votre iPhone pour voir le compte à rebours en direct sur l'écran verrouillé, et dans la Dynamic Island si votre modèle en dispose." },
-        ],
-      },
-    },
-    ja: {
-      title: "iPhoneでライブアクティビティを追加 — CNDWN",
-      desc: "CNDWNを使ってライブアクティビティをオンにし、iPhoneのロック画面とDynamic Islandでリアルタイムのカウントダウンを開始する方法。",
-      breadcrumbName: "カウントダウンのライブアクティビティ",
-      howTo: {
-        name: "iPhoneでカウントダウンのライブアクティビティを追加する方法",
-        steps: [
-          { name: "iOSのバージョンを確認", text: "iPhoneがiOS 16.1以降であることを確認してください — ライブアクティビティにはこれが必要です。" },
-          { name: "CNDWNのライブアクティビティをオンにする", text: "設定を開き、CNDWNまでスクロールして、ライブアクティビティがオンになっていることを確認します。" },
-          { name: "CNDWNでカウントダウンを開く", text: "アプリを開き、ライブで追跡したいカウントダウンを選択します。" },
-          { name: "ライブアクティビティを開始", text: "カウントダウン画面で「ライブアクティビティを開始」をタップします。すぐに表示されます。" },
-          { name: "画面をロックして確認", text: "iPhoneをロックすると、ロック画面でライブカウントダウンを確認できます。対応機種ではDynamic Islandでも表示されます。" },
-        ],
-      },
-    },
-    it: {
-      title: "Attività Live di conto alla rovescia su iPhone — CNDWN",
-      desc: "Come attivare le Attività Live e avviare un conto alla rovescia in tempo reale sulla schermata di Blocco e nella Dynamic Island del tuo iPhone con CNDWN.",
-      breadcrumbName: "Attività Live di conto alla rovescia",
-      howTo: {
-        name: "Come aggiungere un'Attività Live di conto alla rovescia su iPhone",
-        steps: [
-          { name: "Controlla la versione di iOS", text: "Assicurati che il tuo iPhone abbia iOS 16.1 o versioni successive — è richiesto per le Attività Live." },
-          { name: "Attiva le Attività Live per CNDWN", text: "Apri Impostazioni, scorri fino a CNDWN e verifica che le Attività Live siano attivate." },
-          { name: "Apri un conto alla rovescia in CNDWN", text: "Apri l'app e seleziona il conto alla rovescia che vuoi seguire in tempo reale." },
-          { name: "Avvia l'Attività Live", text: "Tocca Avvia Attività Live sul conto alla rovescia. Comparirà subito." },
-          { name: "Blocca il telefono per vederla", text: "Blocca il tuo iPhone per vedere il conto alla rovescia live sulla schermata di Blocco, e nella Dynamic Island se il tuo modello ce l'ha." },
-        ],
-      },
-    },
-    pt: {
-      title: "Atividade em Direto de contagem no iPhone — CNDWN",
-      desc: "Como ativar as Atividades em Direto e iniciar uma contagem decrescente em tempo real no ecrã bloqueado e na Dynamic Island do teu iPhone com o CNDWN.",
-      breadcrumbName: "Atividades em Direto de contagem decrescente",
-      howTo: {
-        name: "Como adicionar uma Atividade em Direto de contagem decrescente no iPhone",
-        steps: [
-          { name: "Verifica a tua versão do iOS", text: "Certifica-te de que o teu iPhone tem o iOS 16.1 ou posterior — é necessário para as Atividades em Direto." },
-          { name: "Ativa as Atividades em Direto para o CNDWN", text: "Abre as Definições, desce até CNDWN e certifica-te de que as Atividades em Direto estão ativadas." },
-          { name: "Abre uma contagem decrescente no CNDWN", text: "Abre a app e seleciona a contagem decrescente que queres seguir em direto." },
-          { name: "Inicia a Atividade em Direto", text: "Toca em Iniciar Atividade em Direto na contagem decrescente. Aparece de imediato." },
-          { name: "Bloqueia o telefone para a ver", text: "Bloqueia o teu iPhone para ver a contagem em direto no ecrã bloqueado e, se o teu modelo a tiver, na Dynamic Island." },
-        ],
-      },
-    },
-  },
-  vacationCountdown: {
-    en: {
-      title: "Vacation Countdown: Count Down to Your Next Trip — CNDWN",
-      desc: "How to set up a vacation or trip countdown with CNDWN — add your departure date, pin a widget and share it with your travel companions.",
-      breadcrumbName: 'Vacation & Trip Countdown',
-    },
-    de: {
-      title: "Urlaubs-Countdown: Zähl herunter zu deiner Reise — CNDWN",
-      desc: "So richtest du einen Urlaubs-Countdown mit CNDWN ein — Abreisedatum hinzufügen, Widget anheften, mit Reisebegleitern teilen.",
-      breadcrumbName: 'Urlaubs- & Reise-Countdown',
-    },
-    es: {
-      title: "Cuenta atrás de vacaciones: tu próximo viaje — CNDWN",
-      desc: "Cómo configurar una cuenta atrás de vacaciones o viaje con CNDWN — añade tu fecha de salida, fija un widget y compártela con tus compañeros de viaje.",
-      breadcrumbName: 'Cuenta atrás de vacaciones y viajes',
-    },
-    fr: {
-      title: "Compte à rebours de vacances : votre prochain voyage — CNDWN",
-      desc: "Comment configurer un compte à rebours de vacances avec CNDWN — date de départ, widget et partage avec vos compagnons de voyage.",
-      breadcrumbName: "Compte à rebours de vacances et de voyage",
-    },
-    ja: {
-      title: "旅行カウントダウン — CNDWN",
-      desc: "CNDWNで旅行や休暇のカウントダウンを設定する方法 — 出発日を追加し、ウィジェットを配置して、旅の仲間と共有しましょう。",
-      breadcrumbName: "旅行・休暇カウントダウン",
-    },
-    it: {
-      title: "Conto alla rovescia per vacanze: prossimo viaggio — CNDWN",
-      desc: "Come impostare un conto alla rovescia per le vacanze con CNDWN — data di partenza, widget e condivisione con i compagni di viaggio.",
-      breadcrumbName: "Conto alla rovescia per vacanze e viaggi",
-    },
-    pt: {
-      title: "Contagem decrescente de férias: a próxima viagem — CNDWN",
-      desc: "Como configurar uma contagem decrescente de férias ou viagem com o CNDWN — data de partida, widget e partilha com os companheiros de viagem.",
-      breadcrumbName: "Contagem decrescente de férias e viagens",
-    },
-  },
-  icloudSync: {
-    en: {
-      title: "Sync Countdowns Across iPhone, iPad, Mac & Watch — CNDWN",
-      desc: "How to sync your countdowns automatically across iPhone, iPad, Mac and Apple Watch with CNDWN and your own private iCloud account.",
-      breadcrumbName: 'Sync Countdowns Across Devices',
-      howTo: {
-        name: 'How to sync countdowns across iPhone, iPad, Mac and Apple Watch',
-        steps: [
-          { name: 'Turn on iCloud on each device', text: 'Open Settings, tap your name, then iCloud, and make sure iCloud Drive is turned on.' },
-          { name: 'Sign in with the same Apple ID everywhere', text: 'Use the same Apple ID on your iPhone, iPad, Mac and Apple Watch.' },
-          { name: 'Open CNDWN on each device', text: 'Install CNDWN and open it — your countdowns appear automatically, no setup needed.' },
-          { name: 'Use Handoff to pick up where you left off', text: 'Start editing a countdown on your iPhone and continue instantly on your iPad or Mac.' },
-        ],
-      },
-    },
-    de: {
-      title: "Countdowns auf iPhone, iPad, Mac & Watch syncen — CNDWN",
-      desc: "So synchronisierst du deine Countdowns automatisch auf iPhone, iPad, Mac und Apple Watch mit CNDWN und deiner eigenen privaten iCloud.",
-      breadcrumbName: 'Countdowns geräteübergreifend synchronisieren',
-      howTo: {
-        name: 'So synchronisierst du Countdowns auf iPhone, iPad, Mac und Apple Watch',
-        steps: [
-          { name: 'Aktiviere iCloud auf jedem Gerät', text: 'Öffne Einstellungen, tippe auf deinen Namen und dann auf iCloud, und stelle sicher, dass iCloud-Drive aktiviert ist.' },
-          { name: 'Melde dich überall mit derselben Apple-ID an', text: 'Nutze auf iPhone, iPad, Mac und Apple Watch dieselbe Apple-ID.' },
-          { name: 'Öffne CNDWN auf jedem Gerät', text: 'Installiere CNDWN und öffne es — deine Countdowns erscheinen automatisch, ohne weitere Einrichtung.' },
-          { name: 'Mach mit Handoff nahtlos weiter', text: 'Beginne die Bearbeitung eines Countdowns auf deinem iPhone und mach sofort auf iPad oder Mac weiter.' },
-        ],
-      },
-    },
-    es: {
-      title: "Sincroniza cuentas atrás en iPhone, iPad, Mac y Watch — CNDWN",
-      desc: "Cómo sincronizar automáticamente tus cuentas atrás en iPhone, iPad, Mac y Apple Watch con CNDWN y tu propia cuenta privada de iCloud.",
-      breadcrumbName: 'Sincronizar cuentas atrás entre dispositivos',
-      howTo: {
-        name: 'Cómo sincronizar cuentas atrás en iPhone, iPad, Mac y Apple Watch',
-        steps: [
-          { name: 'Activa iCloud en cada dispositivo', text: 'Abre Ajustes, toca tu nombre y luego iCloud, y comprueba que iCloud Drive esté activado.' },
-          { name: 'Inicia sesión con el mismo Apple ID en todos lados', text: 'Usa el mismo Apple ID en tu iPhone, iPad, Mac y Apple Watch.' },
-          { name: 'Abre CNDWN en cada dispositivo', text: 'Instala CNDWN y ábrelo — tus cuentas atrás aparecen automáticamente, sin configuración adicional.' },
-          { name: 'Usa Handoff para continuar donde lo dejaste', text: 'Empieza a editar una cuenta atrás en tu iPhone y continúa al instante en tu iPad o Mac.' },
-        ],
-      },
-    },
-    fr: {
-      title: "Synchroniser les comptes à rebours entre appareils — CNDWN",
-      desc: "Comment synchroniser automatiquement vos comptes à rebours sur iPhone, iPad, Mac et Apple Watch avec CNDWN et votre propre compte iCloud privé.",
-      breadcrumbName: "Synchroniser les comptes à rebours entre appareils",
-      howTo: {
-        name: "Comment synchroniser des comptes à rebours sur iPhone, iPad, Mac et Apple Watch",
-        steps: [
-          { name: "Activez iCloud sur chaque appareil", text: "Ouvrez Réglages, appuyez sur votre nom, puis iCloud, et assurez-vous qu'iCloud Drive est activé." },
-          { name: "Connectez-vous avec le même identifiant Apple partout", text: "Utilisez le même identifiant Apple sur votre iPhone, iPad, Mac et Apple Watch." },
-          { name: "Ouvrez CNDWN sur chaque appareil", text: "Installez CNDWN et ouvrez-le — vos comptes à rebours apparaissent automatiquement, sans configuration." },
-          { name: "Utilisez Handoff pour reprendre là où vous en étiez", text: "Commencez à modifier un compte à rebours sur votre iPhone et continuez instantanément sur votre iPad ou Mac." },
-        ],
-      },
-    },
-    ja: {
-      title: "デバイス間でカウントダウンを同期 — CNDWN",
-      desc: "CNDWNとあなた自身のプライベートなiCloudアカウントを使って、iPhone、iPad、Mac、Apple Watch間でカウントダウンを自動的に同期する方法。",
-      breadcrumbName: "デバイス間でカウントダウンを同期",
-      howTo: {
-        name: "iPhone、iPad、Mac、Apple Watchでカウントダウンを同期する方法",
-        steps: [
-          { name: "各デバイスでiCloudをオンにする", text: "設定を開き、自分の名前をタップしてからiCloudをタップし、iCloud Driveがオンになっていることを確認します。" },
-          { name: "すべてのデバイスで同じApple IDでサインイン", text: "iPhone、iPad、Mac、Apple Watchで同じApple IDを使用します。" },
-          { name: "各デバイスでCNDWNを開く", text: "CNDWNをインストールして開くと、カウントダウンが自動的に表示されます。設定は不要です。" },
-          { name: "Handoffで続きから再開", text: "iPhoneでカウントダウンの編集を始めれば、iPadやMacですぐに続きを編集できます。" },
-        ],
-      },
-    },
-    it: {
-      title: "Sincronizzare i conti alla rovescia tra i dispositivi — CNDWN",
-      desc: "Come sincronizzare automaticamente i tuoi conti alla rovescia su iPhone, iPad, Mac e Apple Watch con CNDWN e il tuo account iCloud personale.",
-      breadcrumbName: "Sincronizzare i conti alla rovescia tra dispositivi",
-      howTo: {
-        name: "Come sincronizzare i conti alla rovescia su iPhone, iPad, Mac e Apple Watch",
-        steps: [
-          { name: "Attiva iCloud su ogni dispositivo", text: "Apri Impostazioni, tocca il tuo nome, poi iCloud, e assicurati che iCloud Drive sia attivato." },
-          { name: "Accedi con lo stesso Apple ID ovunque", text: "Usa lo stesso Apple ID su iPhone, iPad, Mac e Apple Watch." },
-          { name: "Apri CNDWN su ogni dispositivo", text: "Installa CNDWN e aprilo — i tuoi conti alla rovescia compaiono automaticamente, senza configurazione." },
-          { name: "Usa Handoff per riprendere da dove eri rimasto", text: "Inizia a modificare un conto alla rovescia sul tuo iPhone e continua subito su iPad o Mac." },
-        ],
-      },
-    },
-    pt: {
-      title: "Sincronizar contagens entre os teus dispositivos — CNDWN",
-      desc: "Como sincronizar automaticamente as tuas contagens em iPhone, iPad, Mac e Apple Watch com o CNDWN e a tua própria conta iCloud privada.",
-      breadcrumbName: "Sincronizar contagens entre dispositivos",
-      howTo: {
-        name: "Como sincronizar contagens decrescentes em iPhone, iPad, Mac e Apple Watch",
-        steps: [
-          { name: "Ativa a iCloud em cada dispositivo", text: "Abre as Definições, toca no teu nome, depois em iCloud, e certifica-te de que o iCloud Drive está ativado." },
-          { name: "Inicia sessão com o mesmo Apple ID em todos", text: "Usa o mesmo Apple ID no teu iPhone, iPad, Mac e Apple Watch." },
-          { name: "Abre o CNDWN em cada dispositivo", text: "Instala o CNDWN e abre-o — as tuas contagens aparecem automaticamente, sem qualquer configuração." },
-          { name: "Usa o Handoff para continuar onde ficaste", text: "Começa a editar uma contagem no teu iPhone e continua de imediato no iPad ou no Mac." },
-        ],
-      },
-    },
-  },
-  weddingCountdown: {
-    en: {
-      title: "Wedding Countdown: Count Down to Your Big Day — CNDWN",
-      desc: "How to set up a wedding countdown with CNDWN — custom colors, a progress bar and sharing with your partner and wedding party.",
-      breadcrumbName: 'Wedding Countdown',
-    },
-    de: {
-      title: "Hochzeits-Countdown: Zähl herunter zur Hochzeit — CNDWN",
-      desc: "So richtest du einen Hochzeits-Countdown mit CNDWN ein — eigene Farben, Fortschrittsbalken und Teilen mit Partner und Gästen.",
-      breadcrumbName: 'Hochzeits-Countdown',
-    },
-    es: {
-      title: "Cuenta atrás de boda: los días hasta tu boda — CNDWN",
-      desc: "Cómo configurar una cuenta atrás de boda con CNDWN — colores personalizados, barra de progreso y compartir con tu pareja e invitados.",
-      breadcrumbName: 'Cuenta atrás de boda',
-    },
-    fr: {
-      title: "Compte à rebours de mariage : votre grand jour — CNDWN",
-      desc: "Comment configurer un compte à rebours de mariage avec CNDWN — couleurs personnalisées, barre de progression et partage avec vos proches.",
-      breadcrumbName: "Compte à rebours de mariage",
-    },
-    ja: {
-      title: "結婚式カウントダウン — CNDWN",
-      desc: "CNDWNで結婚式のカウントダウンを設定する方法 — カスタムカラー、婚約から結婚式までのプログレスバー、パートナーや友人との共有機能。",
-      breadcrumbName: "結婚式カウントダウン",
-    },
-    it: {
-      title: "Conto alla rovescia per il matrimonio — CNDWN",
-      desc: "Come impostare un conto alla rovescia per il matrimonio con CNDWN — colori personalizzati, barra di progresso e condivisione con partner e invitati.",
-      breadcrumbName: "Conto alla rovescia per il matrimonio",
-    },
-    pt: {
-      title: "Contagem decrescente para o casamento — CNDWN",
-      desc: "Como configurar uma contagem decrescente para o casamento com o CNDWN — cores personalizadas, barra de progresso e partilha com o par e os convidados.",
-      breadcrumbName: "Contagem decrescente para o casamento",
     },
   },
   comparison: {
@@ -756,21 +391,13 @@ const SITEMAP_META = {
   home: { lastmod: '2026-12-29', changefreq: 'monthly', priority: 1.0, prioritySecondary: 0.9, image: 'https://schillan.com/og-image.png' },
   landing: { lastmod: '2026-12-29', changefreq: 'monthly', priority: 0.9, prioritySecondary: 0.8, image: 'https://schillan.com/cndwn/og-image.png' },
   privacy: { lastmod: '2026-06-25', changefreq: 'yearly', priority: 0.5, prioritySecondary: 0.5 },
-  bestApp: { lastmod: '2026-10-23', changefreq: 'monthly', priority: 0.8, prioritySecondary: 0.7 },
-  widgetGuide: { lastmod: '2026-07-07', changefreq: 'monthly', priority: 0.8, prioritySecondary: 0.7 },
-  widgetHowTo: { lastmod: '2026-07-08', changefreq: 'monthly', priority: 0.7, prioritySecondary: 0.6 },
-  liveActivities: { lastmod: '2026-07-08', changefreq: 'monthly', priority: 0.7, prioritySecondary: 0.6 },
-  vacationCountdown: { lastmod: '2026-07-08', changefreq: 'monthly', priority: 0.6, prioritySecondary: 0.5 },
-  icloudSync: { lastmod: '2026-10-23', changefreq: 'monthly', priority: 0.6, prioritySecondary: 0.5 },
-  weddingCountdown: { lastmod: '2026-07-08', changefreq: 'monthly', priority: 0.6, prioritySecondary: 0.5 },
+  widgetHowTo: { lastmod: '2026-12-29', changefreq: 'monthly', priority: 0.7, prioritySecondary: 0.6 },
   comparison: { lastmod: '2026-10-23', changefreq: 'monthly', priority: 0.8, prioritySecondary: 0.7 },
-  // countdown pages, overview and days calculator (tools/countdown-pages.mjs)
-  countdown: { lastmod: '2026-10-23', changefreq: 'monthly' },
-  countdownHub: { lastmod: '2026-10-23', changefreq: 'weekly' },
-  daysCalculator: { lastmod: '2026-10-23', changefreq: 'monthly' },
-  // what's new (tools/whats-new.mjs); each article carries its own date
+  // countdown overview and days calculator (tools/countdown-pages.mjs)
+  countdownHub: { lastmod: '2026-12-29', changefreq: 'weekly' },
+  daysCalculator: { lastmod: '2026-12-29', changefreq: 'monthly' },
+  // what's new (tools/whats-new.mjs)
   news: { lastmod: RELEASES.map(r => r.updated).sort().at(-1), changefreq: 'weekly' },
-  newsArticle: { changefreq: 'monthly' },
 };
 
 // One entity graph shared by every page: the same @ids for the studio, its
@@ -863,13 +490,7 @@ function langSwitchScript(storageKey) {
 const TEMPLATE_FILES = {
   landing: 'landing.html',
   privacy: 'privacy.html',
-  bestApp: 'best-countdown-app.html',
-  widgetGuide: 'countdown-widget-ios.html',
   widgetHowTo: 'how-to-add-countdown-widget.html',
-  liveActivities: 'countdown-live-activities.html',
-  vacationCountdown: 'vacation-countdown.html',
-  icloudSync: 'countdown-icloud-sync.html',
-  weddingCountdown: 'wedding-countdown.html',
   comparison: 'countdown-app-comparison.html',
   home: 'home.html',
 };
@@ -1078,7 +699,35 @@ fs.mkdirSync(path.join(ROOT, 'cndwn', 'embed'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'cndwn', 'embed', 'index.html'), countdowns.embedHtml, 'utf8');
 console.log(`✓ ${countdowns.pages.length} countdown pages + cndwn/embed/index.html`);
 
-// ---- what's new: overview, one article per version, feeds, llms.txt section ----
+// ---- moved pages: an instant redirect to the page that now holds the content ----
+const prefix = lang => '/cndwn/' + (lang === 'en' ? '' : lang + '/');
+const redirects = [
+  ...countdowns.redirects,
+  ...LANGS.flatMap(l => [
+    ['countdown-widget-ios', widgetHowToPath[l]],
+    ['countdown-live-activities', widgetHowToPath[l] + '#live-activities'],
+    ['countdown-icloud-sync', widgetHowToPath[l] + '#sync'],
+    ['best-countdown-app-iphone', comparisonPath[l]],
+  ].map(([slug, to]) => ({ from: `${prefix(l)}${slug}/`, to, lang: l }))),
+];
+for (const { from, to, lang } of redirects) {
+  const dest = path.join(ROOT, from.slice(1), 'index.html');
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="refresh" content="0; url=${SITE}${to}">
+<link rel="canonical" href="${SITE}${to.split('#')[0]}">
+<title>CNDWN</title>
+</head>
+<body><a href="${to}">${SITE}${to}</a></body>
+</html>
+`, 'utf8');
+}
+console.log(`✓ ${redirects.length} redirects from moved pages`);
+
+// ---- what's new: one page per language with every version, feeds, llms.txt section ----
 const news = buildNews({ SITE, HEAD_ASSETS, OG_LOCALE, entityGraph, langSwitchScript });
 for (const f of news.files) {
   const dest = path.join(ROOT, f.file);
