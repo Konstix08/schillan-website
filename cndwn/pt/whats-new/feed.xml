@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="pt">
+  <id>https://schillan.com/cndwn/pt/whats-new/</id>
+  <title>Novidades do CNDWN</title>
+  <link href="https://schillan.com/cndwn/pt/whats-new/"/>
+  <link rel="self" type="application/atom+xml" href="https://schillan.com/cndwn/pt/whats-new/feed.xml"/>
+  <updated>2026-12-29T00:00:00Z</updated>
+  <author><name>Konstantin Schillhahn</name></author>
+  <entry>
+    <id>https://schillan.com/cndwn/pt/whats-new/3-2/</id>
+    <title>CNDWN 3.2: widgets em dias, semanas, meses ou anos</title>
+    <link href="https://schillan.com/cndwn/pt/whats-new/3-2/"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>O CNDWN 3.2 traz widgets em dias, semanas, meses e anos, unidades à escolha em cada contagem e as mesmas opções no Apple Watch.</summary>
+    <content type="html">&lt;p&gt;Um utilizador pediu um widget que mostrasse simplesmente os dias que faltam. A versão 3.2 traz isso e ainda a escolha das unidades em cada contagem.&lt;/p&gt;&lt;p&gt;A versão 3.2 ainda não está na App Store. A versão atual é a 3.1.&lt;/p&gt;&lt;h2&gt;Quatro novos estilos de widget&lt;/h2&gt;&lt;p&gt;O estilo Texto começa sempre pela maior unidade, por isso uma data daqui a 272 dias aparece em meses. Os novos estilos Dias, Semanas, Meses e Anos mostram um único número inteiro, por exemplo 272 dias ou 39 semanas. Funcionam nos widgets do ecrã principal e do ecrã bloqueado.&lt;/p&gt;&lt;h2&gt;Escolhe as unidades de cada contagem&lt;/h2&gt;&lt;p&gt;Cada contagem passa a ter a definição Unidades: anos, meses, semanas, dias, horas, minutos e segundos. A unidade que retiras é somada à seguinte mais pequena. Sem semanas vês 1 mês 8 dias em vez de 1 mês 1 semana 1 dia. A app e os widgets seguem a tua escolha no iPhone, iPad, Mac, Apple Watch e Apple TV. As semanas são novas e começam desligadas, por isso as contagens que já tens ficam com o mesmo aspeto.&lt;/p&gt;&lt;h2&gt;O último dia conta como 1&lt;/h2&gt;&lt;p&gt;Os números isolados passam a ser arredondados para cima. Se faltam 271 dias e 9 horas, vês 272 dias, e o último dia mostra 1 dia até ao fim em vez de 0. Os segundos não são arredondados.&lt;/p&gt;&lt;h2&gt;Um widget para a próxima contagem&lt;/h2&gt;&lt;p&gt;Ativa «Counter que termina primeiro» nas definições de um widget do ecrã principal ou do ecrã bloqueado e ele mostra sempre a contagem que acaba primeiro. Depois passa à seguinte.&lt;/p&gt;&lt;h2&gt;Apple Watch e Apple TV&lt;/h2&gt;&lt;p&gt;A complicação do Apple Watch tem os mesmos estilos do widget do ecrã bloqueado: temporizador, texto, data, dias, semanas, meses, anos e progresso em anel, barra ou percentagem. No relógio também podes marcar favoritos com um deslize. Na Apple TV já podes definir as unidades e a cor do texto.&lt;/p&gt;&lt;h2&gt;Fim certo ao segundo&lt;/h2&gt;&lt;p&gt;Com «Definir segundos» escolhes o segundo exato em que uma contagem termina. Sem essa opção, termina no minuto certo.&lt;/p&gt;&lt;h2&gt;Corrigido&lt;/h2&gt;&lt;p&gt;A notificação do fim de uma contagem chegava uma hora mais cedo. Editar uma contagem periódica apagava as suas notificações. Ao apagar uma contagem, a Atividade em Direto continuava ativa. Uma foto de fundo removida continuava visível.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>https://schillan.com/cndwn/pt/whats-new/3-1/</id>
+    <title>CNDWN 3.1: as contagens partilhadas abrem na app</title>
+    <link href="https://schillan.com/cndwn/pt/whats-new/3-1/"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>O CNDWN 3.1 abre os links partilhados diretamente na app, leva as frases da Siri a todos os seus idiomas e traduz as durações nas notificações.</summary>
+    <content type="html">&lt;p&gt;Uma atualização mais pequena depois da 3.0: os links abrem onde devem, e a Siri e as notificações falam a tua língua.&lt;/p&gt;&lt;p&gt;Na App Store desde 22 de agosto de 2026&lt;/p&gt;&lt;h2&gt;Os links partilhados abrem a app&lt;/h2&gt;&lt;p&gt;Toca no link de uma contagem que te enviaram e o CNDWN abre com ela. Antes, o link passava primeiro pelo navegador, o que falhava muitas vezes dentro de apps como o Instagram.&lt;/p&gt;&lt;h2&gt;Siri em todos os idiomas da app&lt;/h2&gt;&lt;p&gt;As frases da Siri para criar uma contagem, perguntar quanto falta ou iniciar uma Atividade em Direto funcionam agora em português, inglês, alemão, espanhol, francês, italiano, japonês e chinês simplificado.&lt;/p&gt;&lt;h2&gt;Durações traduzidas&lt;/h2&gt;&lt;p&gt;As durações nas respostas da Siri e nas notificações seguem agora o teu idioma em vez de abreviaturas em inglês.&lt;/p&gt;&lt;h2&gt;Corrigido&lt;/h2&gt;&lt;p&gt;As percentagens usam o separador decimal da tua região. As contagens com um sinal de percentagem no nome podem voltar a ser partilhadas.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>https://schillan.com/cndwn/pt/whats-new/3-0/</id>
+    <title>CNDWN 3.0: contagens periódicas, gradientes e Instagram</title>
+    <link href="https://schillan.com/cndwn/pt/whats-new/3-0/"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>O CNDWN 3.0 traz contagens periódicas, fundos com gradiente, uma cor para cada contagem, Siri e Atalhos, e partilha nas histórias do Instagram.</summary>
+    <content type="html">&lt;p&gt;A maior atualização até agora. As contagens podem repetir-se, ter cada uma o seu aspeto e ir diretamente para a tua história do Instagram.&lt;/p&gt;&lt;p&gt;Na App Store desde 7 de agosto de 2026&lt;/p&gt;&lt;h2&gt;Contagens periódicas&lt;/h2&gt;&lt;p&gt;Aniversários, dia de pagamento ou treino semanal: quando uma contagem periódica acaba, recomeça para a data seguinte. Tu escolhes o ritmo, de minutos a anos, também em intervalos como de 2 em 2 semanas.&lt;/p&gt;&lt;h2&gt;Uma cor para cada contagem&lt;/h2&gt;&lt;p&gt;As cores personalizadas eram um único interruptor para toda a app. Agora decides em cada contagem se tem a sua própria cor.&lt;/p&gt;&lt;h2&gt;Gradientes e fotos recortadas&lt;/h2&gt;&lt;p&gt;Além de uma cor ou de uma foto, o fundo pode ser um gradiente com duas ou mais cores numa de oito direções. As fotos recortam-se separadamente na vertical, em quadrado e na horizontal, para ficarem bem em ecrã inteiro, em widgets pequenos e em widgets largos.&lt;/p&gt;&lt;h2&gt;Partilhar no Instagram&lt;/h2&gt;&lt;p&gt;Cada contagem transforma-se num cartão cujas unidades e aspeto podes mudar. Envia-o para a tua história do Instagram, guarda-o como imagem, copia o link ou mostra um código QR.&lt;/p&gt;&lt;h2&gt;Siri e Atalhos&lt;/h2&gt;&lt;p&gt;Cria uma contagem, pergunta quanto falta ou qual acaba primeiro e inicia Atividades em Direto com a voz ou na app Atalhos.&lt;/p&gt;&lt;h2&gt;A tua própria ordem&lt;/h2&gt;&lt;p&gt;Arrasta as contagens para a ordem que quiseres ou ordena-as por data de fim, data de início ou nome.&lt;/p&gt;&lt;h2&gt;Mais dois idiomas&lt;/h2&gt;&lt;p&gt;O CNDWN está também disponível em italiano e português.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>https://schillan.com/cndwn/pt/whats-new/2-2/</id>
+    <title>CNDWN 2.2: complicações para o Apple Watch e todos os emojis</title>
+    <link href="https://schillan.com/cndwn/pt/whats-new/2-2/"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>O CNDWN 2.2 leva as contagens ao mostrador do Apple Watch, abre o teclado de emojis do sistema e traz números grandes à Apple TV.</summary>
+    <content type="html">&lt;p&gt;As tuas contagens chegam ao mostrador do relógio e podes escolher qualquer emoji do teu teclado.&lt;/p&gt;&lt;p&gt;Na App Store desde 1 de julho de 2026&lt;/p&gt;&lt;h2&gt;Complicações para o Apple Watch&lt;/h2&gt;&lt;p&gt;São duas: uma mostra a contagem que escolheres, a outra mostra sempre a que acaba primeiro. Adicionam-se a um mostrador como qualquer outra complicação.&lt;/p&gt;&lt;h2&gt;O teclado de emojis completo&lt;/h2&gt;&lt;p&gt;Ao escolheres um ícone para uma contagem, abre-se o teclado de emojis do teu iPhone ou iPad. Tens assim todos os emojis do teu sistema, incluindo os mais recentes.&lt;/p&gt;&lt;h2&gt;Números grandes na Apple TV&lt;/h2&gt;&lt;p&gt;Na Apple TV, uma contagem pode encher o ecrã com uma só unidade, por exemplo só dias ou só horas.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>https://schillan.com/cndwn/pt/whats-new/2-0/</id>
+    <title>CNDWN 2.0: a tua foto atrás de cada contagem</title>
+    <link href="https://schillan.com/cndwn/pt/whats-new/2-0/"/>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>O CNDWN 2.0 permite usar uma cor ou uma foto tua como fundo de cada contagem e atualiza a app para o iOS 26.</summary>
+    <content type="html">&lt;p&gt;As contagens ganham um fundo próprio e a app está atualizada para o iOS 26.&lt;/p&gt;&lt;p&gt;Na App Store desde 6 de fevereiro de 2026&lt;/p&gt;&lt;h2&gt;Fundos para as contagens&lt;/h2&gt;&lt;p&gt;Dá a uma contagem uma cor de fundo ou uma foto da tua fototeca, por exemplo a praia para onde vais. Define-se ao editar a contagem, em separado para cada uma. Os gradientes chegaram com a versão 3.0.&lt;/p&gt;&lt;h2&gt;Atualizada para o iOS 26&lt;/h2&gt;&lt;p&gt;A versão 2.0 adapta a app ao iOS 26 e corrige vários erros.&lt;/p&gt;</content>
+  </entry>
+</feed>

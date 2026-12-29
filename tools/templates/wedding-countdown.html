@@ -6,8 +6,8 @@
 <title>Wedding Countdown: How to Count Down to Your Wedding Day — CNDWN</title>
 <meta name="description" content="How to set up a wedding countdown with CNDWN — custom colors, a progress bar from engagement to wedding day, and sharing with your partner and wedding party.">
 <meta name="robots" content="noindex"><!-- template only; generated pages are indexable -->
-<meta name="theme-color" content="#5b6cff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#2438d8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2438d8" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://schillan.com/cndwn/wedding-countdown/">
 
 <link rel="alternate" hreflang="en" href="https://schillan.com/cndwn/wedding-countdown/">
@@ -83,68 +83,18 @@
 }
 </script>
 
-<style id="shared-styles"></style>
-<style>
-  /* ---------- Page head ---------- */
-  .page-head { position: relative; text-align: center; padding: 68px 0 30px; overflow: hidden; }
-  .page-head::before {
-    content: ""; position: absolute; inset: -60% -20% auto -20%; height: 460px;
-    background: radial-gradient(55% 60% at 50% 0%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
-                radial-gradient(45% 50% at 82% 8%, color-mix(in srgb, var(--accent-2) 26%, transparent), transparent 70%);
-    z-index: 0; pointer-events: none;
-  }
-  .page-head .wrap { position: relative; z-index: 1; }
-  .page-head .eyebrow {
-    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent);
-    padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
-  }
-  .page-head h1 {
-    font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 800; margin: 0 auto 14px; max-width: 22ch;
-  }
-  .page-head h1 .grad {
-    background: linear-gradient(120deg, var(--accent), var(--accent-2));
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .page-head .sub { font-size: clamp(16px, 2.2vw, 20px); color: var(--muted); max-width: 56ch; margin: 0 auto 28px; }
-  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; align-items: center; }
-  .badge-link { display: inline-flex; align-items: center; transition: transform 0.18s ease, opacity 0.18s ease; }
-  .badge-link:hover { text-decoration: none; transform: translateY(-1px); opacity: 0.9; }
-  .badge-link img { height: 54px; width: auto; display: block; }
-  .ghost-btn { color: var(--text); background: var(--card); border: 1px solid var(--border); padding: 14px 24px; border-radius: 14px; font-weight: 600; }
-  .ghost-btn:hover { text-decoration: none; border-color: var(--accent); }
-
-  /* ---------- Content ---------- */
-  main { max-width: 780px; margin: 0 auto; padding: 10px 22px 20px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 30px 30px 12px; margin-bottom: 22px; }
-  h2 { font-size: 24px; letter-spacing: -0.01em; margin: 0 0 14px; }
-  p { color: var(--text); }
-  .lead { font-size: 18px; color: var(--muted); }
-  .checklist { list-style: none; padding: 0; margin: 0 0 20px; }
-  .checklist li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist .ok { color: var(--accent); font-weight: 800; flex: none; }
-  .checklist strong { display: block; margin-bottom: 2px; }
-  .checklist span.desc { color: var(--muted); font-size: 15px; }
-  .usecases { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; margin: 0 0 8px; }
-  .usecases li { background: var(--bg-2); border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 600; }
-
-  /* ---------- Final CTA ---------- */
-  .final-cta { text-align: center; padding: 60px 0 82px; }
-  .final-cta h2 { font-size: clamp(26px, 4.4vw, 38px); letter-spacing: -0.02em; margin: 0 0 16px; }
-  .final-cta p { color: var(--muted); font-size: 18px; margin: 0 auto 28px; max-width: 42ch; }
-</style>
+<link rel="stylesheet" href="/css/site.css">
 </head>
-<body data-lang="en">
+<body class="cndwn" data-lang="en">
 
 <nav class="site">
   <div class="wrap">
-    <div style="display:flex;align-items:center;gap:10px;">
+    <div class="brand-row">
       <a class="brand" href="/cndwn/">
         <img class="mark" src="../img/app-icon.png" width="34" height="34" alt="CNDWN app icon">
         CNDWN
       </a>
-      <a href="/" style="color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap;">by Schillan</a>
+      <a href="/" class="by">by Schillan</a>
     </div>
     <div class="nav-right">
       <div class="nav-links">
@@ -167,15 +117,14 @@
 
 <header class="page-head">
   <div class="wrap">
-    <span class="eyebrow">CNDWN</span>
     <h1>
-      <span lang="en">Count down to your <span class="grad">wedding day</span></span>
-      <span lang="de">Zähl herunter zu deinem <span class="grad">Hochzeitstag</span></span>
-      <span lang="es">Cuenta atrás para tu <span class="grad">día de boda</span></span>
-      <span lang="fr">Faites le compte à rebours jusqu'à votre <span class="grad">jour de mariage</span></span>
-      <span lang="ja">あなたの<span class="grad">結婚式の日</span>までカウントダウン</span>
-      <span lang="it">Il conto alla rovescia per il tuo <span class="grad">giorno del matrimonio</span></span>
-      <span lang="pt">A contagem decrescente para o teu <span class="grad">dia do casamento</span></span>
+      <span lang="en">Count down to your wedding day</span>
+      <span lang="de">Zähl herunter zu deinem Hochzeitstag</span>
+      <span lang="es">Cuenta atrás para tu día de boda</span>
+      <span lang="fr">Faites le compte à rebours jusqu'à votre jour de mariage</span>
+      <span lang="ja">あなたの結婚式の日までカウントダウン</span>
+      <span lang="it">Il conto alla rovescia per il tuo giorno del matrimonio</span>
+      <span lang="pt">A contagem decrescente para o teu dia do casamento</span>
     </h1>
     <p class="sub">
       <span lang="en">From "she said yes" to "I do" — watch every day of your engagement count down in style.</span>
@@ -216,28 +165,24 @@
     </p>
     <ul class="checklist">
       <li>
-        <span class="ok">✓</span>
         <div>
           <strong><span lang="en">Add your wedding date</span><span lang="de">Füge deinen Hochzeitstermin hinzu</span><span lang="es">Añade la fecha de tu boda</span><span lang="fr">Ajoutez la date de votre mariage</span><span lang="ja">結婚式の日付を追加</span><span lang="it">Aggiungi la data del tuo matrimonio</span><span lang="pt">Adiciona a data do teu casamento</span></strong>
           <span class="desc"><span lang="en">Type it in manually, or import it from Calendar once the venue is booked.</span><span lang="de">Gib ihn manuell ein oder importiere ihn aus dem Kalender, sobald die Location gebucht ist.</span><span lang="es">Escríbela manualmente o impórtala desde Calendario en cuanto reserves el lugar.</span><span lang="fr">Saisissez-la manuellement, ou importez-la depuis Calendrier une fois le lieu réservé.</span><span lang="ja">手動で入力するか、会場を予約したらカレンダーからインポートできます。</span><span lang="it">Inseriscila manualmente oppure importala da Calendario non appena prenoti la location.</span><span lang="pt">Escreve-a manualmente ou importa-a do Calendário assim que o espaço estiver reservado.</span></span>
         </div>
       </li>
       <li>
-        <span class="ok">✓</span>
         <div>
           <strong><span lang="en">Match it to your wedding theme</span><span lang="de">Passe es an dein Hochzeitsmotto an</span><span lang="es">Ajústala a tu tema de boda</span><span lang="fr">Adaptez-le à votre thème de mariage</span><span lang="ja">結婚式のテーマに合わせる</span><span lang="it">Abbinalo al tema del tuo matrimonio</span><span lang="pt">Combina-a com o tema do teu casamento</span></strong>
           <span class="desc"><span lang="en">Pick a custom color and emoji — rings, a heart or your wedding colors.</span><span lang="de">Wähle eine eigene Farbe und ein Emoji — Ringe, ein Herz oder eure Hochzeitsfarben.</span><span lang="es">Elige un color y un emoji personalizados — anillos, un corazón o los colores de tu boda.</span><span lang="fr">Choisissez une couleur personnalisée et un emoji — des anneaux, un cœur ou les couleurs de votre mariage.</span><span lang="ja">カスタムカラーと絵文字を選びましょう — リング、ハート、または結婚式のテーマカラーなど。</span><span lang="it">Scegli un colore personalizzato e un'emoji — anelli, un cuore o i colori del tuo matrimonio.</span><span lang="pt">Escolhe uma cor personalizada e um emoji — alianças, um coração ou as cores do teu casamento.</span></span>
         </div>
       </li>
       <li>
-        <span class="ok">✓</span>
         <div>
           <strong><span lang="en">Track the whole engagement with a progress bar</span><span lang="de">Verfolge die ganze Verlobungszeit mit einem Fortschrittsbalken</span><span lang="es">Sigue todo el compromiso con una barra de progreso</span><span lang="fr">Suivez l'ensemble de vos fiançailles avec une barre de progression</span><span lang="ja">プログレスバーで婚約期間全体を記録</span><span lang="it">Monitora tutto il fidanzamento con una barra di progresso</span><span lang="pt">Acompanha todo o noivado com uma barra de progresso</span></strong>
           <span class="desc"><span lang="en">Optionally set the start date to your engagement day to see how far along the planning you are.</span><span lang="de">Setze optional das Startdatum auf euren Verlobungstag, um zu sehen, wie weit die Planung schon fortgeschritten ist.</span><span lang="es">Opcionalmente, pon la fecha de inicio en el día de tu compromiso para ver cuánto llevas de planificación.</span><span lang="fr">Réglez éventuellement la date de début sur le jour de vos fiançailles pour voir où vous en êtes dans les préparatifs.</span><span lang="ja">任意で開始日を婚約した日に設定すれば、準備がどれくらい進んでいるかがわかります。</span><span lang="it">Se preferisci, imposta la data di inizio al giorno del tuo fidanzamento per vedere a che punto sei con i preparativi.</span><span lang="pt">Se quiseres, define a data de início no dia do teu noivado para ver em que ponto estão os preparativos.</span></span>
         </div>
       </li>
       <li>
-        <span class="ok">✓</span>
         <div>
           <strong><span lang="en">Pin it and share it</span><span lang="de">Hefte es an und teile es</span><span lang="es">Fíjala y compártela</span><span lang="fr">Épinglez-le et partagez-le</span><span lang="ja">固定して共有</span><span lang="it">Blocca e condividi</span><span lang="pt">Fixa-a e partilha-a</span></strong>
           <span class="desc"><span lang="en">Add it as a widget, then share it with your partner and wedding party.</span><span lang="de">Füge es als Widget hinzu und teile es dann mit deinem Partner und der Hochzeitsgesellschaft.</span><span lang="es">Añádela como widget y compártela con tu pareja y tu cortejo nupcial.</span><span lang="fr">Ajoutez-le en widget, puis partagez-le avec votre partenaire et votre équipe de mariage.</span><span lang="ja">ウィジェットとして追加し、パートナーやウェディングパーティーと共有しましょう。</span><span lang="it">Aggiungilo come widget, poi condividilo con il tuo partner e il tuo entourage nuziale.</span><span lang="pt">Adiciona-a como widget e partilha-a com o teu par e com o cortejo.</span></span>
@@ -270,7 +215,7 @@
     </p>
   </div>
 
-  <div style="margin-bottom:22px">
+  <div class="card">
     <h2><span lang="en">Frequently asked questions</span><span lang="de">Häufige Fragen</span><span lang="es">Preguntas frecuentes</span><span lang="fr">Questions fréquentes</span><span lang="ja">よくある質問</span><span lang="it">Domande frequenti</span><span lang="pt">Perguntas frequentes</span></h2>
     <div class="faq">
       <details open>
@@ -310,8 +255,8 @@
 
 <footer class="site">
   <div class="wrap">
-    <div class="brand" style="font-size:16px">
-      <img class="mark" src="../img/app-icon.png" alt="" style="width:26px;height:26px;border-radius:7px">
+    <div class="brand">
+      <img class="mark" src="../img/app-icon.png" alt="" width="28" height="28">
       CNDWN
     </div>
     <div class="flinks">
@@ -320,10 +265,11 @@
       <a href="/cndwn/countdowns/"><span lang="en">Countdowns</span><span lang="de">Countdowns</span><span lang="es">Cuentas atrás</span><span lang="fr">Comptes à rebours</span><span lang="ja">カウントダウン</span><span lang="it">Conti alla rovescia</span><span lang="pt">Contagens</span></a>
       <a href="/cndwn/days-calculator/"><span lang="en">Days calculator</span><span lang="de">Tage-Rechner</span><span lang="es">Calculadora de días</span><span lang="fr">Calculateur de jours</span><span lang="ja">日数計算</span><span lang="it">Calcolatore di giorni</span><span lang="pt">Calculadora de dias</span></a>
       <a href="/cndwn/countdown-app-comparison/"><span lang="en">Comparison</span><span lang="de">Vergleich</span><span lang="es">Comparativa</span><span lang="fr">Comparatif</span><span lang="ja">比較</span><span lang="it">Confronto</span><span lang="pt">Comparação</span></a>
+      <a href="/cndwn/whats-new/"><span lang="en">What’s new</span><span lang="de">Neuigkeiten</span><span lang="es">Novedades</span><span lang="fr">Nouveautés</span><span lang="ja">新機能</span><span lang="it">Novità</span><span lang="pt">Novidades</span></a>
       <a href="/cndwn/privacy/"><span lang="en">Privacy Policy</span><span lang="de">Datenschutz</span><span lang="es">Privacidad</span><span lang="fr">Politique de confidentialité</span><span lang="ja">プライバシーポリシー</span><span lang="it">Informativa sulla privacy</span><span lang="pt">Política de Privacidade</span></a>
       <a href="mailto:cndwn@schillan.com">Contact</a>
     </div>
-    <div>© 2026 <a href="/">Schillan</a>. CNDWN.</div>
+    <div class="copyright">© 2026 <a href="/">Schillan</a>. CNDWN.</div>
   </div>
 </footer>
 

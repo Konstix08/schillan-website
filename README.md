@@ -34,7 +34,9 @@ maps at the top of `tools/build-i18n.mjs`.
 occasions per language (shared ones plus local holidays) with their date rules
 and translations. The same `node tools/build-i18n.mjs` run writes them and adds
 them to the sitemap. Each page states the next date in its HTML; the day count
-runs live in the browser via the hand-written `/cndwn/js/countdown.js`. Rebuild
+runs live in the browser via the hand-written `/cndwn/js/countdown.js`. Each occasion has its own
+flat color in `COLORS` in `tools/countdown-pages.mjs` (the build fails if a new
+occasion has none). Rebuild
 after an occasion has passed so its "next date" moves on to the following year.
 
 `/cndwn/share/` is a standalone (hand-edited, not generated) page: it takes a
@@ -46,6 +48,10 @@ anyone who doesn't have the app yet. It replaces the old `cndwn-share.schillan.c
 subdomain — share links should now point to `https://schillan.com/cndwn/share/?data=…`.
 It's `noindex` and not listed in the sitemap since it has no content of its own.
 
+- `css/site.css` — the one hand-written stylesheet for every page, including
+  TerraGuessr and the share page. The build links it with a content hash, so run
+  `node tools/build-i18n.mjs` after changing it.
+- `fonts/` — self-hosted Schibsted Grotesk (SIL Open Font License).
 - `cndwn/img/` — shared assets (app icon, official App Store badges, cropped
   device screenshots), referenced with root-absolute `/cndwn/img/…` paths.
 - `img/` — homepage-only assets (favicon/wordmark), referenced with
@@ -73,6 +79,19 @@ multilingual templates and regenerate:
    npm install cheerio      # once
    node tools/build-i18n.mjs
    ```
+
+### What's new (versions and articles)
+
+`tools/whats-new-data.mjs` holds every CNDWN version: its App Store date and,
+for recent ones, an article in all seven languages. The build turns it into
+`/cndwn/whats-new/` (overview, one article per version, an Atom feed), the
+"What's new" rows on the landing page, `softwareVersion` in the landing page's
+structured data and the "What's new in CNDWN" section of `llms.txt`. That
+section is generated, so don't edit it by hand.
+
+A version that isn't out yet has `released: null` and is shown as "coming soon"
+everywhere. When it appears in the App Store, set `released` to that date and
+`updated` to today, then rebuild.
 
 The App Store rating shown on the site (`{{RATING}}`, `{{RATING_COUNT}}`,
 `{{RATING_DATE}}` in the templates) is the worldwide total from `APP_RATING` in
